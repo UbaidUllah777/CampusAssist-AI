@@ -1,0 +1,1 @@
+"""CampusAssist AI project modules."""

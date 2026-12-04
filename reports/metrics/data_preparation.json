@@ -1,0 +1,184 @@
+{
+  "by_label": {
+    "course_registration": {
+      "groups": 7,
+      "rows": 25,
+      "split_groups": {
+        "test": 1,
+        "train": 5,
+        "validation": 1
+      },
+      "split_rows": {
+        "test": 5,
+        "train": 17,
+        "validation": 3
+      }
+    },
+    "financial_aid_awards": {
+      "groups": 11,
+      "rows": 34,
+      "split_groups": {
+        "test": 1,
+        "train": 8,
+        "validation": 2
+      },
+      "split_rows": {
+        "test": 5,
+        "train": 24,
+        "validation": 5
+      }
+    },
+    "refunds_withdrawals": {
+      "groups": 8,
+      "rows": 20,
+      "split_groups": {
+        "test": 1,
+        "train": 6,
+        "validation": 1
+      },
+      "split_rows": {
+        "test": 2,
+        "train": 15,
+        "validation": 3
+      }
+    },
+    "student_portal_access": {
+      "groups": 7,
+      "rows": 19,
+      "split_groups": {
+        "test": 1,
+        "train": 5,
+        "validation": 1
+      },
+      "split_rows": {
+        "test": 2,
+        "train": 15,
+        "validation": 2
+      }
+    },
+    "timetable_access": {
+      "groups": 8,
+      "rows": 30,
+      "split_groups": {
+        "test": 1,
+        "train": 6,
+        "validation": 1
+      },
+      "split_rows": {
+        "test": 2,
+        "train": 19,
+        "validation": 9
+      }
+    },
+    "tuition_payments": {
+      "groups": 9,
+      "rows": 25,
+      "split_groups": {
+        "test": 2,
+        "train": 6,
+        "validation": 1
+      },
+      "split_rows": {
+        "test": 4,
+        "train": 18,
+        "validation": 3
+      }
+    }
+  },
+  "canonical_faqs": 24,
+  "canonical_faqs_by_intent": {
+    "course_registration": 3,
+    "financial_aid_awards": 10,
+    "refunds_withdrawals": 2,
+    "student_portal_access": 1,
+    "student_records_requests": 1,
+    "timetable_access": 2,
+    "tuition_payments": 5
+  },
+  "canonical_faqs_by_primary_source": {
+    "RO_FAQ_Winter_2024.pdf": 24
+  },
+  "dataset_sha256": {
+    "fallback_evaluation.csv": "55dc1593c0b11440892c9f6b909d41da6a8d5e25a098d0bd83feaa3a58a74578",
+    "faq_seed.csv": "426272a9a12ea19458fe5653fa57f6b9298b976c31fad27055891fb5babd5826",
+    "intent_dataset.csv": "1650d21b781488922b79ead6d72be36792a1d80e5565e53485b1c2660faab6f8"
+  },
+  "fallback_case_counts": {
+    "ambiguous": 12,
+    "out_of_scope": 12
+  },
+  "fallback_groups": 12,
+  "fallback_rows": 24,
+  "fallback_splits": {
+    "test": {
+      "by_case": {
+        "ambiguous": 6,
+        "out_of_scope": 6
+      },
+      "groups": 6,
+      "rows": 12
+    },
+    "validation": {
+      "by_case": {
+        "ambiguous": 6,
+        "out_of_scope": 6
+      },
+      "groups": 6,
+      "rows": 12
+    }
+  },
+  "faq_status_counts": {
+    "conflicting": 1,
+    "historical_unverified": 23
+  },
+  "intent_groups": 50,
+  "intent_rows": 153,
+  "intent_splits": {
+    "test": {
+      "groups": 7,
+      "row_percent": 13.07,
+      "rows": 20
+    },
+    "train": {
+      "groups": 36,
+      "row_percent": 70.59,
+      "rows": 108
+    },
+    "validation": {
+      "groups": 7,
+      "row_percent": 16.34,
+      "rows": 25
+    }
+  },
+  "intent_target_percent": {
+    "test": 15,
+    "train": 70,
+    "validation": 15
+  },
+  "label_mapping": {
+    "course_registration": 3,
+    "financial_aid_awards": 0,
+    "refunds_withdrawals": 2,
+    "student_portal_access": 5,
+    "timetable_access": 4,
+    "tuition_payments": 1
+  },
+  "original_faqs_by_source": {
+    "RO_FAQ_Winter_2024.pdf": 25,
+    "Student_Fees_FAQ_Winter_2024.pdf": 4
+  },
+  "origins": {
+    "faq_source": 23,
+    "synthetic": 130
+  },
+  "split_seed": 42,
+  "split_sha256": "95cc0713fed815cf2ecaafe6000d817bf1322d5401b00cf22ac1e0c27f0ee438",
+  "validation": {
+    "conflicting_labels": 0,
+    "duplicate_normalized_queries": 0,
+    "group_overlap": 0,
+    "invalid_faq_references": 0,
+    "reviewed_near_duplicate_group_pairs": 1,
+    "text_overlap": 0
+  }
+}

@@ -1,6 +1,6 @@
 # System architecture
 
-This is the planned design for the CampusAssist AI proof of concept. A local DistilBERT encoder and PyTorch classification head predict the intent. A separate binary detector and keyword rules inform support routing. The application retrieves a verified FAQ and its source when the question is supported.
+Phase 2 implements the offline FAQ extraction, intent preparation, group splitting and aggregate analysis. The planned application will use a local DistilBERT encoder with a PyTorch intent head, a separate binary detector, keyword rules and source-grounded FAQ retrieval.
 
 ## Offline development
 
@@ -11,7 +11,7 @@ flowchart LR
     B --> C
     B --> D["Prepare intent examples"]
     E["Fictional or authorized distress examples"] --> F["Prepare distress dataset"]
-    D --> G["Validate and group intent splits"]
+    D --> G["Validate and freeze intent and fallback groups"]
     F --> H["Validate and group distress splits"]
     G --> I["Train TF-IDF baseline and DistilBERT intent head"]
     H --> J["Train binary distress detector"]
@@ -58,11 +58,11 @@ The explicit emergency action is available before text submission and when model
 
 ## Planned DVC pipeline
 
-Ubaid will create the working intent stages during the implementation phase. Ved will integrate the distress stages and verify a fresh rebuild. Stage commands, `params.yaml`, `dvc.yaml` and the generated `dvc.lock` will be added as the code and outputs become available.
+The validated preparation entry point is `python -m src.data_preparation`. It checks local PDF and input hashes, replays the frozen group assignments and exports datasets and provenance. The [dataset guide](dataset_preparation.md) covers required local inputs. Ubaid will wire the working intent stages into DVC during the implementation phase. Ved will integrate the distress stages and verify a fresh rebuild.
 
 | Stage | Stage inputs | Parameters to track | Outputs and metrics |
 | --- | --- | --- | --- |
-| `prepare_data` | Local authorized source PDFs, curated examples, prep code and label rules | Seed, split targets, grouping and label configuration | Historical FAQ seed CSV, intent CSV and provenance and split summaries |
+| `prepare_data` | Authorized local PDFs, curated inputs, frozen split recipe, preparation code | Seed, split targets, grouping and label configuration | Historical FAQ seed, intent and fallback CSVs, provenance, group assignments and aggregate metrics |
 | `train_intent` | Processed intent dataset, tokenizer and training code | Model ID and revision, token limit, seed, learning rate, epochs and batch size | Baseline artifact and transformer checkpoint, tokenizer and label map under `model/intent/` |
 | `evaluate_intent` | Intent artifacts, evaluation code and fixed validation and test rows | Validation threshold selection and metric configuration | Intent metric JSON, per-label report, confusion matrix and fallback results |
 | `train_distress` | Validated separate distress CSV and detector training code | Model and feature settings, seed, class weights or training hyperparameters | Model and label map under `model/distress/` |

@@ -259,6 +259,7 @@ Desktop.ini
 /data/processed/faq_seed.csv
 /data/processed/faq_kb.csv
 /data/processed/intent_dataset.csv
+/data/processed/fallback_evaluation.csv
 /data/processed/distress_dataset.csv
 /model/intent/**
 !/model/intent/.gitkeep

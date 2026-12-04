@@ -1,6 +1,6 @@
 # CampusAssist AI user manual
 
-CampusAssist AI is in Phase 1. The repository provides development setup, a team plan and system contracts. A working chatbot, trained models and student support links are planned for later phases. The [README](../README.md) contains the current setup and environment checks.
+CampusAssist AI has completed Phase 2 data preparation. A working chatbot, trained models and student support links are planned for later phases. The [README](../README.md) contains the current setup and environment checks.
 
 ## Intended student workflow
 

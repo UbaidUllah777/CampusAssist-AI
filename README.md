@@ -8,7 +8,7 @@ CampusAssist AI is a student affairs chatbot project. Student Success Advisors r
 
 ## Project status
 
-Phase 1 establishes the repository, development environment, architecture and integration contracts. The FAQ and intent datasets, trained models, Streamlit app, automated project tests and executable DVC pipeline are planned. The final executed notebook, GitHub Pages report, slides and live demonstration are also planned. The [team plan](TEAM_PLAN.md) tracks these deliverables.
+Phase 2 produced the local historical FAQ seed, frozen intent and fallback datasets, executed data preparation notebook, aggregate reports and data validation tests. Model training, verified FAQ retrieval, distress detection, Streamlit and the executable DVC pipeline are planned. The [team plan](TEAM_PLAN.md) tracks the remaining deliverables.
 
 ## Planned application
 
@@ -51,7 +51,7 @@ flowchart TD
 
 ## Data and methodology
 
-The seed documents are the Conestoga Office of the Registrar and Student Fees FAQs supplied with the Winter 2024 course materials. They cover financial aid, fees, refunds and withdrawal, registration, timetables, portal access and records. They provide examples of student needs. Current official sources must verify published policy guidance, deadlines, eligibility, contact details and links. The [data contract](documentation/data_contract.md) documents source pages, label definitions, duplicate handling and intended inference interfaces.
+The Winter 2024 Registrar and Student Fees documents yielded 29 original entries and 24 canonical FAQs. The local intent corpus has 153 rows in 50 groups across six labels. Its frozen train, validation and test sets contain 108, 25 and 20 rows respectively. Another 24 fictional queries support separate fallback evaluation. The historical answers require current verification before serving. See the [executed notebook](notebooks/01_data_preparation.ipynb), [summary metrics](reports/metrics/data_preparation.json) and [dataset guide](documentation/dataset_preparation.md).
 
 The intent pipeline will compare TF-IDF with logistic regression against DistilBERT on the same group-isolated train, validation and test sets. Related FAQ paraphrases stay together to prevent leakage. The team will use validation for threshold selection and report held-out class support, precision, recall, F1, confusion and errors. The distress pipeline uses its own labeled dataset and evaluation. Small groups, simulated language and domain changes limit how well results can generalize to real student enquiries.
 
@@ -134,7 +134,7 @@ python -m pytest --version
 
 Smoke checks covered PDF text extraction, Hugging Face tokenization and an untrained DistilBERT CPU forward pass, the Jupyter kernel and HTML export, and the DVC, Streamlit and pytest version commands. Git Bash activation worked on the reference machine. PowerShell blocked the activation script under its execution policy, and the direct interpreter command worked. Platform validation covered Windows x64. Linux setup requires an available official CPU wheel, and the macOS commands target Apple Silicon.
 
-The foundation has no application entry point or project tests yet. Once tests are added, run `python -m pytest` from the repository root. See the [user manual](documentation/user_manual.md) for current usage status and future launch instructions.
+Run `python -m pytest -q` from the root for the data preparation tests. To rebuild locally, obtain the original PDFs and approved curated input bundle described in the [dataset guide](documentation/dataset_preparation.md), then run `python -m src.data_preparation`. The [user manual](documentation/user_manual.md) describes the planned app experience.
 
 ## Team and collaboration
 

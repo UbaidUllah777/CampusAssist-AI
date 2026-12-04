@@ -28,7 +28,8 @@ Paths below describe planned ownership. Each member adds and tests their files o
 
 Branch `ubaid-intent-classification`. Owns the shared foundation and contracts, initial FAQ extraction and knowledge base, the final intent dataset, cleaning, validation, preprocessing, EDA and grouped train/validation/test splits. Owns the TF-IDF baseline, DistilBERT and PyTorch multiclass intent classifier, training, evaluation, saved artifacts, prediction interface and initial intent DVC stages.
 
-- [ ] Implement `src/data_preparation.py`, `src/preprocessing.py`, `src/intent_classifier.py` and the intent entry point in `src/inference.py`. Produce local FAQ and intent CSVs, split and provenance records, and data and intent notebooks (`01_data_preparation.ipynb`, `02_intent_classification.ipynb`).
+- [x] Implement `src/data_preparation.py` and `src/preprocessing.py`. Build the 24-record historical FAQ seed, 153-row intent corpus and 24-row fallback set. Freeze group assignments, validate the rebuild and execute `01_data_preparation.ipynb`. Document the local handover in the [dataset guide](documentation/dataset_preparation.md).
+- [ ] Implement `src/intent_classifier.py`, the intent entry point in `src/inference.py` and `02_intent_classification.ipynb`. Use the frozen training and validation data and reserve test groups for final evaluation.
 - [ ] Deliver intent checkpoints under `model/intent/`, intent metrics and figures under `reports/`, tests for schema, split isolation and prediction/fallback, and initial `prepare_data`, `train_intent` and `evaluate_intent` stages.
 - [ ] Hand over supported labels, schema, thresholds, reproducibility commands, artifact locations, sample calls, and findings from baseline and DistilBERT evaluation. Acceptance requires reproducible group separation and held-out metrics with class support and failure cases.
 
@@ -80,7 +81,8 @@ These subjects describe meaningful changes. The number of commits can follow the
 
 - [x] Review the four local course files.
 - [x] Establish the foundation structure, ownership and draft contracts.
-- [ ] Complete the intent implementation, evaluation and handover in Phases 2–4.
+- [x] Complete Phase 2 data extraction, curation, validation and EDA.
+- [ ] Complete the intent implementation, evaluation and handover in Phases 3–4.
 - [ ] Review component changes through individual pull requests into `main` when authorized.
 - [ ] Complete integrated validation, notebook, HTML report, slides and live demo.
 

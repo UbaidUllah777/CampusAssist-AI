@@ -1,6 +1,6 @@
 # Data and inference contracts
 
-The following schemas and interfaces are planned. Ubaid owns the initial FAQ knowledge base and intent dataset. Koushik reviews sources and owns retrieval. Sukhchain owns the separate distress dataset and detector. Ved owns application routing and integration.
+Phase 2 implements the historical FAQ seed, intent dataset and fallback evaluation schemas. Ubaid owns those data artifacts. Koushik reviews sources and owns retrieval. Sukhchain owns the separate distress dataset and detector. Ved owns application routing and integration. The application inference interfaces are planned.
 
 ## Source provenance
 
@@ -11,7 +11,7 @@ The following schemas and interfaces are planned. Ubaid owns the initial FAQ kno
 
 The course-supplied PDFs stay local in `course_materials/`. Keep a local source manifest with filename, source organization, edition or update date where known, page count and SHA-256. For current official sources, also record the title, URL, date checked and any effective term or eligibility scope. Document permission to redistribute each derived artifact before putting it in Git, a DVC remote, a notebook output or the public report. When sharing is restricted, provide local preparation instructions and use authorized synthetic fixtures for public examples. Course protocol examples provide implementation context only.
 
-## Proposed intent taxonomy
+## Frozen intent taxonomy
 
 | Label | Assign when the requested action concerns |
 | --- | --- |
@@ -21,9 +21,10 @@ The course-supplied PDFs stay local in `course_materials/`. Keep a local source 
 | `course_registration` | Electives, add/drop, block changes or held enrolment. |
 | `timetable_access` | Viewing a timetable or diagnosing why it is unavailable. |
 | `student_portal_access` | Signing in, unlocking an account, MFA or gaining access to portal forms. |
-| `student_records_requests` | Records requests and account-information consent. Treat letters and transcripts as candidates because the source only lists their forms. |
 
-Assign the intent by the user's requested action. Payment for a held course belongs to `course_registration` when the goal is securing the enrolment. A fee balance belongs to `tuition_payments` even when the query mentions a missing timetable. A request asking why a timetable is missing belongs to `timetable_access`. Flag ambiguous and multi-intent examples for review. During Phase 2, audit independent FAQ group counts before freezing labels. Merge or defer sparse categories with a recorded rationale. Treat unsupported queries as a separate routing and evaluation case. The planned classifier has no `out_of_scope` class.
+Label IDs run from 0 to 5 in table order. `student_records_requests` is a deferred historical FAQ topic. The source contains one consent question and lists record-request forms without substantive instructions. The closed-set intent dataset excludes that topic. Portal access has one source FAQ and uses distinct sign-in and form access scenarios as additional groups.
+
+Assign the intent by the user's requested action. Payment for a held course belongs to `course_registration` when the goal is securing enrolment. A fee balance belongs to `tuition_payments` even when the query mentions a missing timetable. A request asking why a timetable is missing belongs to `timetable_access`. Use the separate fallback dataset for unsupported, ambiguous or multi-intent cases that require clarification.
 
 ## File and column conventions
 
@@ -37,7 +38,7 @@ Use UTF-8 CSV with named headers, quoted text where needed and one record per ro
 | --- | --- | --- | --- |
 | `faq_id` | string | Yes | Unique and stable for the canonical FAQ. |
 | `question`, `answer` | string | Yes | Nonempty. Keep the source meaning and capture material differences for review. |
-| `intent` | enum | Yes | One approved intent label. |
+| `intent` | enum | Yes | One approved intent label or the deferred `student_records_requests` topic retained for the historical seed. |
 | `source_document` | string | Yes | Primary source filename or official page title. |
 | `source_page` | positive integer | For PDFs | One-based PDF page where the entry begins. Track any span or secondary sources in the local manifest. |
 | `source_url` | HTTPS URL | For verified entries | Current official verification URL. It may be blank for historical local material. |
@@ -62,6 +63,19 @@ Normalize equivalent FAQs across documents to one canonical ID and retain the se
 
 FAQ-derived paraphrases and synthetic variants carry the source ID and inherit the FAQ group. Team-authored examples are original fictional scenarios. For generated examples, record the tool, version and generation method and review each example for label fidelity and sensitive information. Record origin, collection and redistribution status in the dataset manifest. Document simulated examples in the report and avoid treating their performance as evidence about real student traffic.
 
+### Fallback evaluation dataset
+
+**Path** `data/processed/fallback_evaluation.csv`
+
+| Field | Type | Required | Rule |
+| --- | --- | --- | --- |
+| `query_id` | string | Yes | Unique and begins with `fallback-`. |
+| `text` | string | Yes | Nonempty fictional query. |
+| `case_type` | enum | Yes | `ambiguous` for unclear or competing tasks, or `out_of_scope` for topics outside the intent taxonomy. |
+| `group_id` | string | Yes | Stable fallback scenario ID shared by all its variants. |
+| `example_origin` | enum | Yes | `synthetic` in the frozen dataset. |
+| `split` | enum | Yes | `validation` or `test`. Use validation for threshold selection and reserve test for final reporting. |
+
 ### Distress dataset
 
 **Path** `data/processed/distress_dataset.csv`
@@ -81,7 +95,7 @@ Sukhchain will document the annotation guide, include routine academic frustrati
 
 1. Validate headers, types, enums, unique IDs, required text and references. Check that optional fields are blank only where allowed. Quarantine malformed rows or conflicting labels for human review.
 2. Compare normalized text using Unicode normalization, case folding and whitespace collapse for duplicate detection. Inspect near-duplicates before splitting, including repeated topics across PDFs and generated phrasing templates. Dedupe indistinguishable rows. Merge group IDs when equivalent questions from different sources or ancestor scenarios share meaning.
-3. Assign groups deterministically with seed `42`, aiming for approximately 70% training, 15% validation and 15% test while preserving label representation when feasible. Freeze and version the actual group-to-split mapping. Record seed, input hash, label mapping and group and row counts by class and split. Fail validation on group overlap or identical normalized text across splits.
+3. Assign groups deterministically with seed `42`, aiming for approximately 70% training, 15% validation and 15% test. Set class-level group quotas and choose a seeded assignment that balances row counts within them. The Phase 2 split is frozen with input and output hashes and recorded group assignments. Fail validation on group overlap, identical normalized text across splits or a missing label in a split. See the [dataset guide](dataset_preparation.md) for the frozen counts and handover.
 4. If a class has too few independent groups, collect or author independent examples, consolidate defensible labels or report missing support in a split. Keep group isolation in every case. Audit for shared templates or duplicate text across model splits before any combined end-to-end evaluation.
 5. Fit vectorizers and model parameters on training only. Choose hyperparameters and fallback thresholds with validation only. Keep test data held out until evaluation. Report per-class support, class gaps, confusion and failure cases. An end-to-end retrieval demonstration using a populated FAQ knowledge base is a separate evaluation from held-out intent classification.
 
