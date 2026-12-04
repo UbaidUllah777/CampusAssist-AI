@@ -1,0 +1,93 @@
+# CampusAssist AI team plan
+
+- **Course** CSCN8010 – Foundations of Machine Learning Frameworks
+- **Group** Final_Project_Group 2
+- **Project** AI-Enhanced Self-Service Portal for Student Affairs: A Proof of Concept
+
+Student Success Advisors receive frequent routine enquiries alongside complex cases that need human judgment. CampusAssist AI will answer common, supported student affairs questions from verified FAQs and offer a human support path for other cases. The prototype will use Hugging Face tokenization, a locally run DistilBERT intent classifier with a PyTorch head, a separate binary distress classifier, keyword rules, intent confidence checks, FAQ retrieval and a Streamlit interface. The scope excludes student account access, personalized policy decisions, paid inference APIs and permanent chat storage.
+
+## Course requirements and grading
+
+The project protocol calls for a working chatbot and simple GUI, embedded NLP, a pretrained language model with a deep learning classifier, a distress model and keyword-based escalation, a knowledge base grounded in FAQs and public policies, and a reproducible repository with dependencies, README and user manual. Its UI description includes text input, a response area, chat history and an always-visible emergency off-ramp. The rubric grades code quality, explanations, two dry runs and the final timed PowerPoint presentation and live demo, including a whole-system architecture diagram and understanding of the ML lifecycle across the team.
+
+The professor's sample dialogue, hard-coded QA code, OpenAI example, classifier variants, framework suggestions and week-by-week schedule are illustrative. Sample contacts, links and policy statements are excluded from the knowledge base. The team selected DistilBERT, PyTorch, a traditional baseline, Streamlit, DVC, pytest, an executed final notebook and a GitHub Pages HTML report as its implementation and submission plan.
+
+| Rubric criterion | Points | Evidence the team will prepare |
+| --- | ---: | --- |
+| Code quality | 12 | Modular entry points, validated data, deterministic splits and pipeline parameters, automated tests and a clean CPU setup. |
+| Explanations | 12 | Executed notebook with EDA, baseline and transformer rationale, evaluation, error analysis and tradeoffs. Every member explains their component and its place in the ML lifecycle. |
+| Dry Run 1 | 1 | Timed PowerPoint and demo covering the full architecture. Record gaps and assign fixes. |
+| Dry Run 2 | 1 | Repeat the timed rehearsal using the integrated application and final artifacts. Verify all members' walkthroughs. |
+| Final presentation | 4 | Timed PowerPoint with a complete diagram and demonstration of FAQ, uncertainty, distress escalation and the independent emergency control. |
+
+## Ownership and acceptance
+
+Paths below describe planned ownership. Each member adds and tests their files on their assigned branch. The shared schemas and failure behavior are defined in the [data and inference contracts](documentation/data_contract.md).
+
+### Ubaid Ullah — Project Lead and ML Engineer
+
+Branch `ubaid-intent-classification`. Owns the shared foundation and contracts, initial FAQ extraction and knowledge base, the final intent dataset, cleaning, validation, preprocessing, EDA and grouped train/validation/test splits. Owns the TF-IDF baseline, DistilBERT and PyTorch multiclass intent classifier, training, evaluation, saved artifacts, prediction interface and initial intent DVC stages.
+
+- [ ] Implement `src/data_preparation.py`, `src/preprocessing.py`, `src/intent_classifier.py` and the intent entry point in `src/inference.py`. Produce local FAQ and intent CSVs, split and provenance records, and data and intent notebooks (`01_data_preparation.ipynb`, `02_intent_classification.ipynb`).
+- [ ] Deliver intent checkpoints under `model/intent/`, intent metrics and figures under `reports/`, tests for schema, split isolation and prediction/fallback, and initial `prepare_data`, `train_intent` and `evaluate_intent` stages.
+- [ ] Hand over supported labels, schema, thresholds, reproducibility commands, artifact locations, sample calls, and findings from baseline and DistilBERT evaluation. Acceptance requires reproducible group separation and held-out metrics with class support and failure cases.
+
+Ubaid builds and verifies the intent pipeline from the supplied local sources and self-prepared examples. Koushik's subsequent source verification controls serving policy answers. It does not gate Ubaid's intent dataset, model training or held-out evaluation. Ubaid uses local fixtures to exercise the prediction contract independently of retrieval, distress and UI.
+
+### Koushik Balne — Knowledge Base and Response Engine Engineer
+
+Branch `koushik-data-preparation`. Reviews Ubaid's initial knowledge base, verifies historical answers against official sources, maintains provenance and eligibility scope, and implements FAQ matching and source-grounded responses for known, ambiguous and unsupported enquiries.
+
+- [ ] Own `src/faq_retrieval.py`, its tests and the verification evidence for the shared FAQ schema.
+- [ ] Deliver a reviewed knowledge base and verification notes that show current sources, date checked, conflicts, missing coverage and redistribution decisions.
+- [ ] Demonstrate a verified match with citation, weak and missing matches, stale or conflicting rows, and ambiguous or out-of-scope queries. Hand over the callable interface, matching settings and safe fixtures for Ved.
+
+### Sukhchain Singh — Distress Detection Engineer
+
+Branch `sukhchain-distress-detection`. Owns the separate labeled distress dataset, the trained binary detector, keyword escalation and human advisor fallback logic. Documents the distinction between support routing and clinical assessment.
+
+- [ ] Own `src/distress_classifier.py`, `src/escalation.py`, the distress dataset and provenance, `03_distress_detection.ipynb`, detector tests and `model/distress/` artifacts.
+- [ ] Report held-out positive-class precision, recall and F1, support, confusion and error analysis. Test distress indicators, routine frustration, complex queries, keyword overrides and false positives.
+- [ ] Hand over the detector, advisor routing criteria and message content, seed, thresholds, evaluation figures and metrics, artifact locations and test fixtures.
+
+### Ved Vishal Patel — Application and MLOps Engineer
+
+Branch `ved-app-integration`. Owns Streamlit, session chat history, the independent emergency control, model and retrieval integration, the full DVC graph, end-to-end tests, the final user manual and reproducible deployment.
+
+- [ ] Own `app.py`, `src/ui.py`, `src/chatbot.py`, end-to-end tests and the integrated `params.yaml`, `dvc.yaml` and generated `dvc.lock` after Ubaid hands over the intent stages.
+- [ ] Verify the emergency control stays available with missing or failed models. Test normal FAQs, ambiguity, distress, complex queries, source links, user-controlled support links and session-local history.
+- [ ] Deliver fresh-clone setup and artifact-rebuild instructions and finish the user manual. Acceptance requires a working CPU demonstration, an executed pipeline with real artifacts and documented limitations.
+
+## Integration and final deliverables
+
+Ubaid coordinates edits to the shared data contract, README, dependency list and plan during the foundation and intent phases. Component owners propose contract changes with affected callers before merging. Ved owns app integration and coordinates with Ubaid and Sukhchain on changes to their DVC stages. The [team workflow](documentation/team_workflow.md) covers reviews, branch sync and shared files.
+
+- [ ] Ubaid assembles and executes `notebooks/04_final_project.ipynb` from the component contributions. Koushik contributes source verification and retrieval results. Sukhchain contributes distress data, methods and metrics. Ved contributes integration and reproduction evidence.
+- [ ] Ved exports the executed notebook to `docs/index.html` or another agreed report entry point and publishes through GitHub Pages. Everyone reviews output for privacy, permitted content, correct results and accessible links before publishing.
+- [ ] Ved maintains the full-system diagram. All four review it for correctness and include it in PowerPoint. Ubaid coordinates timing and explains intent and evaluation. Koushik presents source grounding. Sukhchain presents escalation and error tradeoffs. Ved runs the live demo and describes app and DVC integration.
+- [ ] Everyone contributes on their assigned branch, reviews an integration change, participates in both rehearsals and explains the full ML lifecycle during the final presentation.
+
+## Milestones
+
+| Milestone | Scope for Ubaid | Proposed commit subject |
+| --- | --- | --- |
+| Phase 1 | Review the course materials, establish the repository, verify a CPU environment, document responsibility and integration contracts. | `chore: initialize project structure and reproducible environment` |
+| Phase 2 | Curate FAQs, prepare and validate the intent dataset, complete EDA and freeze group splits. | `feat: build FAQ knowledge base and intent classification dataset` |
+| Phase 3 | Implement baseline and DistilBERT classifiers, prediction and initial DVC pipeline. | `feat: implement reproducible DistilBERT intent classification pipeline` |
+| Phase 4 | Evaluate, test, save artifacts and hand off to integration. | `test: evaluate intent classifier and finalize team handover` |
+
+These subjects describe meaningful changes. The number of commits can follow the work. Later team milestones are component implementation, integrated app validation, two dry runs and final submission. The sample four-week schedule can guide sequencing after the team confirms deadlines.
+
+- [x] Review the four local course files.
+- [x] Establish the foundation structure, ownership and draft contracts.
+- [ ] Complete the intent implementation, evaluation and handover in Phases 2–4.
+- [ ] Review component changes through individual pull requests into `main` when authorized.
+- [ ] Complete integrated validation, notebook, HTML report, slides and live demo.
+
+## Risks and limitations
+
+- Historical documents may conflict, omit context or cover expired terms. Koushik verifies policy answers and support contacts before student-facing use.
+- Sparse FAQ groups and generated language may inflate scores or leave labels without test support. Ubaid will report support and hold out groups. Sukhchain applies the same principles independently to distress data.
+- Distress rules and classifiers can miss important language or escalate ordinary frustration. The app keeps the emergency action available independently and provides a human path.
+- Public Git, DVC artifacts, notebooks and Pages can expose data. Review permission and outputs before publishing. No private student records, messages, credentials or supplied course documents belong in the public repository.
+- CPU training time and access to local sources or artifacts can affect reproduction. Record the model revision, package versions and data hashes. Provide authorized artifact or rebuild instructions and rehearse the demo using prepared artifacts.
