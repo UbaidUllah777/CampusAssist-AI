@@ -33,7 +33,7 @@ Branch `ubaid-intent-classification`. Owns the shared foundation and contracts, 
 - [x] Save local model artifacts under `model/intent/`, publish aggregate validation metrics and figures, add intent tests, and execute `prepare_data` and `train_intent` in DVC. See the [intent guide](documentation/intent_classification.md).
 - [x] Complete `evaluate_intent` and held-out intent and fallback evaluation with the already selected model and thresholds.
 - [x] Prepare the tested local handover package, labels, API examples, verification commands, class support and error analysis. See the [team handover](documentation/team_handover.md).
-- [ ] Submit the Phase 4 commit for independent review. Open the intent pull request after approval and merge through the team's review process.
+- [x] Merge the completed foundation and intent pipeline through [PR #1](https://github.com/UbaidUllah777/CampusAssist-AI/pull/1).
 - [ ] Arrange an approved access-controlled transfer of the local handover archive.
 
 Ubaid builds and verifies the intent pipeline from the supplied local sources and self-prepared examples. Koushik's subsequent source verification controls serving policy answers. It does not gate Ubaid's intent dataset, model training or held-out evaluation. Ubaid uses local fixtures to exercise the prediction contract independently of retrieval, distress and UI.
@@ -42,8 +42,9 @@ Ubaid builds and verifies the intent pipeline from the supplied local sources an
 
 Branch `koushik-data-preparation`. Reviews Ubaid's initial knowledge base, verifies historical answers against official sources, maintains provenance and eligibility scope, and implements FAQ matching and source-grounded responses for known, ambiguous and unsupported enquiries.
 
-- [ ] Own `src/faq_retrieval.py`, its tests and the verification evidence for the shared FAQ schema.
-- [ ] Deliver a reviewed knowledge base and verification notes that show current sources, date checked, conflicts, missing coverage and redistribution decisions.
+- [x] Build and validate the reviewed knowledge base and record source, scope, date, conflict, coverage and redistribution decisions for each canonical FAQ. [FAQ knowledge base](documentation/faq_knowledge_base.md)
+- [ ] Review the source decisions with the actual contributors and prepare the approved local evidence handover.
+- [ ] Implement `src/faq_retrieval.py` and its tests on the shared FAQ schema.
 - [ ] Demonstrate a verified match with citation, weak and missing matches, stale or conflicting rows, and ambiguous or out-of-scope queries. Hand over the callable interface, matching settings and safe fixtures for Ved.
 
 ### Sukhchain Singh — Distress Detection Engineer
@@ -87,7 +88,7 @@ These subjects describe meaningful changes. The number of commits can follow the
 - [x] Complete Phase 2 data extraction, curation, validation and EDA.
 - [x] Complete Phase 3 training, validation, CPU inference and initial DVC orchestration.
 - [x] Complete Phase 4 held-out evaluation and prepare the model handover.
-- [ ] Complete independent review, intent pull request and merge.
+- [x] Merge the intent pull request into `main`. [PR #1](https://github.com/UbaidUllah777/CampusAssist-AI/pull/1)
 - [ ] Review component changes through individual pull requests into `main` when authorized.
 - [ ] Complete integrated validation, notebook, HTML report, slides and live demo.
 

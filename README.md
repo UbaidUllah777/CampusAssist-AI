@@ -8,7 +8,7 @@ CampusAssist AI is a student affairs chatbot project. Student Success Advisors r
 
 ## Project status
 
-Ubaid's intent component is complete through held-out evaluation and local handover. Independent review precedes his pull request and merge. Verified FAQ retrieval, distress detection, Streamlit, and the integrated notebook and report are still pending. See the [team handover](documentation/team_handover.md) and [team plan](TEAM_PLAN.md).
+Ubaid's intent component is complete through held-out evaluation and local handover and was merged in [PR #1](https://github.com/UbaidUllah777/CampusAssist-AI/pull/1). Koushik's component has a local reviewed knowledge base with 24 canonical FAQs and 22 verified records, including one deferred topic. FAQ retrieval, distress detection, Streamlit, and the integrated notebook and report are pending. [FAQ knowledge base](documentation/faq_knowledge_base.md) · [Team handover](documentation/team_handover.md) · [Team plan](TEAM_PLAN.md)
 
 ## Planned application
 
@@ -51,7 +51,7 @@ flowchart TD
 
 ## Data and methodology
 
-The Winter 2024 Registrar and Student Fees documents yielded 29 original entries and 24 canonical FAQs. The local intent corpus has 153 rows in 50 groups across six labels. Its frozen train, validation and test sets contain 108, 25 and 20 rows respectively. Another 24 fictional queries support separate fallback evaluation. The historical answers require current verification before serving. See the [executed notebook](notebooks/01_data_preparation.ipynb), [summary metrics](reports/metrics/data_preparation.json) and [dataset guide](documentation/dataset_preparation.md).
+The Winter 2024 Registrar and Student Fees documents yielded 29 original entries and 24 canonical FAQs. The local intent corpus has 153 rows in 50 groups across six labels. Its frozen train, validation and test sets contain 108, 25 and 20 rows respectively. Another 24 fictional queries support separate fallback evaluation. The reviewed FAQ dataset is rebuilt locally from dated source decisions. [Executed notebook](notebooks/01_data_preparation.ipynb) · [Dataset guide](documentation/dataset_preparation.md) · [FAQ verification results](reports/metrics/faq_verification.json)
 
 Phase 3 selected DistilBERT at **0.30** before the held-out evaluation. Phase 4 kept the selected model, cutoffs and seven independent intent test groups fixed. The corpus contains 130 synthetic rows out of 153.
 
