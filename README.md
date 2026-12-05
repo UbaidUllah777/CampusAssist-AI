@@ -8,7 +8,7 @@ CampusAssist AI is a student affairs chatbot project. Student Success Advisors r
 
 ## Project status
 
-Phase 3 trains the TF-IDF baseline and frozen DistilBERT intent head on CPU through DVC. Validation macro F1 was 0.555 for the baseline and 0.629 for DistilBERT, which is the provisional intent model. Held-out evaluation, verified FAQ retrieval, distress detection and Streamlit are planned. See the [intent implementation guide](documentation/intent_classification.md) and [team plan](TEAM_PLAN.md).
+Ubaid's intent component is complete through held-out evaluation and local handover. Independent review precedes his pull request and merge. Verified FAQ retrieval, distress detection, Streamlit, and the integrated notebook and report are still pending. See the [team handover](documentation/team_handover.md) and [team plan](TEAM_PLAN.md).
 
 ## Planned application
 
@@ -53,9 +53,16 @@ flowchart TD
 
 The Winter 2024 Registrar and Student Fees documents yielded 29 original entries and 24 canonical FAQs. The local intent corpus has 153 rows in 50 groups across six labels. Its frozen train, validation and test sets contain 108, 25 and 20 rows respectively. Another 24 fictional queries support separate fallback evaluation. The historical answers require current verification before serving. See the [executed notebook](notebooks/01_data_preparation.ipynb), [summary metrics](reports/metrics/data_preparation.json) and [dataset guide](documentation/dataset_preparation.md).
 
-The two intent models use the same frozen training and validation groups. Validation selected the checkpoint, provisional model and fallback threshold. The corpus includes 130 synthetic rows out of 153, and intent validation and test each represent seven independent groups. The Phase 3 scores describe this validation split. Final test predictions and performance are reserved for Phase 4.
+Phase 3 selected DistilBERT at **0.30** before the held-out evaluation. Phase 4 kept the selected model, cutoffs and seven independent intent test groups fixed. The corpus contains 130 synthetic rows out of 153.
 
-DVC runs `prepare_data` then `train_intent` using approved local inputs and the pinned DistilBERT snapshot. The final `evaluate_intent` stage and the distress stages are planned. Trained artifacts and private inputs stay local. See the [architecture](documentation/architecture.md).
+| Model | Validation accuracy / macro F1 | Test accuracy / macro F1 | Test supported correct and accepted | Test unsupported rejected |
+| --- | --- | --- | --- | --- |
+| TF-IDF logistic regression | 0.640 / 0.555 | 0.650 / 0.708 | 5/20 | 11/12 |
+| Frozen DistilBERT head | 0.720 / 0.629 | 0.450 / 0.449 | 7/20 | 9/12 |
+
+The held-out ranking reversed. These are descriptive results from a small synthetic-heavy dataset. The model scores are uncalibrated, so the application still needs verified FAQ matching and safe routing. [Intent notebook](notebooks/02_intent_classification.ipynb) · [Held-out metrics](reports/metrics/intent_test.json)
+
+The local DVC graph is `prepare_data` → `train_intent` → `evaluate_intent`. Phase 4 ran evaluation alone and the unchanged check skipped it. DVC reports the graph up to date. The pinned Hugging Face snapshot requires a separate integrity check. [Architecture](documentation/architecture.md)
 
 | Purpose | Tools |
 | --- | --- |
@@ -134,7 +141,7 @@ python -m pytest --version
 
 Smoke checks covered PDF text extraction, Hugging Face tokenization and an untrained DistilBERT CPU forward pass, the Jupyter kernel and HTML export, and the DVC, Streamlit and pytest version commands. Git Bash activation worked on the reference machine. PowerShell blocked the activation script under its execution policy, and the direct interpreter command worked. Platform validation covered Windows x64. Linux setup requires an available official CPU wheel, and the macOS commands target Apple Silicon.
 
-Run `python -m pytest -q` for the complete tests. To train locally, obtain the original PDFs and approved Phase 2 bundle, run `python -m src.train_intent fetch` once for the public pretrained checkpoint, and run `python -m dvc repro`. The [dataset guide](documentation/dataset_preparation.md) and [intent implementation guide](documentation/intent_classification.md) describe the inputs, commands and local artifacts. The [user manual](documentation/user_manual.md) describes the planned app experience.
+Run `python -m pytest -q` for the complete tests. With the approved local bundle, use `python -m src.train_intent fetch` for the public snapshot, `python -m src.evaluate_intent verify` for integrity checks, and `python -m dvc repro --single-item evaluate_intent` to evaluate the approved artifacts. The serialized baseline requires SciPy `1.18.1`. See the [intent implementation guide](documentation/intent_classification.md) and [team handover](documentation/team_handover.md) for setup and artifact restoration.
 
 ## Team and collaboration
 

@@ -189,3 +189,107 @@ stages:
       hash: md5
       md5: 934e20d51ec87d6cf5eed0a696db3b5d
       size: 55331
+  evaluate_intent:
+    cmd: python -m src.evaluate_intent evaluate
+    deps:
+    - path: data/private/phase2/group_assignments.json
+      hash: md5
+      md5: d871703a6ca57727a9a5a752c6f9fe26
+      size: 1776
+    - path: data/private/phase2/source_manifest.json
+      hash: md5
+      md5: 53f1ca52941d84d08106040b3b0bad83
+      size: 29373
+    - path: data/processed/fallback_evaluation.csv
+      hash: md5
+      md5: ac81f049ca14ea11ff15f4ee489af8b4
+      size: 3095
+    - path: data/processed/faq_seed.csv
+      hash: md5
+      md5: 7af082c2f6c945192d18e1c4ca454f89
+      size: 10927
+    - path: data/processed/intent_dataset.csv
+      hash: md5
+      md5: 471dcc94026e7e8c9f310afaeb3bba93
+      size: 20868
+    - path: data/raw/local/phase2/frozen_splits.json
+      hash: md5
+      md5: bf973af57412b5e069649cb9d45819af
+      size: 2523
+    - path: model/intent/distilbert_head.safetensors
+      hash: md5
+      md5: 8808c0fcc7fedcdb1d7f983f1bc31b12
+      size: 18600
+    - path: model/intent/intent_labels.json
+      hash: md5
+      md5: bdbe4723240397c7041518974b6eebf0
+      size: 168
+    - path: model/intent/intent_metadata.json
+      hash: md5
+      md5: 3639a1d9bb2f949a0da869e665ba1413
+      size: 2194
+    - path: model/intent/intent_threshold.json
+      hash: md5
+      md5: cba8bd9d8a478688d0665ddf0057ed7f
+      size: 113
+    - path: model/intent/intent_training_config.json
+      hash: md5
+      md5: 040dc0e459461b196b0dba2b99b3abd6
+      size: 894
+    - path: model/intent/tfidf_logreg.joblib
+      hash: md5
+      md5: 72dba887d0950f4866c773c7f33ff06d
+      size: 35459
+    - path: reports/metrics/data_preparation.json
+      hash: md5
+      md5: 29af63615f2a4c46bccaffa9975951b5
+      size: 3890
+    - path: reports/metrics/intent_experiment_freeze.json
+      hash: md5
+      md5: df2274ae1c89cd904481cf8474497ac7
+      size: 3555
+    - path: reports/metrics/intent_validation.json
+      hash: md5
+      md5: 934e20d51ec87d6cf5eed0a696db3b5d
+      size: 55331
+    - path: requirements.txt
+      hash: md5
+      md5: a5c8c761cbb3a5406421162d690142cf
+      size: 418
+    - path: src/data_preparation.py
+      hash: md5
+      md5: 5ed94353c03a05a4d14d5ac75beb7c4c
+      size: 23007
+    - path: src/evaluate_intent.py
+      hash: md5
+      md5: c54cec047b6e6774471fb3c82f9bf275
+      size: 12670
+    - path: src/inference.py
+      hash: md5
+      md5: af4a087e088fe652c718b5d6ae883871
+      size: 7383
+    - path: src/intent_classifier.py
+      hash: md5
+      md5: 4540346ede652ad3c12f52f9286db33e
+      size: 6609
+    - path: src/intent_validation.py
+      hash: md5
+      md5: 88ef16b5560ca7cde52d452c41da200d
+      size: 3845
+    - path: src/preprocessing.py
+      hash: md5
+      md5: 43cdeace7fc2d2209f921c531780317e
+      size: 632
+    - path: src/train_intent.py
+      hash: md5
+      md5: d63f01e61a1e52c330c34ac13307d3a0
+      size: 13847
+    outs:
+    - path: data/private/phase4/intent_error_analysis.json
+      hash: md5
+      md5: dd08ca566366da5b5bb995c0a208e0c8
+      size: 66195
+    - path: reports/metrics/intent_test.json
+      hash: md5
+      md5: b6b00f3699b516d71b013810a6ee1a8b
+      size: 8133

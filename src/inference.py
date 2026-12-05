@@ -106,17 +106,22 @@ class IntentPredictor:
 
         return cls(probabilities, threshold)
 
+    def class_scores(self, text: object) -> NDArray:
+        """Return scores in frozen label order for strict callers such as evaluation."""
+        cleaned = clean_input(text)
+        if not cleaned:
+            raise ValueError("Intent scoring requires nonblank text")
+        scores = self._probabilities(cleaned)
+        if scores.shape != (len(LABELS),) or not np.isfinite(scores).all() or (
+            (scores < 0).any() or (scores > 1).any() or not np.isclose(scores.sum(), 1)
+        ):
+            raise ValueError("Invalid intent class scores")
+        return scores
+
     def predict_intent(self, text: object) -> IntentResult:
         """Return label, top score and whether the caller should fall back."""
         try:
-            cleaned = clean_input(text)
-            if not cleaned:
-                return fallback()
-            scores = self._probabilities(cleaned)
-            if scores.shape != (len(LABELS),) or not np.isfinite(scores).all() or (
-                (scores < 0).any() or (scores > 1).any() or not np.isclose(scores.sum(), 1)
-            ):
-                return fallback()
+            scores = self.class_scores(text)
             index = int(scores.argmax())
             score = float(scores[index])
             return {"intent": LABELS[index], "score": score, "recommend_fallback": score < self.threshold}

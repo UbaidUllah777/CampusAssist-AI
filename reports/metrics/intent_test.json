@@ -1,0 +1,356 @@
+{
+  "approved_commit": "7fdc20e09ee682d7becd3b1855ee38a7d6ad205c",
+  "experiment_freeze_sha256": "3929c428c43f97836ad9b02592e75b8493aeceadf1026c5503e2aec18fc1f3f9",
+  "label_order": [
+    "financial_aid_awards",
+    "tuition_payments",
+    "refunds_withdrawals",
+    "course_registration",
+    "timetable_access",
+    "student_portal_access"
+  ],
+  "models": {
+    "baseline": {
+      "classification": {
+        "accuracy": 0.65,
+        "confusion_matrix": [
+          [
+            4,
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            2,
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            2,
+            0,
+            0,
+            0
+          ],
+          [
+            3,
+            1,
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            2,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            2
+          ]
+        ],
+        "correct": 13,
+        "incorrect": 7,
+        "macro_f1": 0.7081196581196582,
+        "macro_precision": 0.7777777777777777,
+        "macro_recall": 0.75,
+        "per_class": {
+          "course_registration": {
+            "f1": 0.3333333333333333,
+            "precision": 1.0,
+            "recall": 0.2,
+            "support": 5
+          },
+          "financial_aid_awards": {
+            "f1": 0.6153846153846154,
+            "precision": 0.5,
+            "recall": 0.8,
+            "support": 5
+          },
+          "refunds_withdrawals": {
+            "f1": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "support": 2
+          },
+          "student_portal_access": {
+            "f1": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "support": 2
+          },
+          "timetable_access": {
+            "f1": 0.8,
+            "precision": 0.6666666666666666,
+            "recall": 1.0,
+            "support": 2
+          },
+          "tuition_payments": {
+            "f1": 0.5,
+            "precision": 0.5,
+            "recall": 0.5,
+            "support": 4
+          }
+        },
+        "weighted_f1": 0.6171794871794871
+      },
+      "fallback": {
+        "by_case_type": {
+          "ambiguous": {
+            "accepted": 1,
+            "false_acceptance_rate": 0.16666666666666666,
+            "rejected": 5,
+            "rejection_rate": 0.8333333333333334,
+            "total": 6
+          },
+          "out_of_scope": {
+            "accepted": 0,
+            "false_acceptance_rate": 0.0,
+            "rejected": 6,
+            "rejection_rate": 1.0,
+            "total": 6
+          }
+        },
+        "in_scope": {
+          "accepted": 7,
+          "accuracy_among_accepted": 0.7142857142857143,
+          "correct_and_accepted": 5,
+          "correct_and_accepted_proportion": 0.25,
+          "coverage": 0.35,
+          "incorrect_and_accepted": 2,
+          "rejected": 13,
+          "rejection_rate": 0.65,
+          "total": 20
+        },
+        "threshold": 0.25,
+        "unsupported": {
+          "accepted": 1,
+          "false_acceptance_rate": 0.08333333333333333,
+          "rejected": 11,
+          "rejection_rate": 0.9166666666666666,
+          "total": 12
+        }
+      },
+      "phase3_validation": {
+        "accuracy": 0.64,
+        "macro_f1": 0.5548285048285049,
+        "macro_precision": 0.611111111111111,
+        "macro_recall": 0.6481481481481483,
+        "weighted_f1": 0.6004435564435564
+      }
+    },
+    "distilbert": {
+      "classification": {
+        "accuracy": 0.45,
+        "confusion_matrix": [
+          [
+            3,
+            2,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            2,
+            1,
+            0,
+            1,
+            0
+          ],
+          [
+            2,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            3,
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            2
+          ]
+        ],
+        "correct": 9,
+        "incorrect": 11,
+        "macro_f1": 0.44949494949494956,
+        "macro_precision": 0.5357142857142857,
+        "macro_recall": 0.4666666666666666,
+        "per_class": {
+          "course_registration": {
+            "f1": 0.3333333333333333,
+            "precision": 1.0,
+            "recall": 0.2,
+            "support": 5
+          },
+          "financial_aid_awards": {
+            "f1": 0.5,
+            "precision": 0.42857142857142855,
+            "recall": 0.6,
+            "support": 5
+          },
+          "refunds_withdrawals": {
+            "f1": 0.0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "support": 2
+          },
+          "student_portal_access": {
+            "f1": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "support": 2
+          },
+          "timetable_access": {
+            "f1": 0.5,
+            "precision": 0.5,
+            "recall": 0.5,
+            "support": 2
+          },
+          "tuition_payments": {
+            "f1": 0.36363636363636365,
+            "precision": 0.2857142857142857,
+            "recall": 0.5,
+            "support": 4
+          }
+        },
+        "weighted_f1": 0.43106060606060603
+      },
+      "fallback": {
+        "by_case_type": {
+          "ambiguous": {
+            "accepted": 1,
+            "false_acceptance_rate": 0.16666666666666666,
+            "rejected": 5,
+            "rejection_rate": 0.8333333333333334,
+            "total": 6
+          },
+          "out_of_scope": {
+            "accepted": 2,
+            "false_acceptance_rate": 0.3333333333333333,
+            "rejected": 4,
+            "rejection_rate": 0.6666666666666666,
+            "total": 6
+          }
+        },
+        "in_scope": {
+          "accepted": 8,
+          "accuracy_among_accepted": 0.875,
+          "correct_and_accepted": 7,
+          "correct_and_accepted_proportion": 0.35,
+          "coverage": 0.4,
+          "incorrect_and_accepted": 1,
+          "rejected": 12,
+          "rejection_rate": 0.6,
+          "total": 20
+        },
+        "threshold": 0.3,
+        "unsupported": {
+          "accepted": 3,
+          "false_acceptance_rate": 0.25,
+          "rejected": 9,
+          "rejection_rate": 0.75,
+          "total": 12
+        }
+      },
+      "phase3_validation": {
+        "accuracy": 0.72,
+        "macro_f1": 0.6292397660818714,
+        "macro_precision": 0.6174603174603174,
+        "macro_recall": 0.6703703703703704,
+        "weighted_f1": 0.6764912280701755
+      }
+    }
+  },
+  "selected_model": "distilbert",
+  "support": {
+    "fallback": {
+      "by_case_type": {
+        "ambiguous": {
+          "groups": 3,
+          "rows": 6
+        },
+        "out_of_scope": {
+          "groups": 3,
+          "rows": 6
+        }
+      },
+      "groups": 6,
+      "rows": 12
+    },
+    "intent": {
+      "by_label": {
+        "course_registration": {
+          "groups": 1,
+          "rows": 5
+        },
+        "financial_aid_awards": {
+          "groups": 1,
+          "rows": 5
+        },
+        "refunds_withdrawals": {
+          "groups": 1,
+          "rows": 2
+        },
+        "student_portal_access": {
+          "groups": 1,
+          "rows": 2
+        },
+        "timetable_access": {
+          "groups": 1,
+          "rows": 2
+        },
+        "tuition_payments": {
+          "groups": 2,
+          "rows": 4
+        }
+      },
+      "groups": 7,
+      "rows": 20
+    }
+  },
+  "thresholds": {
+    "baseline": 0.25,
+    "distilbert": 0.3
+  },
+  "training_majority_reference": {
+    "accuracy": 0.25,
+    "label": "financial_aid_awards",
+    "macro_f1": 0.06666666666666667
+  }
+}

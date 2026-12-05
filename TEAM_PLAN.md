@@ -31,8 +31,10 @@ Branch `ubaid-intent-classification`. Owns the shared foundation and contracts, 
 - [x] Implement `src/data_preparation.py` and `src/preprocessing.py`. Build the 24-record historical FAQ seed, 153-row intent corpus and 24-row fallback set. Freeze group assignments, validate the rebuild and execute `01_data_preparation.ipynb`. Document the local handover in the [dataset guide](documentation/dataset_preparation.md).
 - [x] Implement the TF-IDF and frozen DistilBERT models, CPU inference and validation threshold, and execute `02_intent_classification.ipynb`. Fit on frozen training rows and select on validation.
 - [x] Save local model artifacts under `model/intent/`, publish aggregate validation metrics and figures, add intent tests, and execute `prepare_data` and `train_intent` in DVC. See the [intent guide](documentation/intent_classification.md).
-- [ ] Complete the Phase 4 `evaluate_intent` stage and held-out evaluation for intent and fallback. Use the frozen final test groups with the already selected model and threshold.
-- [ ] Hand over supported labels, schema, thresholds, reproducibility commands, artifact locations, sample calls, and findings from baseline and DistilBERT evaluation. Acceptance requires reproducible group separation and held-out metrics with class support and failure cases.
+- [x] Complete `evaluate_intent` and held-out intent and fallback evaluation with the already selected model and thresholds.
+- [x] Prepare the tested local handover package, labels, API examples, verification commands, class support and error analysis. See the [team handover](documentation/team_handover.md).
+- [ ] Submit the Phase 4 commit for independent review. Open the intent pull request after approval and merge through the team's review process.
+- [ ] Arrange an approved access-controlled transfer of the local handover archive.
 
 Ubaid builds and verifies the intent pipeline from the supplied local sources and self-prepared examples. Koushik's subsequent source verification controls serving policy answers. It does not gate Ubaid's intent dataset, model training or held-out evaluation. Ubaid uses local fixtures to exercise the prediction contract independently of retrieval, distress and UI.
 
@@ -84,7 +86,8 @@ These subjects describe meaningful changes. The number of commits can follow the
 - [x] Establish the foundation structure, ownership and draft contracts.
 - [x] Complete Phase 2 data extraction, curation, validation and EDA.
 - [x] Complete Phase 3 training, validation, CPU inference and initial DVC orchestration.
-- [ ] Complete Phase 4 held-out evaluation and model handover.
+- [x] Complete Phase 4 held-out evaluation and prepare the model handover.
+- [ ] Complete independent review, intent pull request and merge.
 - [ ] Review component changes through individual pull requests into `main` when authorized.
 - [ ] Complete integrated validation, notebook, HTML report, slides and live demo.
 

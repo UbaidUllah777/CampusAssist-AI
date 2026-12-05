@@ -1,6 +1,6 @@
 # Data and inference contracts
 
-Phase 2 implements the historical FAQ seed, intent dataset and fallback evaluation schemas. Phase 3 implements Ubaid's CPU intent interface. Koushik reviews sources and owns retrieval. Sukhchain owns the separate distress dataset and detector. Ved owns application routing and integration.
+Phase 2 implements the historical FAQ seed, intent dataset and fallback evaluation schemas. Phase 3 implements Ubaid's CPU intent interface. Phase 4 verifies that interface against both frozen classifier artifacts on the held-out sets. Koushik reviews sources and owns retrieval. Sukhchain owns the separate distress dataset and detector. Ved owns application routing and integration.
 
 ## Source provenance
 
@@ -108,6 +108,6 @@ Sukhchain will document the annotation guide, include routine academic frustrati
 | Koushik, `retrieve_faq(text, intent)` | Nonblank string and an approved intent | `status: matched \| low_match \| no_match \| unverified`, `faq_id: str \| None`, `answer: str \| None`, `score: float \| None`, `source_url: str \| None`. Only `matched` returns an answer and verified source URL. |
 | Ved, `compose_response(text, *, emergency_requested=False)` | Student text and an independent UI action | `route: faq \| clarify \| advisor \| emergency`, `message: str`, `source_url: str \| None`, `support_url: str \| None`. The explicit emergency action accepts empty text and must work when models fail to load. |
 
-The provisional DistilBERT model accepts scores at or above 0.30. These scores are uncalibrated and do not establish query scope. The callable reuses its model and tokenizer for CPU inference and exposes neither input text nor internal errors. The [intent guide](intent_classification.md) records threshold validation and local artifact requirements.
+The validation-selected DistilBERT model accepts scores at or above 0.30. The held-out evaluation retained that choice. These scores are uncalibrated and do not establish query scope. The callable reuses its model and tokenizer for CPU inference and exposes neither input text nor internal errors. The [intent guide](intent_classification.md) records held-out results and local artifact requirements.
 
 Route an explicit emergency action first, then keyword or distress escalation, then clarification or advisor fallback for empty, uncertain, unavailable or unsupported cases. Return a verified FAQ only after those checks. Routine complex requests also have an advisor path. Keep chat history in memory for the current session and keep raw messages out of telemetry, persistent storage and automated handoffs. Sukhchain supplies advisor escalation criteria and text. Ved wires the routes and independent emergency control.

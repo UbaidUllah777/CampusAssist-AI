@@ -1,6 +1,6 @@
 # CampusAssist AI user manual
 
-CampusAssist AI has completed Phase 3 intent training and local CPU inference. Student-facing chat, verified FAQ answers and support links are planned. The [intent implementation guide](intent_classification.md) describes the developer CLI and required local artifacts.
+CampusAssist AI has completed training and held-out evaluation for its local CPU intent component. Student-facing chat, verified FAQ answers, distress routing, and support links are planned. The [intent implementation guide](intent_classification.md) describes the developer CLI and required local artifacts.
 
 ## Intended student workflow
 

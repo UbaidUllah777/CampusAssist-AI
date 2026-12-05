@@ -1,6 +1,6 @@
 # Intent classification and local reproduction
 
-Phase 3 fits a text-only baseline and a CPU DistilBERT head. Both use the six frozen label IDs in the [data contract](data_contract.md). The trainer verifies the approved SHA-256 values of all three local CSVs and the frozen group assignments before exposing training or validation records to either model. Training uses 108 rows in 36 groups. Model validation uses 25 rows in seven groups. Fallback validation uses 12 rows in six groups. Final test examples enter integrity checks only. Phase 4 owns held-out predictions and evaluation.
+Phase 3 fit a text-only baseline and a CPU DistilBERT head. Both use the six frozen label IDs in the [data contract](data_contract.md). The trainer verified the approved dataset hashes and group assignments. Training used 108 rows in 36 groups. Model validation used 25 rows in seven groups, and fallback validation used 12 rows in six groups. Phase 4 verified all six saved artifact hashes and the external tokenizer and encoder files before held-out prediction. The validation-selected model, thresholds, weights and splits remained fixed.
 
 ## Models and actual run
 
@@ -10,7 +10,7 @@ The public pretrained encoder is [distilbert/distilbert-base-uncased at revision
 
 The head uses dropout 0.2, batch size 8, AdamW, learning rate 0.001, weight decay 0.01 and cross-entropy on raw logits. The trainer uses seed 42, two CPU threads and deterministic PyTorch operations. It caches representations for permitted rows in memory with encoder dropout disabled. The run finished after 11 of at most 20 epochs and restored epoch 7 by validation macro F1, with lower validation loss as the tiebreaker and patience of four epochs. The audit found maximum lengths of 30 for training, 25 for intent validation and 23 for fallback validation, including special tokens. The 64-token limit truncated none of these rows. Exact timing, model configuration, package versions and token summaries are in [validation metrics](../reports/metrics/intent_validation.json).
 
-## Validation results
+## Phase 3 validation results
 
 | Model | Train accuracy | Val. accuracy | Macro precision | Macro recall | Macro F1 | Weighted F1 |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -30,13 +30,50 @@ DistilBERT had the higher validation macro F1, so it is the provisional model. T
 
 The scores are uncalibrated. At the selected cutoff the model still accepted an out-of-scope example, and both models missed every validation refund or withdrawal query. The corpus has 130 synthetic rows out of 153, with only seven independent intent groups in each held-out split. Verified FAQ matching and application routing remain necessary. These results describe the frozen validation rows and do not establish performance with student traffic.
 
-## Rebuild and inference
+## Phase 4 held-out results
 
-Install the project requirements in the existing .venv and use the PDFs and approved private Phase 2 inputs in the [dataset guide](dataset_preparation.md). Fetch the public model once with network access. The fetch uses a plain-file snapshot directory under `.hf_cache/distilbert-base-uncased/`. Training and inference use that pinned local snapshot.
+The two models scored 20 test queries in seven independent groups. Fallback used 12 additional queries in six independent groups, split equally between ambiguous and out-of-scope cases. The training-majority reference, financial aid and awards, reached 25% accuracy and 0.067 macro F1. [Frozen experiment](../reports/metrics/intent_experiment_freeze.json) · [Held-out metrics](../reports/metrics/intent_test.json)
+
+| Model | Correct / incorrect | Accuracy | Macro precision | Macro recall | Macro F1 | Weighted F1 |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| TF-IDF logistic regression | 13 / 7 | .650 | .778 | .750 | .708 | .617 |
+| Frozen DistilBERT head | 9 / 11 | .450 | .536 | .467 | .449 | .431 |
+
+| Label | Test rows | Groups | Baseline P / R / F1 | DistilBERT P / R / F1 |
+| --- | ---: | ---: | --- | --- |
+| Financial aid and awards | 5 | 1 | .500 / .800 / .615 | .429 / .600 / .500 |
+| Tuition payments | 4 | 2 | .500 / .500 / .500 | .286 / .500 / .364 |
+| Refunds and withdrawals | 2 | 1 | 1.000 / 1.000 / 1.000 | .000 / .000 / .000 |
+| Course registration | 5 | 1 | 1.000 / .200 / .333 | 1.000 / .200 / .333 |
+| Timetable access | 2 | 1 | .667 / 1.000 / .800 | .500 / .500 / .500 |
+| Student portal access | 2 | 1 | 1.000 / 1.000 / 1.000 | 1.000 / 1.000 / 1.000 |
+
+Baseline macro F1 rose from .555 on validation to .708 on test, while DistilBERT fell from .629 to .449. The ranking reversed on these groups. The test comparison did not replace the validation-selected DistilBERT model or cutoff.
+
+| Held-out fallback outcome | Baseline at .25 | DistilBERT at .30 |
+| --- | --- | --- |
+| Supported accepted (coverage) | 7/20 (35%) | 8/20 (40%) |
+| Supported rejected | 13/20 (65%) | 12/20 (60%) |
+| Correct / incorrect among accepted | 5 / 2 | 7 / 1 |
+| Accuracy among accepted | 5/7 (71.43%) | 7/8 (87.50%) |
+| Correct and accepted over supported | 5/20 (25%) | 7/20 (35%) |
+| Unsupported rejected | 11/12 (91.67%) | 9/12 (75%) |
+| Unsupported falsely accepted | 1/12 (8.33%) | 3/12 (25%) |
+| Ambiguous rejected | 5/6 | 5/6 |
+| Out-of-scope rejected | 6/6 | 4/6 |
+
+Both models missed the three validation refund rows. On test the baseline got both refund rows right and DistilBERT sent both to financial aid. Both cutoffs rejected those two rows, which were variants in one group. DistilBERT sent two financial-aid test rows to tuition, and both contained funding and payment language. It sent three of five registration rows in one group to tuition. It assigned one validation timetable query to portal access, while both models classified the two held-out portal rows correctly. DistilBERT's one incorrectly accepted test query was a timetable query assigned to financial aid. Both models accepted one ambiguous row as timetable access, and DistilBERT also accepted two out-of-scope rows as timetable access. These observations describe the examples and outputs. They do not establish which terms caused the predictions. Private validation and test decisions are recorded at `data/private/phase4/intent_error_analysis.json`.
+
+One intent test error changes accuracy by five percentage points. Most classes contain just one independent test group, and 130 of 153 intent examples are synthetic. Semantically similar examples can remain related across groups even after duplicate and paraphrase checks. Historical source answers need current verification. The scores are uncalibrated, and the cutoff result supports further verified retrieval and routing checks. The observed test difference does not establish statistical superiority or performance on live student traffic. Any model or cutoff change belongs to a future evaluation plan.
+
+## Restore, evaluate and run inference
+
+Install the project requirements and SciPy 1.18.1, the exact version checked by the baseline loader. Phase 4 did not alter the installed package or `requirements.txt`, so DVC still recognizes the approved training artifacts. Use the original PDFs and approved private package described in the [team handover](team_handover.md). Fetch the public model once if the pinned plain-file snapshot under `.hf_cache/distilbert-base-uncased/` is absent.
 
 ```bash
 python -m src.train_intent fetch
-python -m dvc repro
+python -m src.evaluate_intent verify
+python -m dvc repro --single-item evaluate_intent
 python -m dvc status
 python -m dvc dag
 python -m pytest -q
@@ -44,7 +81,7 @@ python -m nbconvert --to notebook --execute --inplace --ExecutePreprocessor.kern
 python -m src.inference "Where can I see the fee invoice for my mock enrolment?"
 ```
 
-`python -m src.train_intent train` runs the training stage directly after preparation. On a restricted Windows machine with a blocked DVC user cache, PowerShell can set `$env:DVC_SITE_CACHE_DIR = Join-Path (Get-Location) '.dvc\tmp\site-cache'`. Make sure the .venv interpreter is first on PATH when running DVC so its stage commands use that interpreter. The complete suite passed 48 tests with fictional fixtures and a tiny local encoder for unit tests. The actual DVC training run used the official pretrained weights.
+The evaluation-only DVC command preserves upstream artifacts. It ran once on the approved models and a repeated unchanged check skipped it. `dvc status` reported the pipeline up to date and `dvc dag` showed `prepare_data` → `train_intent` → `evaluate_intent`. DVC status alone cannot verify the external pretrained snapshot. On restricted Windows use `$env:DVC_SITE_CACHE_DIR = Join-Path (Get-Location) '.dvc\tmp\site-cache'`, and keep the .venv interpreter first on PATH. The complete suite passed 58 tests. The actual held-out run loaded the full approved pretrained model and compared strict score decisions with the application interface.
 
 The callable `src.inference.predict_intent(text)` loads the selected local model once on CPU and reuses its tokenizer. It returns the intent, top-class score and fallback flag. Blank or invalid input, missing/incompatible artifacts and prediction errors return `{"intent": null, "score": null, "recommend_fallback": true}` without including sensitive inputs or paths. The CLI supports `--model baseline` or `--model distilbert` to inspect either artifact using its saved cutoff.
 
