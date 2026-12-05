@@ -221,3 +221,47 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# CampusAssist AI local sources, secrets and private data
+/course_materials/
+/data/private/
+/.streamlit/credentials.toml
+/.aws/
+.env.*
+!.env.example
+secrets/
+credentials/
+credentials.json
+service-account*.json
+*.pem
+*.key
+*.p12
+
+# Machine-local settings, operating system files and temporary output
+/.vscode/
+/.idea/
+Thumbs.db
+Desktop.ini
+.DS_Store
+*.tmp
+*.swp
+*~
+
+# Local ML caches and training output
+/.hf_cache/
+/.model_cache/
+/runs/
+/lightning_logs/
+
+# Local materialized datasets and checkpoints. Track DVC pointers and
+# authorized samples outside these generated paths.
+/data/raw/local/
+/data/processed/faq_seed.csv
+/data/processed/faq_kb.csv
+/data/processed/intent_dataset.csv
+/data/processed/fallback_evaluation.csv
+/data/processed/distress_dataset.csv
+/model/intent/**
+!/model/intent/.gitkeep
+/model/distress/**
+!/model/distress/.gitkeep

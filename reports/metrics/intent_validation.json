@@ -1,0 +1,1980 @@
+{
+  "configuration": {
+    "baseline": {
+      "c": 1.0,
+      "max_iter": 1000,
+      "ngram_range": [
+        1,
+        2
+      ]
+    },
+    "cpu_threads": 2,
+    "phase2": {
+      "datasets": {
+        "fallback_evaluation.csv": "55dc1593c0b11440892c9f6b909d41da6a8d5e25a098d0bd83feaa3a58a74578",
+        "faq_seed.csv": "426272a9a12ea19458fe5653fa57f6b9298b976c31fad27055891fb5babd5826",
+        "intent_dataset.csv": "1650d21b781488922b79ead6d72be36792a1d80e5565e53485b1c2660faab6f8"
+      },
+      "split_sha256": "95cc0713fed815cf2ecaafe6000d817bf1322d5401b00cf22ac1e0c27f0ee438"
+    },
+    "seed": 42,
+    "threshold": {
+      "step_percent": 5
+    },
+    "transformer": {
+      "batch_size": 8,
+      "dropout": 0.2,
+      "learning_rate": 0.001,
+      "max_epochs": 20,
+      "max_length": 64,
+      "model_id": "distilbert/distilbert-base-uncased",
+      "patience": 4,
+      "revision": "12040accade4e8a0f71eabdb258fecc2e7e948be",
+      "weight_decay": 0.01
+    }
+  },
+  "held_out_performance_evaluated": false,
+  "labels": {
+    "course_registration": 3,
+    "financial_aid_awards": 0,
+    "refunds_withdrawals": 2,
+    "student_portal_access": 5,
+    "timetable_access": 4,
+    "tuition_payments": 1
+  },
+  "model_metadata": {
+    "artifact_sha256": {
+      "distilbert_head.safetensors": "0b2d82411a5f02412891b006b98d9c354b6ef5c4569cc95c401bba61d7a80d6f",
+      "intent_labels.json": "0b2a6b4d7d55f76c305d5b6f79243e9059dbb58e1650898568e26c36b4d0bb6d",
+      "intent_threshold.json": "3a46d3a0fe082c1d6e4e7d7053af534216489134e0d672af4ca0a68080476a31",
+      "intent_training_config.json": "6ac9e3945e5329b2a079adb7be28c14a847917fdcc86ee6313e7c1d19c437b34",
+      "tfidf_logreg.joblib": "0d465e13ac4da7aec4f6d31f98453da3a7052f10a06e0d3fb2f15273feabc75b"
+    },
+    "deterministic_algorithms": true,
+    "device": "cpu",
+    "encoder_config": {
+      "activation": "gelu",
+      "architectures": [
+        "DistilBertForMaskedLM"
+      ],
+      "attention_dropout": 0.1,
+      "dim": 768,
+      "dropout": 0.1,
+      "hidden_dim": 3072,
+      "initializer_range": 0.02,
+      "max_position_embeddings": 512,
+      "model_type": "distilbert",
+      "n_heads": 12,
+      "n_layers": 6,
+      "pad_token_id": 0,
+      "qa_dropout": 0.1,
+      "seq_classif_dropout": 0.2,
+      "sinusoidal_pos_embds": false,
+      "tie_weights_": true,
+      "transformers_version": "4.10.0.dev0",
+      "vocab_size": 30522
+    },
+    "encoder_model_id": "distilbert/distilbert-base-uncased",
+    "encoder_revision": "12040accade4e8a0f71eabdb258fecc2e7e948be",
+    "format_version": 1,
+    "package_versions": {
+      "huggingface-hub": "0.36.2",
+      "joblib": "1.6.0",
+      "numpy": "2.5.5",
+      "safetensors": "0.8.0",
+      "scikit-learn": "1.9.1",
+      "scipy": "1.18.1",
+      "torch": "2.15.0+cpu",
+      "transformers": "4.57.6"
+    },
+    "parameter_counts": {
+      "frozen": 66362880,
+      "total": 66367494,
+      "trainable": 4614
+    },
+    "selected_model": "distilbert",
+    "snapshot_sha256": {
+      "config.json": "69c94b0222d5d1f4b0ad027ca7416cdafb98378cbbb8305d0bf47c9365c60c83",
+      "model.safetensors": "5e3f1108e3cb34ee048634875d8482665b65ac713291a7e32396fb18f6ff0063",
+      "tokenizer.json": "ce64fce797c24f68df90b40a3f74f579b336a493db14bd583fd520ea0d8c9a98",
+      "tokenizer_config.json": "a025160ef0431f1a392f6f050c1310f4c5d9fb6f275932dbccba73c4d214bf10",
+      "vocab.txt": "07eced375cec144d27c900241f3e339478dec958f92fddbc551f295c992038a3"
+    },
+    "tokenizer_revision": "12040accade4e8a0f71eabdb258fecc2e7e948be"
+  },
+  "model_selection": {
+    "model": "distilbert",
+    "threshold": 0.3
+  },
+  "models": {
+    "baseline": {
+      "fit_seconds": 0.043,
+      "threshold_selection": {
+        "by_case_type": {
+          "ambiguous": {
+            "accepted": 1,
+            "false_acceptance_rate": 0.16666666666666666,
+            "rejected": 5,
+            "rejection_rate": 0.8333333333333334,
+            "total": 6
+          },
+          "out_of_scope": {
+            "accepted": 0,
+            "false_acceptance_rate": 0.0,
+            "rejected": 6,
+            "rejection_rate": 1.0,
+            "total": 6
+          }
+        },
+        "in_scope": {
+          "accepted": 9,
+          "accuracy_among_accepted": 0.8888888888888888,
+          "correct_and_accepted": 8,
+          "correct_and_accepted_proportion": 0.32,
+          "coverage": 0.36,
+          "rejected": 16,
+          "rejection_rate": 0.64,
+          "total": 25
+        },
+        "objective": 0.6183333333333333,
+        "threshold": 0.25,
+        "unsupported": {
+          "accepted": 1,
+          "false_acceptance_rate": 0.08333333333333333,
+          "rejected": 11,
+          "rejection_rate": 0.9166666666666666,
+          "total": 12
+        }
+      },
+      "threshold_sweep": [
+        {
+          "by_case_type": {
+            "ambiguous": {
+              "accepted": 6,
+              "false_acceptance_rate": 1.0,
+              "rejected": 0,
+              "rejection_rate": 0.0,
+              "total": 6
+            },
+            "out_of_scope": {
+              "accepted": 6,
+              "false_acceptance_rate": 1.0,
+              "rejected": 0,
+              "rejection_rate": 0.0,
+              "total": 6
+            }
+          },
+          "in_scope": {
+            "accepted": 25,
+            "accuracy_among_accepted": 0.64,
+            "correct_and_accepted": 16,
+            "correct_and_accepted_proportion": 0.64,
+            "coverage": 1.0,
+            "rejected": 0,
+            "rejection_rate": 0.0,
+            "total": 25
+          },
+          "objective": 0.32,
+          "threshold": 0.0,
+          "unsupported": {
+            "accepted": 12,
+            "false_acceptance_rate": 1.0,
+            "rejected": 0,
+            "rejection_rate": 0.0,
+            "total": 12
+          }
+        },
+        {
+          "by_case_type": {
+            "ambiguous": {
+              "accepted": 6,
+              "false_acceptance_rate": 1.0,
+              "rejected": 0,
+              "rejection_rate": 0.0,
+              "total": 6
+            },
+            "out_of_scope": {
+              "accepted": 6,
+              "false_acceptance_rate": 1.0,
+              "rejected": 0,
+              "rejection_rate": 0.0,
+              "total": 6
+            }
+          },
+          "in_scope": {
+            "accepted": 25,
+            "accuracy_among_accepted": 0.64,
+            "correct_and_accepted": 16,
+            "correct_and_accepted_proportion": 0.64,
+            "coverage": 1.0,
+            "rejected": 0,
+            "rejection_rate": 0.0,
+            "total": 25
+          },
+          "objective": 0.32,
+          "threshold": 0.05,
+          "unsupported": {
+            "accepted": 12,
+            "false_acceptance_rate": 1.0,
+            "rejected": 0,
+            "rejection_rate": 0.0,
+            "total": 12
+          }
+        },
+        {
+          "by_case_type": {
+            "ambiguous": {
+              "accepted": 6,
+              "false_acceptance_rate": 1.0,
+              "rejected": 0,
+              "rejection_rate": 0.0,
+              "total": 6
+            },
+            "out_of_scope": {
+              "accepted": 6,
+              "false_acceptance_rate": 1.0,
+              "rejected": 0,
+              "rejection_rate": 0.0,
+              "total": 6
+            }
+          },
+          "in_scope": {
+            "accepted": 25,
+            "accuracy_among_accepted": 0.64,
+            "correct_and_accepted": 16,
+            "correct_and_accepted_proportion": 0.64,
+            "coverage": 1.0,
+            "rejected": 0,
+            "rejection_rate": 0.0,
+            "total": 25
+          },
+          "objective": 0.32,
+          "threshold": 0.1,
+          "unsupported": {
+            "accepted": 12,
+            "false_acceptance_rate": 1.0,
+            "rejected": 0,
+            "rejection_rate": 0.0,
+            "total": 12
+          }
+        },
+        {
+          "by_case_type": {
+            "ambiguous": {
+              "accepted": 6,
+              "false_acceptance_rate": 1.0,
+              "rejected": 0,
+              "rejection_rate": 0.0,
+              "total": 6
+            },
+            "out_of_scope": {
+              "accepted": 6,
+              "false_acceptance_rate": 1.0,
+              "rejected": 0,
+              "rejection_rate": 0.0,
+              "total": 6
+            }
+          },
+          "in_scope": {
+            "accepted": 25,
+            "accuracy_among_accepted": 0.64,
+            "correct_and_accepted": 16,
+            "correct_and_accepted_proportion": 0.64,
+            "coverage": 1.0,
+            "rejected": 0,
+            "rejection_rate": 0.0,
+            "total": 25
+          },
+          "objective": 0.32,
+          "threshold": 0.15,
+          "unsupported": {
+            "accepted": 12,
+            "false_acceptance_rate": 1.0,
+            "rejected": 0,
+            "rejection_rate": 0.0,
+            "total": 12
+          }
+        },
+        {
+          "by_case_type": {
+            "ambiguous": {
+              "accepted": 4,
+              "false_acceptance_rate": 0.6666666666666666,
+              "rejected": 2,
+              "rejection_rate": 0.3333333333333333,
+              "total": 6
+            },
+            "out_of_scope": {
+              "accepted": 5,
+              "false_acceptance_rate": 0.8333333333333334,
+              "rejected": 1,
+              "rejection_rate": 0.16666666666666666,
+              "total": 6
+            }
+          },
+          "in_scope": {
+            "accepted": 22,
+            "accuracy_among_accepted": 0.7272727272727273,
+            "correct_and_accepted": 16,
+            "correct_and_accepted_proportion": 0.64,
+            "coverage": 0.88,
+            "rejected": 3,
+            "rejection_rate": 0.12,
+            "total": 25
+          },
+          "objective": 0.445,
+          "threshold": 0.2,
+          "unsupported": {
+            "accepted": 9,
+            "false_acceptance_rate": 0.75,
+            "rejected": 3,
+            "rejection_rate": 0.25,
+            "total": 12
+          }
+        },
+        {
+          "by_case_type": {
+            "ambiguous": {
+              "accepted": 1,
+              "false_acceptance_rate": 0.16666666666666666,
+              "rejected": 5,
+              "rejection_rate": 0.8333333333333334,
+              "total": 6
+            },
+            "out_of_scope": {
+              "accepted": 0,
+              "false_acceptance_rate": 0.0,
+              "rejected": 6,
+              "rejection_rate": 1.0,
+              "total": 6
+            }
+          },
+          "in_scope": {
+            "accepted": 9,
+            "accuracy_among_accepted": 0.8888888888888888,
+            "correct_and_accepted": 8,
+            "correct_and_accepted_proportion": 0.32,
+            "coverage": 0.36,
+            "rejected": 16,
+            "rejection_rate": 0.64,
+            "total": 25
+          },
+          "objective": 0.6183333333333333,
+          "threshold": 0.25,
+          "unsupported": {
+            "accepted": 1,
+            "false_acceptance_rate": 0.08333333333333333,
+            "rejected": 11,
+            "rejection_rate": 0.9166666666666666,
+            "total": 12
+          }
+        },
+        {
+          "by_case_type": {
+            "ambiguous": {
+              "accepted": 0,
+              "false_acceptance_rate": 0.0,
+              "rejected": 6,
+              "rejection_rate": 1.0,
+              "total": 6
+            },
+            "out_of_scope": {
+              "accepted": 0,
+              "false_acceptance_rate": 0.0,
+              "rejected": 6,
+              "rejection_rate": 1.0,
+              "total": 6
+            }
+          },
+          "in_scope": {
+            "accepted": 1,
+            "accuracy_among_accepted": 1.0,
+            "correct_and_accepted": 1,
+            "correct_and_accepted_proportion": 0.04,
+            "coverage": 0.04,
+            "rejected": 24,
+            "rejection_rate": 0.96,
+            "total": 25
+          },
+          "objective": 0.52,
+          "threshold": 0.3,
+          "unsupported": {
+            "accepted": 0,
+            "false_acceptance_rate": 0.0,
+            "rejected": 12,
+            "rejection_rate": 1.0,
+            "total": 12
+          }
+        },
+        {
+          "by_case_type": {
+            "ambiguous": {
+              "accepted": 0,
+              "false_acceptance_rate": 0.0,
+              "rejected": 6,
+              "rejection_rate": 1.0,
+              "total": 6
+            },
+            "out_of_scope": {
+              "accepted": 0,
+              "false_acceptance_rate": 0.0,
+              "rejected": 6,
+              "rejection_rate": 1.0,
+              "total": 6
+            }
+          },
+          "in_scope": {
+            "accepted": 1,
+            "accuracy_among_accepted": 1.0,
+            "correct_and_accepted": 1,
+            "correct_and_accepted_proportion": 0.04,
+            "coverage": 0.04,
+            "rejected": 24,
+            "rejection_rate": 0.96,
+            "total": 25
+          },
+          "objective": 0.52,
+          "threshold": 0.35,
+          "unsupported": {
+            "accepted": 0,
+            "false_acceptance_rate": 0.0,
+            "rejected": 12,
+            "rejection_rate": 1.0,
+            "total": 12
+          }
+        },
+        {
+          "by_case_type": {
+            "ambiguous": {
+              "accepted": 0,
+              "false_acceptance_rate": 0.0,
+              "rejected": 6,
+              "rejection_rate": 1.0,
+              "total": 6
+            },
+            "out_of_scope": {
+              "accepted": 0,
+              "false_acceptance_rate": 0.0,
+              "rejected": 6,
+              "rejection_rate": 1.0,
+              "total": 6
+            }
+          },
+          "in_scope": {
+            "accepted": 1,
+            "accuracy_among_accepted": 1.0,
+            "correct_and_accepted": 1,
+            "correct_and_accepted_proportion": 0.04,
+            "coverage": 0.04,
+            "rejected": 24,
+            "rejection_rate": 0.96,
+            "total": 25
+          },
+          "objective": 0.52,
+          "threshold": 0.4,
+          "unsupported": {
+            "accepted": 0,
+            "false_acceptance_rate": 0.0,
+            "rejected": 12,
+            "rejection_rate": 1.0,
+            "total": 12
+          }
+        },
+        {
+          "by_case_type": {
+            "ambiguous": {
+              "accepted": 0,
+              "false_acceptance_rate": 0.0,
+              "rejected": 6,
+              "rejection_rate": 1.0,
+              "total": 6
+            },
+            "out_of_scope": {
+              "accepted": 0,
+              "false_acceptance_rate": 0.0,
+              "rejected": 6,
+              "rejection_rate": 1.0,
+              "total": 6
+            }
+          },
+          "in_scope": {
+            "accepted": 0,
+            "accuracy_among_accepted": null,
+            "correct_and_accepted": 0,
+            "correct_and_accepted_proportion": 0.0,
+            "coverage": 0.0,
+            "rejected": 25,
+            "rejection_rate": 1.0,
+            "total": 25
+          },
+          "objective": 0.5,
+          "threshold": 0.45,
+          "unsupported": {
+            "accepted": 0,
+            "false_acceptance_rate": 0.0,
+            "rejected": 12,
+            "rejection_rate": 1.0,
+            "total": 12
+          }
+        },
+        {
+          "by_case_type": {
+            "ambiguous": {
+              "accepted": 0,
+              "false_acceptance_rate": 0.0,
+              "rejected": 6,
+              "rejection_rate": 1.0,
+              "total": 6
+            },
+            "out_of_scope": {
+              "accepted": 0,
+              "false_acceptance_rate": 0.0,
+              "rejected": 6,
+              "rejection_rate": 1.0,
+              "total": 6
+            }
+          },
+          "in_scope": {
+            "accepted": 0,
+            "accuracy_among_accepted": null,
+            "correct_and_accepted": 0,
+            "correct_and_accepted_proportion": 0.0,
+            "coverage": 0.0,
+            "rejected": 25,
+            "rejection_rate": 1.0,
+            "total": 25
+          },
+          "objective": 0.5,
+          "threshold": 0.5,
+          "unsupported": {
+            "accepted": 0,
+            "false_acceptance_rate": 0.0,
+            "rejected": 12,
+            "rejection_rate": 1.0,
+            "total": 12
+          }
+        },
+        {
+          "by_case_type": {
+            "ambiguous": {
+              "accepted": 0,
+              "false_acceptance_rate": 0.0,
+              "rejected": 6,
+              "rejection_rate": 1.0,
+              "total": 6
+            },
+            "out_of_scope": {
+              "accepted": 0,
+              "false_acceptance_rate": 0.0,
+              "rejected": 6,
+              "rejection_rate": 1.0,
+              "total": 6
+            }
+          },
+          "in_scope": {
+            "accepted": 0,
+            "accuracy_among_accepted": null,
+            "correct_and_accepted": 0,
+            "correct_and_accepted_proportion": 0.0,
+            "coverage": 0.0,
+            "rejected": 25,
+            "rejection_rate": 1.0,
+            "total": 25
+          },
+          "objective": 0.5,
+          "threshold": 0.55,
+          "unsupported": {
+            "accepted": 0,
+            "false_acceptance_rate": 0.0,
+            "rejected": 12,
+            "rejection_rate": 1.0,
+            "total": 12
+          }
+        },
+        {
+          "by_case_type": {
+            "ambiguous": {
+              "accepted": 0,
+              "false_acceptance_rate": 0.0,
+              "rejected": 6,
+              "rejection_rate": 1.0,
+              "total": 6
+            },
+            "out_of_scope": {
+              "accepted": 0,
+              "false_acceptance_rate": 0.0,
+              "rejected": 6,
+              "rejection_rate": 1.0,
+              "total": 6
+            }
+          },
+          "in_scope": {
+            "accepted": 0,
+            "accuracy_among_accepted": null,
+            "correct_and_accepted": 0,
+            "correct_and_accepted_proportion": 0.0,
+            "coverage": 0.0,
+            "rejected": 25,
+            "rejection_rate": 1.0,
+            "total": 25
+          },
+          "objective": 0.5,
+          "threshold": 0.6,
+          "unsupported": {
+            "accepted": 0,
+            "false_acceptance_rate": 0.0,
+            "rejected": 12,
+            "rejection_rate": 1.0,
+            "total": 12
+          }
+        },
+        {
+          "by_case_type": {
+            "ambiguous": {
+              "accepted": 0,
+              "false_acceptance_rate": 0.0,
+              "rejected": 6,
+              "rejection_rate": 1.0,
+              "total": 6
+            },
+            "out_of_scope": {
+              "accepted": 0,
+              "false_acceptance_rate": 0.0,
+              "rejected": 6,
+              "rejection_rate": 1.0,
+              "total": 6
+            }
+          },
+          "in_scope": {
+            "accepted": 0,
+            "accuracy_among_accepted": null,
+            "correct_and_accepted": 0,
+            "correct_and_accepted_proportion": 0.0,
+            "coverage": 0.0,
+            "rejected": 25,
+            "rejection_rate": 1.0,
+            "total": 25
+          },
+          "objective": 0.5,
+          "threshold": 0.65,
+          "unsupported": {
+            "accepted": 0,
+            "false_acceptance_rate": 0.0,
+            "rejected": 12,
+            "rejection_rate": 1.0,
+            "total": 12
+          }
+        },
+        {
+          "by_case_type": {
+            "ambiguous": {
+              "accepted": 0,
+              "false_acceptance_rate": 0.0,
+              "rejected": 6,
+              "rejection_rate": 1.0,
+              "total": 6
+            },
+            "out_of_scope": {
+              "accepted": 0,
+              "false_acceptance_rate": 0.0,
+              "rejected": 6,
+              "rejection_rate": 1.0,
+              "total": 6
+            }
+          },
+          "in_scope": {
+            "accepted": 0,
+            "accuracy_among_accepted": null,
+            "correct_and_accepted": 0,
+            "correct_and_accepted_proportion": 0.0,
+            "coverage": 0.0,
+            "rejected": 25,
+            "rejection_rate": 1.0,
+            "total": 25
+          },
+          "objective": 0.5,
+          "threshold": 0.7,
+          "unsupported": {
+            "accepted": 0,
+            "false_acceptance_rate": 0.0,
+            "rejected": 12,
+            "rejection_rate": 1.0,
+            "total": 12
+          }
+        },
+        {
+          "by_case_type": {
+            "ambiguous": {
+              "accepted": 0,
+              "false_acceptance_rate": 0.0,
+              "rejected": 6,
+              "rejection_rate": 1.0,
+              "total": 6
+            },
+            "out_of_scope": {
+              "accepted": 0,
+              "false_acceptance_rate": 0.0,
+              "rejected": 6,
+              "rejection_rate": 1.0,
+              "total": 6
+            }
+          },
+          "in_scope": {
+            "accepted": 0,
+            "accuracy_among_accepted": null,
+            "correct_and_accepted": 0,
+            "correct_and_accepted_proportion": 0.0,
+            "coverage": 0.0,
+            "rejected": 25,
+            "rejection_rate": 1.0,
+            "total": 25
+          },
+          "objective": 0.5,
+          "threshold": 0.75,
+          "unsupported": {
+            "accepted": 0,
+            "false_acceptance_rate": 0.0,
+            "rejected": 12,
+            "rejection_rate": 1.0,
+            "total": 12
+          }
+        },
+        {
+          "by_case_type": {
+            "ambiguous": {
+              "accepted": 0,
+              "false_acceptance_rate": 0.0,
+              "rejected": 6,
+              "rejection_rate": 1.0,
+              "total": 6
+            },
+            "out_of_scope": {
+              "accepted": 0,
+              "false_acceptance_rate": 0.0,
+              "rejected": 6,
+              "rejection_rate": 1.0,
+              "total": 6
+            }
+          },
+          "in_scope": {
+            "accepted": 0,
+            "accuracy_among_accepted": null,
+            "correct_and_accepted": 0,
+            "correct_and_accepted_proportion": 0.0,
+            "coverage": 0.0,
+            "rejected": 25,
+            "rejection_rate": 1.0,
+            "total": 25
+          },
+          "objective": 0.5,
+          "threshold": 0.8,
+          "unsupported": {
+            "accepted": 0,
+            "false_acceptance_rate": 0.0,
+            "rejected": 12,
+            "rejection_rate": 1.0,
+            "total": 12
+          }
+        },
+        {
+          "by_case_type": {
+            "ambiguous": {
+              "accepted": 0,
+              "false_acceptance_rate": 0.0,
+              "rejected": 6,
+              "rejection_rate": 1.0,
+              "total": 6
+            },
+            "out_of_scope": {
+              "accepted": 0,
+              "false_acceptance_rate": 0.0,
+              "rejected": 6,
+              "rejection_rate": 1.0,
+              "total": 6
+            }
+          },
+          "in_scope": {
+            "accepted": 0,
+            "accuracy_among_accepted": null,
+            "correct_and_accepted": 0,
+            "correct_and_accepted_proportion": 0.0,
+            "coverage": 0.0,
+            "rejected": 25,
+            "rejection_rate": 1.0,
+            "total": 25
+          },
+          "objective": 0.5,
+          "threshold": 0.85,
+          "unsupported": {
+            "accepted": 0,
+            "false_acceptance_rate": 0.0,
+            "rejected": 12,
+            "rejection_rate": 1.0,
+            "total": 12
+          }
+        },
+        {
+          "by_case_type": {
+            "ambiguous": {
+              "accepted": 0,
+              "false_acceptance_rate": 0.0,
+              "rejected": 6,
+              "rejection_rate": 1.0,
+              "total": 6
+            },
+            "out_of_scope": {
+              "accepted": 0,
+              "false_acceptance_rate": 0.0,
+              "rejected": 6,
+              "rejection_rate": 1.0,
+              "total": 6
+            }
+          },
+          "in_scope": {
+            "accepted": 0,
+            "accuracy_among_accepted": null,
+            "correct_and_accepted": 0,
+            "correct_and_accepted_proportion": 0.0,
+            "coverage": 0.0,
+            "rejected": 25,
+            "rejection_rate": 1.0,
+            "total": 25
+          },
+          "objective": 0.5,
+          "threshold": 0.9,
+          "unsupported": {
+            "accepted": 0,
+            "false_acceptance_rate": 0.0,
+            "rejected": 12,
+            "rejection_rate": 1.0,
+            "total": 12
+          }
+        },
+        {
+          "by_case_type": {
+            "ambiguous": {
+              "accepted": 0,
+              "false_acceptance_rate": 0.0,
+              "rejected": 6,
+              "rejection_rate": 1.0,
+              "total": 6
+            },
+            "out_of_scope": {
+              "accepted": 0,
+              "false_acceptance_rate": 0.0,
+              "rejected": 6,
+              "rejection_rate": 1.0,
+              "total": 6
+            }
+          },
+          "in_scope": {
+            "accepted": 0,
+            "accuracy_among_accepted": null,
+            "correct_and_accepted": 0,
+            "correct_and_accepted_proportion": 0.0,
+            "coverage": 0.0,
+            "rejected": 25,
+            "rejection_rate": 1.0,
+            "total": 25
+          },
+          "objective": 0.5,
+          "threshold": 0.95,
+          "unsupported": {
+            "accepted": 0,
+            "false_acceptance_rate": 0.0,
+            "rejected": 12,
+            "rejection_rate": 1.0,
+            "total": 12
+          }
+        },
+        {
+          "by_case_type": {
+            "ambiguous": {
+              "accepted": 0,
+              "false_acceptance_rate": 0.0,
+              "rejected": 6,
+              "rejection_rate": 1.0,
+              "total": 6
+            },
+            "out_of_scope": {
+              "accepted": 0,
+              "false_acceptance_rate": 0.0,
+              "rejected": 6,
+              "rejection_rate": 1.0,
+              "total": 6
+            }
+          },
+          "in_scope": {
+            "accepted": 0,
+            "accuracy_among_accepted": null,
+            "correct_and_accepted": 0,
+            "correct_and_accepted_proportion": 0.0,
+            "coverage": 0.0,
+            "rejected": 25,
+            "rejection_rate": 1.0,
+            "total": 25
+          },
+          "objective": 0.5,
+          "threshold": 1.0,
+          "unsupported": {
+            "accepted": 0,
+            "false_acceptance_rate": 0.0,
+            "rejected": 12,
+            "rejection_rate": 1.0,
+            "total": 12
+          }
+        }
+      ],
+      "training_accuracy": 1.0,
+      "validation": {
+        "accuracy": 0.64,
+        "confusion_matrix": [
+          [
+            5,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            3,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            2,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            1,
+            0,
+            1
+          ],
+          [
+            1,
+            3,
+            0,
+            0,
+            5,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            2
+          ]
+        ],
+        "macro_f1": 0.5548285048285049,
+        "macro_precision": 0.611111111111111,
+        "macro_recall": 0.6481481481481483,
+        "per_class": {
+          "course_registration": {
+            "f1": 0.5,
+            "precision": 1.0,
+            "recall": 0.3333333333333333,
+            "support": 3
+          },
+          "financial_aid_awards": {
+            "f1": 0.7692307692307693,
+            "precision": 0.625,
+            "recall": 1.0,
+            "support": 5
+          },
+          "refunds_withdrawals": {
+            "f1": 0.0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "support": 3
+          },
+          "student_portal_access": {
+            "f1": 0.8,
+            "precision": 0.6666666666666666,
+            "recall": 1.0,
+            "support": 2
+          },
+          "timetable_access": {
+            "f1": 0.7142857142857143,
+            "precision": 1.0,
+            "recall": 0.5555555555555556,
+            "support": 9
+          },
+          "tuition_payments": {
+            "f1": 0.5454545454545454,
+            "precision": 0.375,
+            "recall": 1.0,
+            "support": 3
+          }
+        },
+        "weighted_f1": 0.6004435564435564
+      }
+    },
+    "distilbert": {
+      "best_epoch": 7,
+      "completed_epochs": 11,
+      "feature_setup_seconds": 2.934,
+      "head_fit_seconds": 0.209,
+      "threshold_selection": {
+        "by_case_type": {
+          "ambiguous": {
+            "accepted": 0,
+            "false_acceptance_rate": 0.0,
+            "rejected": 6,
+            "rejection_rate": 1.0,
+            "total": 6
+          },
+          "out_of_scope": {
+            "accepted": 1,
+            "false_acceptance_rate": 0.16666666666666666,
+            "rejected": 5,
+            "rejection_rate": 0.8333333333333334,
+            "total": 6
+          }
+        },
+        "in_scope": {
+          "accepted": 11,
+          "accuracy_among_accepted": 0.9090909090909091,
+          "correct_and_accepted": 10,
+          "correct_and_accepted_proportion": 0.4,
+          "coverage": 0.44,
+          "rejected": 14,
+          "rejection_rate": 0.56,
+          "total": 25
+        },
+        "objective": 0.6583333333333333,
+        "threshold": 0.3,
+        "unsupported": {
+          "accepted": 1,
+          "false_acceptance_rate": 0.08333333333333333,
+          "rejected": 11,
+          "rejection_rate": 0.9166666666666666,
+          "total": 12
+        }
+      },
+      "threshold_sweep": [
+        {
+          "by_case_type": {
+            "ambiguous": {
+              "accepted": 6,
+              "false_acceptance_rate": 1.0,
+              "rejected": 0,
+              "rejection_rate": 0.0,
+              "total": 6
+            },
+            "out_of_scope": {
+              "accepted": 6,
+              "false_acceptance_rate": 1.0,
+              "rejected": 0,
+              "rejection_rate": 0.0,
+              "total": 6
+            }
+          },
+          "in_scope": {
+            "accepted": 25,
+            "accuracy_among_accepted": 0.72,
+            "correct_and_accepted": 18,
+            "correct_and_accepted_proportion": 0.72,
+            "coverage": 1.0,
+            "rejected": 0,
+            "rejection_rate": 0.0,
+            "total": 25
+          },
+          "objective": 0.36,
+          "threshold": 0.0,
+          "unsupported": {
+            "accepted": 12,
+            "false_acceptance_rate": 1.0,
+            "rejected": 0,
+            "rejection_rate": 0.0,
+            "total": 12
+          }
+        },
+        {
+          "by_case_type": {
+            "ambiguous": {
+              "accepted": 6,
+              "false_acceptance_rate": 1.0,
+              "rejected": 0,
+              "rejection_rate": 0.0,
+              "total": 6
+            },
+            "out_of_scope": {
+              "accepted": 6,
+              "false_acceptance_rate": 1.0,
+              "rejected": 0,
+              "rejection_rate": 0.0,
+              "total": 6
+            }
+          },
+          "in_scope": {
+            "accepted": 25,
+            "accuracy_among_accepted": 0.72,
+            "correct_and_accepted": 18,
+            "correct_and_accepted_proportion": 0.72,
+            "coverage": 1.0,
+            "rejected": 0,
+            "rejection_rate": 0.0,
+            "total": 25
+          },
+          "objective": 0.36,
+          "threshold": 0.05,
+          "unsupported": {
+            "accepted": 12,
+            "false_acceptance_rate": 1.0,
+            "rejected": 0,
+            "rejection_rate": 0.0,
+            "total": 12
+          }
+        },
+        {
+          "by_case_type": {
+            "ambiguous": {
+              "accepted": 6,
+              "false_acceptance_rate": 1.0,
+              "rejected": 0,
+              "rejection_rate": 0.0,
+              "total": 6
+            },
+            "out_of_scope": {
+              "accepted": 6,
+              "false_acceptance_rate": 1.0,
+              "rejected": 0,
+              "rejection_rate": 0.0,
+              "total": 6
+            }
+          },
+          "in_scope": {
+            "accepted": 25,
+            "accuracy_among_accepted": 0.72,
+            "correct_and_accepted": 18,
+            "correct_and_accepted_proportion": 0.72,
+            "coverage": 1.0,
+            "rejected": 0,
+            "rejection_rate": 0.0,
+            "total": 25
+          },
+          "objective": 0.36,
+          "threshold": 0.1,
+          "unsupported": {
+            "accepted": 12,
+            "false_acceptance_rate": 1.0,
+            "rejected": 0,
+            "rejection_rate": 0.0,
+            "total": 12
+          }
+        },
+        {
+          "by_case_type": {
+            "ambiguous": {
+              "accepted": 6,
+              "false_acceptance_rate": 1.0,
+              "rejected": 0,
+              "rejection_rate": 0.0,
+              "total": 6
+            },
+            "out_of_scope": {
+              "accepted": 6,
+              "false_acceptance_rate": 1.0,
+              "rejected": 0,
+              "rejection_rate": 0.0,
+              "total": 6
+            }
+          },
+          "in_scope": {
+            "accepted": 25,
+            "accuracy_among_accepted": 0.72,
+            "correct_and_accepted": 18,
+            "correct_and_accepted_proportion": 0.72,
+            "coverage": 1.0,
+            "rejected": 0,
+            "rejection_rate": 0.0,
+            "total": 25
+          },
+          "objective": 0.36,
+          "threshold": 0.15,
+          "unsupported": {
+            "accepted": 12,
+            "false_acceptance_rate": 1.0,
+            "rejected": 0,
+            "rejection_rate": 0.0,
+            "total": 12
+          }
+        },
+        {
+          "by_case_type": {
+            "ambiguous": {
+              "accepted": 5,
+              "false_acceptance_rate": 0.8333333333333334,
+              "rejected": 1,
+              "rejection_rate": 0.16666666666666666,
+              "total": 6
+            },
+            "out_of_scope": {
+              "accepted": 6,
+              "false_acceptance_rate": 1.0,
+              "rejected": 0,
+              "rejection_rate": 0.0,
+              "total": 6
+            }
+          },
+          "in_scope": {
+            "accepted": 24,
+            "accuracy_among_accepted": 0.7083333333333334,
+            "correct_and_accepted": 17,
+            "correct_and_accepted_proportion": 0.68,
+            "coverage": 0.96,
+            "rejected": 1,
+            "rejection_rate": 0.04,
+            "total": 25
+          },
+          "objective": 0.3816666666666667,
+          "threshold": 0.2,
+          "unsupported": {
+            "accepted": 11,
+            "false_acceptance_rate": 0.9166666666666666,
+            "rejected": 1,
+            "rejection_rate": 0.08333333333333333,
+            "total": 12
+          }
+        },
+        {
+          "by_case_type": {
+            "ambiguous": {
+              "accepted": 3,
+              "false_acceptance_rate": 0.5,
+              "rejected": 3,
+              "rejection_rate": 0.5,
+              "total": 6
+            },
+            "out_of_scope": {
+              "accepted": 4,
+              "false_acceptance_rate": 0.6666666666666666,
+              "rejected": 2,
+              "rejection_rate": 0.3333333333333333,
+              "total": 6
+            }
+          },
+          "in_scope": {
+            "accepted": 20,
+            "accuracy_among_accepted": 0.85,
+            "correct_and_accepted": 17,
+            "correct_and_accepted_proportion": 0.68,
+            "coverage": 0.8,
+            "rejected": 5,
+            "rejection_rate": 0.2,
+            "total": 25
+          },
+          "objective": 0.5483333333333333,
+          "threshold": 0.25,
+          "unsupported": {
+            "accepted": 7,
+            "false_acceptance_rate": 0.5833333333333334,
+            "rejected": 5,
+            "rejection_rate": 0.4166666666666667,
+            "total": 12
+          }
+        },
+        {
+          "by_case_type": {
+            "ambiguous": {
+              "accepted": 0,
+              "false_acceptance_rate": 0.0,
+              "rejected": 6,
+              "rejection_rate": 1.0,
+              "total": 6
+            },
+            "out_of_scope": {
+              "accepted": 1,
+              "false_acceptance_rate": 0.16666666666666666,
+              "rejected": 5,
+              "rejection_rate": 0.8333333333333334,
+              "total": 6
+            }
+          },
+          "in_scope": {
+            "accepted": 11,
+            "accuracy_among_accepted": 0.9090909090909091,
+            "correct_and_accepted": 10,
+            "correct_and_accepted_proportion": 0.4,
+            "coverage": 0.44,
+            "rejected": 14,
+            "rejection_rate": 0.56,
+            "total": 25
+          },
+          "objective": 0.6583333333333333,
+          "threshold": 0.3,
+          "unsupported": {
+            "accepted": 1,
+            "false_acceptance_rate": 0.08333333333333333,
+            "rejected": 11,
+            "rejection_rate": 0.9166666666666666,
+            "total": 12
+          }
+        },
+        {
+          "by_case_type": {
+            "ambiguous": {
+              "accepted": 0,
+              "false_acceptance_rate": 0.0,
+              "rejected": 6,
+              "rejection_rate": 1.0,
+              "total": 6
+            },
+            "out_of_scope": {
+              "accepted": 1,
+              "false_acceptance_rate": 0.16666666666666666,
+              "rejected": 5,
+              "rejection_rate": 0.8333333333333334,
+              "total": 6
+            }
+          },
+          "in_scope": {
+            "accepted": 3,
+            "accuracy_among_accepted": 0.6666666666666666,
+            "correct_and_accepted": 2,
+            "correct_and_accepted_proportion": 0.08,
+            "coverage": 0.12,
+            "rejected": 22,
+            "rejection_rate": 0.88,
+            "total": 25
+          },
+          "objective": 0.4983333333333333,
+          "threshold": 0.35,
+          "unsupported": {
+            "accepted": 1,
+            "false_acceptance_rate": 0.08333333333333333,
+            "rejected": 11,
+            "rejection_rate": 0.9166666666666666,
+            "total": 12
+          }
+        },
+        {
+          "by_case_type": {
+            "ambiguous": {
+              "accepted": 0,
+              "false_acceptance_rate": 0.0,
+              "rejected": 6,
+              "rejection_rate": 1.0,
+              "total": 6
+            },
+            "out_of_scope": {
+              "accepted": 0,
+              "false_acceptance_rate": 0.0,
+              "rejected": 6,
+              "rejection_rate": 1.0,
+              "total": 6
+            }
+          },
+          "in_scope": {
+            "accepted": 2,
+            "accuracy_among_accepted": 0.5,
+            "correct_and_accepted": 1,
+            "correct_and_accepted_proportion": 0.04,
+            "coverage": 0.08,
+            "rejected": 23,
+            "rejection_rate": 0.92,
+            "total": 25
+          },
+          "objective": 0.52,
+          "threshold": 0.4,
+          "unsupported": {
+            "accepted": 0,
+            "false_acceptance_rate": 0.0,
+            "rejected": 12,
+            "rejection_rate": 1.0,
+            "total": 12
+          }
+        },
+        {
+          "by_case_type": {
+            "ambiguous": {
+              "accepted": 0,
+              "false_acceptance_rate": 0.0,
+              "rejected": 6,
+              "rejection_rate": 1.0,
+              "total": 6
+            },
+            "out_of_scope": {
+              "accepted": 0,
+              "false_acceptance_rate": 0.0,
+              "rejected": 6,
+              "rejection_rate": 1.0,
+              "total": 6
+            }
+          },
+          "in_scope": {
+            "accepted": 1,
+            "accuracy_among_accepted": 1.0,
+            "correct_and_accepted": 1,
+            "correct_and_accepted_proportion": 0.04,
+            "coverage": 0.04,
+            "rejected": 24,
+            "rejection_rate": 0.96,
+            "total": 25
+          },
+          "objective": 0.52,
+          "threshold": 0.45,
+          "unsupported": {
+            "accepted": 0,
+            "false_acceptance_rate": 0.0,
+            "rejected": 12,
+            "rejection_rate": 1.0,
+            "total": 12
+          }
+        },
+        {
+          "by_case_type": {
+            "ambiguous": {
+              "accepted": 0,
+              "false_acceptance_rate": 0.0,
+              "rejected": 6,
+              "rejection_rate": 1.0,
+              "total": 6
+            },
+            "out_of_scope": {
+              "accepted": 0,
+              "false_acceptance_rate": 0.0,
+              "rejected": 6,
+              "rejection_rate": 1.0,
+              "total": 6
+            }
+          },
+          "in_scope": {
+            "accepted": 0,
+            "accuracy_among_accepted": null,
+            "correct_and_accepted": 0,
+            "correct_and_accepted_proportion": 0.0,
+            "coverage": 0.0,
+            "rejected": 25,
+            "rejection_rate": 1.0,
+            "total": 25
+          },
+          "objective": 0.5,
+          "threshold": 0.5,
+          "unsupported": {
+            "accepted": 0,
+            "false_acceptance_rate": 0.0,
+            "rejected": 12,
+            "rejection_rate": 1.0,
+            "total": 12
+          }
+        },
+        {
+          "by_case_type": {
+            "ambiguous": {
+              "accepted": 0,
+              "false_acceptance_rate": 0.0,
+              "rejected": 6,
+              "rejection_rate": 1.0,
+              "total": 6
+            },
+            "out_of_scope": {
+              "accepted": 0,
+              "false_acceptance_rate": 0.0,
+              "rejected": 6,
+              "rejection_rate": 1.0,
+              "total": 6
+            }
+          },
+          "in_scope": {
+            "accepted": 0,
+            "accuracy_among_accepted": null,
+            "correct_and_accepted": 0,
+            "correct_and_accepted_proportion": 0.0,
+            "coverage": 0.0,
+            "rejected": 25,
+            "rejection_rate": 1.0,
+            "total": 25
+          },
+          "objective": 0.5,
+          "threshold": 0.55,
+          "unsupported": {
+            "accepted": 0,
+            "false_acceptance_rate": 0.0,
+            "rejected": 12,
+            "rejection_rate": 1.0,
+            "total": 12
+          }
+        },
+        {
+          "by_case_type": {
+            "ambiguous": {
+              "accepted": 0,
+              "false_acceptance_rate": 0.0,
+              "rejected": 6,
+              "rejection_rate": 1.0,
+              "total": 6
+            },
+            "out_of_scope": {
+              "accepted": 0,
+              "false_acceptance_rate": 0.0,
+              "rejected": 6,
+              "rejection_rate": 1.0,
+              "total": 6
+            }
+          },
+          "in_scope": {
+            "accepted": 0,
+            "accuracy_among_accepted": null,
+            "correct_and_accepted": 0,
+            "correct_and_accepted_proportion": 0.0,
+            "coverage": 0.0,
+            "rejected": 25,
+            "rejection_rate": 1.0,
+            "total": 25
+          },
+          "objective": 0.5,
+          "threshold": 0.6,
+          "unsupported": {
+            "accepted": 0,
+            "false_acceptance_rate": 0.0,
+            "rejected": 12,
+            "rejection_rate": 1.0,
+            "total": 12
+          }
+        },
+        {
+          "by_case_type": {
+            "ambiguous": {
+              "accepted": 0,
+              "false_acceptance_rate": 0.0,
+              "rejected": 6,
+              "rejection_rate": 1.0,
+              "total": 6
+            },
+            "out_of_scope": {
+              "accepted": 0,
+              "false_acceptance_rate": 0.0,
+              "rejected": 6,
+              "rejection_rate": 1.0,
+              "total": 6
+            }
+          },
+          "in_scope": {
+            "accepted": 0,
+            "accuracy_among_accepted": null,
+            "correct_and_accepted": 0,
+            "correct_and_accepted_proportion": 0.0,
+            "coverage": 0.0,
+            "rejected": 25,
+            "rejection_rate": 1.0,
+            "total": 25
+          },
+          "objective": 0.5,
+          "threshold": 0.65,
+          "unsupported": {
+            "accepted": 0,
+            "false_acceptance_rate": 0.0,
+            "rejected": 12,
+            "rejection_rate": 1.0,
+            "total": 12
+          }
+        },
+        {
+          "by_case_type": {
+            "ambiguous": {
+              "accepted": 0,
+              "false_acceptance_rate": 0.0,
+              "rejected": 6,
+              "rejection_rate": 1.0,
+              "total": 6
+            },
+            "out_of_scope": {
+              "accepted": 0,
+              "false_acceptance_rate": 0.0,
+              "rejected": 6,
+              "rejection_rate": 1.0,
+              "total": 6
+            }
+          },
+          "in_scope": {
+            "accepted": 0,
+            "accuracy_among_accepted": null,
+            "correct_and_accepted": 0,
+            "correct_and_accepted_proportion": 0.0,
+            "coverage": 0.0,
+            "rejected": 25,
+            "rejection_rate": 1.0,
+            "total": 25
+          },
+          "objective": 0.5,
+          "threshold": 0.7,
+          "unsupported": {
+            "accepted": 0,
+            "false_acceptance_rate": 0.0,
+            "rejected": 12,
+            "rejection_rate": 1.0,
+            "total": 12
+          }
+        },
+        {
+          "by_case_type": {
+            "ambiguous": {
+              "accepted": 0,
+              "false_acceptance_rate": 0.0,
+              "rejected": 6,
+              "rejection_rate": 1.0,
+              "total": 6
+            },
+            "out_of_scope": {
+              "accepted": 0,
+              "false_acceptance_rate": 0.0,
+              "rejected": 6,
+              "rejection_rate": 1.0,
+              "total": 6
+            }
+          },
+          "in_scope": {
+            "accepted": 0,
+            "accuracy_among_accepted": null,
+            "correct_and_accepted": 0,
+            "correct_and_accepted_proportion": 0.0,
+            "coverage": 0.0,
+            "rejected": 25,
+            "rejection_rate": 1.0,
+            "total": 25
+          },
+          "objective": 0.5,
+          "threshold": 0.75,
+          "unsupported": {
+            "accepted": 0,
+            "false_acceptance_rate": 0.0,
+            "rejected": 12,
+            "rejection_rate": 1.0,
+            "total": 12
+          }
+        },
+        {
+          "by_case_type": {
+            "ambiguous": {
+              "accepted": 0,
+              "false_acceptance_rate": 0.0,
+              "rejected": 6,
+              "rejection_rate": 1.0,
+              "total": 6
+            },
+            "out_of_scope": {
+              "accepted": 0,
+              "false_acceptance_rate": 0.0,
+              "rejected": 6,
+              "rejection_rate": 1.0,
+              "total": 6
+            }
+          },
+          "in_scope": {
+            "accepted": 0,
+            "accuracy_among_accepted": null,
+            "correct_and_accepted": 0,
+            "correct_and_accepted_proportion": 0.0,
+            "coverage": 0.0,
+            "rejected": 25,
+            "rejection_rate": 1.0,
+            "total": 25
+          },
+          "objective": 0.5,
+          "threshold": 0.8,
+          "unsupported": {
+            "accepted": 0,
+            "false_acceptance_rate": 0.0,
+            "rejected": 12,
+            "rejection_rate": 1.0,
+            "total": 12
+          }
+        },
+        {
+          "by_case_type": {
+            "ambiguous": {
+              "accepted": 0,
+              "false_acceptance_rate": 0.0,
+              "rejected": 6,
+              "rejection_rate": 1.0,
+              "total": 6
+            },
+            "out_of_scope": {
+              "accepted": 0,
+              "false_acceptance_rate": 0.0,
+              "rejected": 6,
+              "rejection_rate": 1.0,
+              "total": 6
+            }
+          },
+          "in_scope": {
+            "accepted": 0,
+            "accuracy_among_accepted": null,
+            "correct_and_accepted": 0,
+            "correct_and_accepted_proportion": 0.0,
+            "coverage": 0.0,
+            "rejected": 25,
+            "rejection_rate": 1.0,
+            "total": 25
+          },
+          "objective": 0.5,
+          "threshold": 0.85,
+          "unsupported": {
+            "accepted": 0,
+            "false_acceptance_rate": 0.0,
+            "rejected": 12,
+            "rejection_rate": 1.0,
+            "total": 12
+          }
+        },
+        {
+          "by_case_type": {
+            "ambiguous": {
+              "accepted": 0,
+              "false_acceptance_rate": 0.0,
+              "rejected": 6,
+              "rejection_rate": 1.0,
+              "total": 6
+            },
+            "out_of_scope": {
+              "accepted": 0,
+              "false_acceptance_rate": 0.0,
+              "rejected": 6,
+              "rejection_rate": 1.0,
+              "total": 6
+            }
+          },
+          "in_scope": {
+            "accepted": 0,
+            "accuracy_among_accepted": null,
+            "correct_and_accepted": 0,
+            "correct_and_accepted_proportion": 0.0,
+            "coverage": 0.0,
+            "rejected": 25,
+            "rejection_rate": 1.0,
+            "total": 25
+          },
+          "objective": 0.5,
+          "threshold": 0.9,
+          "unsupported": {
+            "accepted": 0,
+            "false_acceptance_rate": 0.0,
+            "rejected": 12,
+            "rejection_rate": 1.0,
+            "total": 12
+          }
+        },
+        {
+          "by_case_type": {
+            "ambiguous": {
+              "accepted": 0,
+              "false_acceptance_rate": 0.0,
+              "rejected": 6,
+              "rejection_rate": 1.0,
+              "total": 6
+            },
+            "out_of_scope": {
+              "accepted": 0,
+              "false_acceptance_rate": 0.0,
+              "rejected": 6,
+              "rejection_rate": 1.0,
+              "total": 6
+            }
+          },
+          "in_scope": {
+            "accepted": 0,
+            "accuracy_among_accepted": null,
+            "correct_and_accepted": 0,
+            "correct_and_accepted_proportion": 0.0,
+            "coverage": 0.0,
+            "rejected": 25,
+            "rejection_rate": 1.0,
+            "total": 25
+          },
+          "objective": 0.5,
+          "threshold": 0.95,
+          "unsupported": {
+            "accepted": 0,
+            "false_acceptance_rate": 0.0,
+            "rejected": 12,
+            "rejection_rate": 1.0,
+            "total": 12
+          }
+        },
+        {
+          "by_case_type": {
+            "ambiguous": {
+              "accepted": 0,
+              "false_acceptance_rate": 0.0,
+              "rejected": 6,
+              "rejection_rate": 1.0,
+              "total": 6
+            },
+            "out_of_scope": {
+              "accepted": 0,
+              "false_acceptance_rate": 0.0,
+              "rejected": 6,
+              "rejection_rate": 1.0,
+              "total": 6
+            }
+          },
+          "in_scope": {
+            "accepted": 0,
+            "accuracy_among_accepted": null,
+            "correct_and_accepted": 0,
+            "correct_and_accepted_proportion": 0.0,
+            "coverage": 0.0,
+            "rejected": 25,
+            "rejection_rate": 1.0,
+            "total": 25
+          },
+          "objective": 0.5,
+          "threshold": 1.0,
+          "unsupported": {
+            "accepted": 0,
+            "false_acceptance_rate": 0.0,
+            "rejected": 12,
+            "rejection_rate": 1.0,
+            "total": 12
+          }
+        }
+      ],
+      "training_accuracy": 0.8333333333333334,
+      "training_loss": 1.2172635793685913,
+      "validation": {
+        "accuracy": 0.72,
+        "confusion_matrix": [
+          [
+            4,
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            2,
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            2,
+            0,
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            2,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            8,
+            1
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            2
+          ]
+        ],
+        "macro_f1": 0.6292397660818714,
+        "macro_precision": 0.6174603174603174,
+        "macro_recall": 0.6703703703703704,
+        "per_class": {
+          "course_registration": {
+            "f1": 0.8,
+            "precision": 1.0,
+            "recall": 0.6666666666666666,
+            "support": 3
+          },
+          "financial_aid_awards": {
+            "f1": 0.6666666666666666,
+            "precision": 0.5714285714285714,
+            "recall": 0.8,
+            "support": 5
+          },
+          "refunds_withdrawals": {
+            "f1": 0.0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "support": 3
+          },
+          "student_portal_access": {
+            "f1": 0.8,
+            "precision": 0.6666666666666666,
+            "recall": 1.0,
+            "support": 2
+          },
+          "timetable_access": {
+            "f1": 0.8421052631578947,
+            "precision": 0.8,
+            "recall": 0.8888888888888888,
+            "support": 9
+          },
+          "tuition_payments": {
+            "f1": 0.6666666666666666,
+            "precision": 0.6666666666666666,
+            "recall": 0.6666666666666666,
+            "support": 3
+          }
+        },
+        "weighted_f1": 0.6764912280701755
+      },
+      "validation_loss": 1.3549000024795532
+    }
+  },
+  "rows_used": {
+    "fallback_validation": 12,
+    "train": 108,
+    "validation": 25
+  },
+  "tokenization_audit": {
+    "fallback_validation": {
+      "max": 23,
+      "max_length": 64,
+      "median": 16.5,
+      "min": 11,
+      "p95": 22.45,
+      "rows": 12,
+      "would_truncate": 0
+    },
+    "train": {
+      "max": 30,
+      "max_length": 64,
+      "median": 18.0,
+      "min": 9,
+      "p95": 25.65,
+      "rows": 108,
+      "would_truncate": 0
+    },
+    "validation": {
+      "max": 25,
+      "max_length": 64,
+      "median": 17.0,
+      "min": 8,
+      "p95": 23.8,
+      "rows": 25,
+      "would_truncate": 0
+    }
+  }
+}

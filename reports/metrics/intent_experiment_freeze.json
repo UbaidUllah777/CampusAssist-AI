@@ -1,0 +1,89 @@
+{
+  "approved_commit": "7fdc20e09ee682d7becd3b1855ee38a7d6ad205c",
+  "artifact_sha256": {
+    "distilbert_head.safetensors": "0b2d82411a5f02412891b006b98d9c354b6ef5c4569cc95c401bba61d7a80d6f",
+    "intent_labels.json": "0b2a6b4d7d55f76c305d5b6f79243e9059dbb58e1650898568e26c36b4d0bb6d",
+    "intent_metadata.json": "990c7554bb46aa008e9a95cf75e096deb54f126e6ac91ca0f947a64b6bc61c67",
+    "intent_threshold.json": "3a46d3a0fe082c1d6e4e7d7053af534216489134e0d672af4ca0a68080476a31",
+    "intent_training_config.json": "6ac9e3945e5329b2a079adb7be28c14a847917fdcc86ee6313e7c1d19c437b34",
+    "tfidf_logreg.joblib": "0d465e13ac4da7aec4f6d31f98453da3a7052f10a06e0d3fb2f15273feabc75b"
+  },
+  "datasets": {
+    "fallback_evaluation.csv": "55dc1593c0b11440892c9f6b909d41da6a8d5e25a098d0bd83feaa3a58a74578",
+    "faq_seed.csv": "426272a9a12ea19458fe5653fa57f6b9298b976c31fad27055891fb5babd5826",
+    "intent_dataset.csv": "1650d21b781488922b79ead6d72be36792a1d80e5565e53485b1c2660faab6f8"
+  },
+  "encoder": {
+    "file_sha256": {
+      "config.json": "69c94b0222d5d1f4b0ad027ca7416cdafb98378cbbb8305d0bf47c9365c60c83",
+      "model.safetensors": "5e3f1108e3cb34ee048634875d8482665b65ac713291a7e32396fb18f6ff0063",
+      "tokenizer.json": "ce64fce797c24f68df90b40a3f74f579b336a493db14bd583fd520ea0d8c9a98",
+      "tokenizer_config.json": "a025160ef0431f1a392f6f050c1310f4c5d9fb6f275932dbccba73c4d214bf10",
+      "vocab.txt": "07eced375cec144d27c900241f3e339478dec958f92fddbc551f295c992038a3"
+    },
+    "model_id": "distilbert/distilbert-base-uncased",
+    "revision": "12040accade4e8a0f71eabdb258fecc2e7e948be",
+    "tokenizer_revision": "12040accade4e8a0f71eabdb258fecc2e7e948be"
+  },
+  "group_assignments_sha256": "95cc0713fed815cf2ecaafe6000d817bf1322d5401b00cf22ac1e0c27f0ee438",
+  "labels": {
+    "course_registration": 3,
+    "financial_aid_awards": 0,
+    "refunds_withdrawals": 2,
+    "student_portal_access": 5,
+    "timetable_access": 4,
+    "tuition_payments": 1
+  },
+  "package_versions": {
+    "huggingface-hub": "0.36.2",
+    "joblib": "1.6.0",
+    "numpy": "2.5.5",
+    "safetensors": "0.8.0",
+    "scikit-learn": "1.9.1",
+    "scipy": "1.18.1",
+    "torch": "2.15.0+cpu",
+    "transformers": "4.57.6"
+  },
+  "selected_model": "distilbert",
+  "selection_basis": "Phase 3 validation macro F1",
+  "test_policy": "Fixed models, thresholds and splits; no fitting or selection on held-out examples.",
+  "thresholds": {
+    "baseline": 0.25,
+    "distilbert": 0.3
+  },
+  "training_configuration": {
+    "baseline": {
+      "c": 1.0,
+      "max_iter": 1000,
+      "ngram_range": [
+        1,
+        2
+      ]
+    },
+    "cpu_threads": 2,
+    "phase2": {
+      "datasets": {
+        "fallback_evaluation.csv": "55dc1593c0b11440892c9f6b909d41da6a8d5e25a098d0bd83feaa3a58a74578",
+        "faq_seed.csv": "426272a9a12ea19458fe5653fa57f6b9298b976c31fad27055891fb5babd5826",
+        "intent_dataset.csv": "1650d21b781488922b79ead6d72be36792a1d80e5565e53485b1c2660faab6f8"
+      },
+      "split_sha256": "95cc0713fed815cf2ecaafe6000d817bf1322d5401b00cf22ac1e0c27f0ee438"
+    },
+    "seed": 42,
+    "threshold": {
+      "step_percent": 5
+    },
+    "transformer": {
+      "batch_size": 8,
+      "dropout": 0.2,
+      "learning_rate": 0.001,
+      "max_epochs": 20,
+      "max_length": 64,
+      "model_id": "distilbert/distilbert-base-uncased",
+      "patience": 4,
+      "revision": "12040accade4e8a0f71eabdb258fecc2e7e948be",
+      "weight_decay": 0.01
+    }
+  },
+  "validation_report_sha256": "17205646f1d55b4e7f9b38413ec1a8b698adb961b57db4bd33022fb4479fc997"
+}

@@ -1,0 +1,74 @@
+{
+  "dimensions": {
+    "FAQ seed": {
+      "columns": 9,
+      "rows": 24
+    },
+    "Fallback": {
+      "columns": 6,
+      "rows": 24
+    },
+    "Intent": {
+      "columns": 7,
+      "rows": 153
+    }
+  },
+  "missing_values": {
+    "FAQ seed": {
+      "answer": 0,
+      "faq_id": 0,
+      "intent": 0,
+      "question": 0,
+      "source_document": 0,
+      "source_page": 0,
+      "source_url": 24,
+      "verification_status": 0,
+      "verified_on": 24
+    },
+    "Fallback": {
+      "case_type": 0,
+      "example_origin": 0,
+      "group_id": 0,
+      "query_id": 0,
+      "split": 0,
+      "text": 0
+    },
+    "Intent": {
+      "example_origin": 0,
+      "group_id": 0,
+      "intent": 0,
+      "query_id": 0,
+      "source_faq_id": 54,
+      "split": 0,
+      "text": 0
+    }
+  },
+  "query_length": {
+    "characters": {
+      "25%": 58.0,
+      "50%": 69.0,
+      "75%": 85.0,
+      "count": 153.0,
+      "max": 113.0,
+      "mean": 69.24,
+      "min": 24.0,
+      "std": 20.0
+    },
+    "words": {
+      "25%": 11.0,
+      "50%": 13.0,
+      "75%": 16.0,
+      "count": 153.0,
+      "max": 22.0,
+      "mean": 13.35,
+      "min": 5.0,
+      "std": 3.66
+    }
+  },
+  "validation": {
+    "duplicate_or_overlapping_normalized_text": 0,
+    "groups_in_multiple_splits": 0,
+    "reviewed_near_duplicate_group_pairs": 1,
+    "unknown_faq_references": 0
+  }
+}
