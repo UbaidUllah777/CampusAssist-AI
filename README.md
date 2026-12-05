@@ -8,7 +8,7 @@ CampusAssist AI is a student affairs chatbot project. Student Success Advisors r
 
 ## Project status
 
-Ubaid's intent component is complete through held-out evaluation and local handover and was merged in [PR #1](https://github.com/UbaidUllah777/CampusAssist-AI/pull/1). Koushik's component has a local reviewed knowledge base with 24 canonical FAQs and 22 verified records, including one deferred topic. FAQ retrieval, distress detection, Streamlit, and the integrated notebook and report are pending. [FAQ knowledge base](documentation/faq_knowledge_base.md) · [Team handover](documentation/team_handover.md) · [Team plan](TEAM_PLAN.md)
+Ubaid's intent component is complete through held-out evaluation and local handover and was merged in [PR #1](https://github.com/UbaidUllah777/CampusAssist-AI/pull/1). Koushik's component has a local reviewed knowledge base and an offline FAQ retrieval engine with intent, ambiguity, freshness and scope checks. Retrieval evaluation, distress detection, Streamlit, and the integrated notebook and report are pending. [FAQ knowledge base](documentation/faq_knowledge_base.md) · [FAQ retrieval](documentation/faq_retrieval.md) · [Team handover](documentation/team_handover.md) · [Team plan](TEAM_PLAN.md)
 
 ## Planned application
 
@@ -60,7 +60,7 @@ Phase 3 selected DistilBERT at **0.30** before the held-out evaluation. Phase 4 
 | TF-IDF logistic regression | 0.640 / 0.555 | 0.650 / 0.708 | 5/20 | 11/12 |
 | Frozen DistilBERT head | 0.720 / 0.629 | 0.450 / 0.449 | 7/20 | 9/12 |
 
-The held-out ranking reversed. These are descriptive results from a small synthetic-heavy dataset. The model scores are uncalibrated, so the application still needs verified FAQ matching and safe routing. [Intent notebook](notebooks/02_intent_classification.ipynb) · [Held-out metrics](reports/metrics/intent_test.json)
+The held-out ranking reversed. These are descriptive results from a small synthetic-heavy dataset. The model scores are uncalibrated. The separate FAQ engine checks reviewed answers and safe routing remains an integration requirement. [Intent notebook](notebooks/02_intent_classification.ipynb) · [Held-out metrics](reports/metrics/intent_test.json)
 
 The local DVC graph is `prepare_data` → `train_intent` → `evaluate_intent`. Phase 4 ran evaluation alone and the unchanged check skipped it. DVC reports the graph up to date. The pinned Hugging Face snapshot requires a separate integrity check. [Architecture](documentation/architecture.md)
 

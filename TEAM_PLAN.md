@@ -44,8 +44,9 @@ Branch `koushik-data-preparation`. Reviews Ubaid's initial knowledge base, verif
 
 - [x] Build and validate the reviewed knowledge base and record source, scope, date, conflict, coverage and redistribution decisions for each canonical FAQ. [FAQ knowledge base](documentation/faq_knowledge_base.md)
 - [ ] Review the source decisions with the actual contributors and prepare the approved local evidence handover.
-- [ ] Implement `src/faq_retrieval.py` and its tests on the shared FAQ schema.
-- [ ] Demonstrate a verified match with citation, weak and missing matches, stale or conflicting rows, and ambiguous or out-of-scope queries. Hand over the callable interface, matching settings and safe fixtures for Ved.
+- [x] Implement and test the local FAQ retrieval engine on the shared FAQ contract. [FAQ retrieval](documentation/faq_retrieval.md)
+- [ ] Review the retrieval safeguards and local scope rules with the component owner and prepare the approved handover for Ved.
+- [ ] Complete independent retrieval validation and held-out evaluation for verified matches, missing or stale records, ambiguity and out-of-scope queries.
 
 ### Sukhchain Singh — Distress Detection Engineer
 
