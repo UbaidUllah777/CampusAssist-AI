@@ -1,0 +1,25 @@
+intent:
+  phase2:
+    datasets:
+      faq_seed.csv: 426272a9a12ea19458fe5653fa57f6b9298b976c31fad27055891fb5babd5826
+      intent_dataset.csv: 1650d21b781488922b79ead6d72be36792a1d80e5565e53485b1c2660faab6f8
+      fallback_evaluation.csv: 55dc1593c0b11440892c9f6b909d41da6a8d5e25a098d0bd83feaa3a58a74578
+    split_sha256: 95cc0713fed815cf2ecaafe6000d817bf1322d5401b00cf22ac1e0c27f0ee438
+  seed: 42
+  cpu_threads: 2
+  baseline:
+    ngram_range: [1, 2]
+    c: 1.0
+    max_iter: 1000
+  transformer:
+    model_id: distilbert/distilbert-base-uncased
+    revision: 12040accade4e8a0f71eabdb258fecc2e7e948be
+    max_length: 64
+    batch_size: 8
+    dropout: 0.2
+    learning_rate: 0.001
+    weight_decay: 0.01
+    max_epochs: 20
+    patience: 4
+  threshold:
+    step_percent: 5

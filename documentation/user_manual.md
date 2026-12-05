@@ -1,6 +1,6 @@
 # CampusAssist AI user manual
 
-CampusAssist AI has completed Phase 2 data preparation. A working chatbot, trained models and student support links are planned for later phases. The [README](../README.md) contains the current setup and environment checks.
+CampusAssist AI has completed Phase 3 intent training and local CPU inference. Student-facing chat, verified FAQ answers and support links are planned. The [intent implementation guide](intent_classification.md) describes the developer CLI and required local artifacts.
 
 ## Intended student workflow
 

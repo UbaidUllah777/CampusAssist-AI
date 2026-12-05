@@ -8,7 +8,7 @@ CampusAssist AI is a student affairs chatbot project. Student Success Advisors r
 
 ## Project status
 
-Phase 2 produced the local historical FAQ seed, frozen intent and fallback datasets, executed data preparation notebook, aggregate reports and data validation tests. Model training, verified FAQ retrieval, distress detection, Streamlit and the executable DVC pipeline are planned. The [team plan](TEAM_PLAN.md) tracks the remaining deliverables.
+Phase 3 trains the TF-IDF baseline and frozen DistilBERT intent head on CPU through DVC. Validation macro F1 was 0.555 for the baseline and 0.629 for DistilBERT, which is the provisional intent model. Held-out evaluation, verified FAQ retrieval, distress detection and Streamlit are planned. See the [intent implementation guide](documentation/intent_classification.md) and [team plan](TEAM_PLAN.md).
 
 ## Planned application
 
@@ -53,9 +53,9 @@ flowchart TD
 
 The Winter 2024 Registrar and Student Fees documents yielded 29 original entries and 24 canonical FAQs. The local intent corpus has 153 rows in 50 groups across six labels. Its frozen train, validation and test sets contain 108, 25 and 20 rows respectively. Another 24 fictional queries support separate fallback evaluation. The historical answers require current verification before serving. See the [executed notebook](notebooks/01_data_preparation.ipynb), [summary metrics](reports/metrics/data_preparation.json) and [dataset guide](documentation/dataset_preparation.md).
 
-The intent pipeline will compare TF-IDF with logistic regression against DistilBERT on the same group-isolated train, validation and test sets. Related FAQ paraphrases stay together to prevent leakage. The team will use validation for threshold selection and report held-out class support, precision, recall, F1, confusion and errors. The distress pipeline uses its own labeled dataset and evaluation. Small groups, simulated language and domain changes limit how well results can generalize to real student enquiries.
+The two intent models use the same frozen training and validation groups. Validation selected the checkpoint, provisional model and fallback threshold. The corpus includes 130 synthetic rows out of 153, and intent validation and test each represent seven independent groups. The Phase 3 scores describe this validation split. Final test predictions and performance are reserved for Phase 4.
 
-DVC will connect `prepare_data`, `train_intent`, `evaluate_intent`, `train_distress` and `evaluate_distress`. The team will version relevant code, parameters and data references, provide local inputs or authorized artifact access, and publish small shareable metrics and figures. See the [architecture and DVC plan](documentation/architecture.md).
+DVC runs `prepare_data` then `train_intent` using approved local inputs and the pinned DistilBERT snapshot. The final `evaluate_intent` stage and the distress stages are planned. Trained artifacts and private inputs stay local. See the [architecture](documentation/architecture.md).
 
 | Purpose | Tools |
 | --- | --- |
@@ -134,7 +134,7 @@ python -m pytest --version
 
 Smoke checks covered PDF text extraction, Hugging Face tokenization and an untrained DistilBERT CPU forward pass, the Jupyter kernel and HTML export, and the DVC, Streamlit and pytest version commands. Git Bash activation worked on the reference machine. PowerShell blocked the activation script under its execution policy, and the direct interpreter command worked. Platform validation covered Windows x64. Linux setup requires an available official CPU wheel, and the macOS commands target Apple Silicon.
 
-Run `python -m pytest -q` from the root for the data preparation tests. To rebuild locally, obtain the original PDFs and approved curated input bundle described in the [dataset guide](documentation/dataset_preparation.md), then run `python -m src.data_preparation`. The [user manual](documentation/user_manual.md) describes the planned app experience.
+Run `python -m pytest -q` for the complete tests. To train locally, obtain the original PDFs and approved Phase 2 bundle, run `python -m src.train_intent fetch` once for the public pretrained checkpoint, and run `python -m dvc repro`. The [dataset guide](documentation/dataset_preparation.md) and [intent implementation guide](documentation/intent_classification.md) describe the inputs, commands and local artifacts. The [user manual](documentation/user_manual.md) describes the planned app experience.
 
 ## Team and collaboration
 

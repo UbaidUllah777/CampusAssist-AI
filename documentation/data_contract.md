@@ -1,6 +1,6 @@
 # Data and inference contracts
 
-Phase 2 implements the historical FAQ seed, intent dataset and fallback evaluation schemas. Ubaid owns those data artifacts. Koushik reviews sources and owns retrieval. Sukhchain owns the separate distress dataset and detector. Ved owns application routing and integration. The application inference interfaces are planned.
+Phase 2 implements the historical FAQ seed, intent dataset and fallback evaluation schemas. Phase 3 implements Ubaid's CPU intent interface. Koushik reviews sources and owns retrieval. Sukhchain owns the separate distress dataset and detector. Ved owns application routing and integration.
 
 ## Source provenance
 
@@ -103,9 +103,11 @@ Sukhchain will document the annotation guide, include routine academic frustrati
 
 | Owner and planned call | Input | Return |
 | --- | --- | --- |
-| Ubaid, `predict_intent(text)` | Nonblank string | `intent: str \| None`, `score: float \| None`, `recommend_fallback: bool`. An in-vocabulary prediction includes its top-class score in `[0, 1]`. Unavailable models return empty values and recommend fallback. |
+| Ubaid, `src.inference.predict_intent(text)` | Nonblank string | `intent: str \| None`, `score: float \| None`, `recommend_fallback: bool`. A valid prediction includes its top-class score in `[0, 1]` and recommends fallback below the saved threshold. Invalid inputs or unavailable or incompatible artifacts return `None` fields and recommend fallback. |
 | Sukhchain, `detect_distress(text)` | Nonblank string | `label: int \| None`, `score: float \| None` (positive-class score), `keyword_match: bool`, `recommend_escalation: bool`. A keyword override can escalate when model scores are unavailable. |
 | Koushik, `retrieve_faq(text, intent)` | Nonblank string and an approved intent | `status: matched \| low_match \| no_match \| unverified`, `faq_id: str \| None`, `answer: str \| None`, `score: float \| None`, `source_url: str \| None`. Only `matched` returns an answer and verified source URL. |
 | Ved, `compose_response(text, *, emergency_requested=False)` | Student text and an independent UI action | `route: faq \| clarify \| advisor \| emergency`, `message: str`, `source_url: str \| None`, `support_url: str \| None`. The explicit emergency action accepts empty text and must work when models fail to load. |
 
-Scores are model- or retrieval-specific. A top-class score alone cannot establish that a query is in scope. Record validation-selected thresholds in versioned configuration and evaluate clearly out-of-scope and ambiguous queries separately. Route an explicit emergency action first, then keyword or distress escalation, then clarification or advisor fallback for empty, uncertain, unavailable or unsupported cases. Return a verified FAQ only after those checks. Routine complex requests also have an advisor path. Keep chat history in memory for the current session and keep raw messages out of telemetry, persistent storage and automated handoffs. Sukhchain supplies advisor escalation criteria and text. Ved wires the routes and independent emergency control.
+The provisional DistilBERT model accepts scores at or above 0.30. These scores are uncalibrated and do not establish query scope. The callable reuses its model and tokenizer for CPU inference and exposes neither input text nor internal errors. The [intent guide](intent_classification.md) records threshold validation and local artifact requirements.
+
+Route an explicit emergency action first, then keyword or distress escalation, then clarification or advisor fallback for empty, uncertain, unavailable or unsupported cases. Return a verified FAQ only after those checks. Routine complex requests also have an advisor path. Keep chat history in memory for the current session and keep raw messages out of telemetry, persistent storage and automated handoffs. Sukhchain supplies advisor escalation criteria and text. Ved wires the routes and independent emergency control.

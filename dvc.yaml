@@ -1,0 +1,54 @@
+stages:
+  prepare_data:
+    cmd: python -m src.data_preparation
+    deps:
+      - src/data_preparation.py
+      - src/preprocessing.py
+      - requirements.txt
+      - course_materials/RO_FAQ_Winter_2024.pdf
+      - course_materials/Student_Fees_FAQ_Winter_2024.pdf
+      - data/raw/local/phase2/faq_recipe.json
+      - data/raw/local/phase2/intent_examples.json
+      - data/raw/local/phase2/fallback_examples.json
+      - data/raw/local/phase2/near_duplicate_reviews.json
+      - data/raw/local/phase2/frozen_splits.json
+    outs:
+      - data/processed/faq_seed.csv
+      - data/processed/intent_dataset.csv
+      - data/processed/fallback_evaluation.csv
+      - data/private/phase2/source_manifest.json
+      - data/private/phase2/group_assignments.json
+    metrics:
+      - reports/metrics/data_preparation.json:
+          cache: false
+
+  train_intent:
+    cmd: python -m src.train_intent train
+    deps:
+      - src/train_intent.py
+      - src/intent_classifier.py
+      - src/intent_validation.py
+      - src/data_preparation.py
+      - src/preprocessing.py
+      - requirements.txt
+      - data/processed/faq_seed.csv
+      - data/processed/intent_dataset.csv
+      - data/processed/fallback_evaluation.csv
+      - data/raw/local/phase2/frozen_splits.json
+      - data/private/phase2/source_manifest.json
+      - data/private/phase2/group_assignments.json
+      - reports/metrics/data_preparation.json
+    params:
+      - intent
+    outs:
+      - model/intent/tfidf_logreg.joblib
+      - model/intent/distilbert_head.safetensors
+      - model/intent/intent_metadata.json
+      - model/intent/intent_labels.json
+      - model/intent/intent_training_config.json
+      - model/intent/intent_threshold.json
+    metrics:
+      - reports/metrics/intent_validation.json:
+          cache: false
+      - reports/metrics/intent_training_history.json:
+          cache: false

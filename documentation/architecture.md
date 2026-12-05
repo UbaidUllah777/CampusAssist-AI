@@ -1,6 +1,6 @@
 # System architecture
 
-Phase 2 implements the offline FAQ extraction, intent preparation, group splitting and aggregate analysis. The planned application will use a local DistilBERT encoder with a PyTorch intent head, a separate binary detector, keyword rules and source-grounded FAQ retrieval.
+Phase 2 implements offline FAQ extraction, group splitting and aggregate analysis. Phase 3 implements the TF-IDF baseline, pretrained frozen DistilBERT with a trainable PyTorch head, validation-based selection and CPU intent inference. Verified retrieval, distress routing and the interface are planned.
 
 ## Offline development
 
@@ -15,7 +15,7 @@ flowchart LR
     F --> H["Validate and group distress splits"]
     G --> I["Train TF-IDF baseline and DistilBERT intent head"]
     H --> J["Train binary distress detector"]
-    I --> K["Evaluate intent and fallback"]
+    I --> K["Validate intent and select model and threshold"]
     J --> L["Evaluate distress and escalation"]
     K --> M["Intent checkpoint, tokenizer, labels and threshold"]
     L --> N["Distress artifact, labels and threshold"]
@@ -56,16 +56,16 @@ flowchart TD
 
 The explicit emergency action is available before text submission and when models fail to initialize. Keyword matches can escalate even when the binary model is unavailable. A user may choose to open a verified support link. The app does not automatically send their message or retain it beyond the session. The binary model supports routing decisions and carries no clinical meaning. See the [data and inference contracts](data_contract.md) for return values and fallback order.
 
-## Planned DVC pipeline
+## DVC pipeline
 
-The validated preparation entry point is `python -m src.data_preparation`. It checks local PDF and input hashes, replays the frozen group assignments and exports datasets and provenance. The [dataset guide](dataset_preparation.md) covers required local inputs. Ubaid will wire the working intent stages into DVC during the implementation phase. Ved will integrate the distress stages and verify a fresh rebuild.
+The working Phase 3 graph is `prepare_data` → `train_intent`. Preparation reproduces the Phase 2 bytes and training checks the independent approved hashes. The first reproduction ran both stages and an unchanged reproduction skipped both. The [dataset guide](dataset_preparation.md) covers the required inputs and the [intent guide](intent_classification.md) covers the pinned checkpoint and local artifact formats. Ubaid owns final intent evaluation in Phase 4. Ved will integrate the distress stages.
 
 | Stage | Stage inputs | Parameters to track | Outputs and metrics |
 | --- | --- | --- | --- |
 | `prepare_data` | Authorized local PDFs, curated inputs, frozen split recipe, preparation code | Seed, split targets, grouping and label configuration | Historical FAQ seed, intent and fallback CSVs, provenance, group assignments and aggregate metrics |
-| `train_intent` | Processed intent dataset, tokenizer and training code | Model ID and revision, token limit, seed, learning rate, epochs and batch size | Baseline artifact and transformer checkpoint, tokenizer and label map under `model/intent/` |
-| `evaluate_intent` | Intent artifacts, evaluation code and fixed validation and test rows | Validation threshold selection and metric configuration | Intent metric JSON, per-label report, confusion matrix and fallback results |
+| `train_intent` | Frozen processed data, split metadata, training code and pinned pretrained snapshot | Model ID and revision, token limit, seed, learning rate, epochs and batch size | Baseline pipeline and transformer head under `model/intent/`, local model metadata, aggregate history and validation metrics |
+| `evaluate_intent` (Phase 4) | Saved intent artifacts and frozen held-out rows | Frozen model and threshold, metric configuration | Held-out intent and fallback metrics, per-label report and confusion matrix |
 | `train_distress` | Validated separate distress CSV and detector training code | Model and feature settings, seed, class weights or training hyperparameters | Model and label map under `model/distress/` |
 | `evaluate_distress` | Distress model, evaluation code and fixed validation and test rows | Validation threshold selection and metric configuration | Distress metric JSON, support, confusion matrix and error summary |
 
-Use versioned inputs or dataset hashes and track the relevant code, params and outputs in DVC. The app consumes Koushik's separately maintained reviewed FAQ dataset. An intent rebuild only writes the historical seed. Declare generated checkpoint files or subdirectories as DVC outputs so tracked placeholders stay outside those outputs. Commit the stage metadata or standalone `.dvc` pointers outside ignored output directories. Keep small authorized evaluation figures and metric files available in Git where appropriate, including noncached DVC outputs. Configure shared storage only with approval and confirmed redistribution permission. A clean clone will be able to pull approved artifacts if a remote is configured. Otherwise, teammates will provide the required local files, install the environment and run `dvc repro` once implemented. Keep the authorized inputs and model revision available for offline or restricted settings.
+The app will consume Koushik's separately maintained reviewed FAQ dataset. The preparation stage writes the historical seed. DVC tracks individual checkpoint files and keeps private outputs in the local cache. Public aggregate JSON files are noncached DVC metrics. Rebuild from a fresh clone with the approved local inputs and pinned model files, then use `dvc repro`. Shared remote storage requires separate authorization and redistribution review.
