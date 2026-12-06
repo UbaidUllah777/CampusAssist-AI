@@ -8,7 +8,9 @@ CampusAssist AI is a student affairs chatbot project. Student Success Advisors r
 
 ## Project status
 
-Ubaid's intent component is complete through held-out evaluation and local handover. Independent review precedes his pull request and merge. Verified FAQ retrieval, distress detection, Streamlit, and the integrated notebook and report are still pending. See the [team handover](documentation/team_handover.md) and [team plan](TEAM_PLAN.md).
+Ubaid's intent component is complete through held-out evaluation and local handover and was merged in [PR #1](https://github.com/UbaidUllah777/CampusAssist-AI/pull/1). Koushik's FAQ component has a local reviewed knowledge base, an offline retriever and a frozen fictional evaluation. The held-out run retrieved 2 of 42 supported FAQs correctly and withheld all 48 expected abstentions. Distress detection, Streamlit, and the integrated notebook and report are pending. [FAQ knowledge base](documentation/faq_knowledge_base.md) · [FAQ retrieval and results](documentation/faq_evaluation.md) · [Team handover](documentation/team_handover.md) · [Team plan](TEAM_PLAN.md)
+
+The separate Phase 3B experiment increased correct supported retrieval from 10/42 to 23/42 on a fresh paired test. It also produced 3/48 unsafe acceptances and missed the held-out safety targets. The demonstration recommendation is guided FAQ navigation with fallback. [Phase 3B results](documentation/faq_retrieval_improvement.md)
 
 ## Planned application
 
@@ -51,7 +53,7 @@ flowchart TD
 
 ## Data and methodology
 
-The Winter 2024 Registrar and Student Fees documents yielded 29 original entries and 24 canonical FAQs. The local intent corpus has 153 rows in 50 groups across six labels. Its frozen train, validation and test sets contain 108, 25 and 20 rows respectively. Another 24 fictional queries support separate fallback evaluation. The historical answers require current verification before serving. See the [executed notebook](notebooks/01_data_preparation.ipynb), [summary metrics](reports/metrics/data_preparation.json) and [dataset guide](documentation/dataset_preparation.md).
+The Winter 2024 Registrar and Student Fees documents yielded 29 original entries and 24 canonical FAQs. The local intent corpus has 153 rows in 50 groups across six labels. Its frozen train, validation and test sets contain 108, 25 and 20 rows respectively. Another 24 fictional queries support separate fallback evaluation. The reviewed FAQ dataset is rebuilt locally from dated source decisions. [Executed notebook](notebooks/01_data_preparation.ipynb) · [Dataset guide](documentation/dataset_preparation.md) · [FAQ verification results](reports/metrics/faq_verification.json)
 
 Phase 3 selected DistilBERT at **0.30** before the held-out evaluation. Phase 4 kept the selected model, cutoffs and seven independent intent test groups fixed. The corpus contains 130 synthetic rows out of 153.
 
@@ -60,7 +62,7 @@ Phase 3 selected DistilBERT at **0.30** before the held-out evaluation. Phase 4 
 | TF-IDF logistic regression | 0.640 / 0.555 | 0.650 / 0.708 | 5/20 | 11/12 |
 | Frozen DistilBERT head | 0.720 / 0.629 | 0.450 / 0.449 | 7/20 | 9/12 |
 
-The held-out ranking reversed. These are descriptive results from a small synthetic-heavy dataset. The model scores are uncalibrated, so the application still needs verified FAQ matching and safe routing. [Intent notebook](notebooks/02_intent_classification.ipynb) · [Held-out metrics](reports/metrics/intent_test.json)
+The held-out ranking reversed. These are descriptive results from a small synthetic-heavy dataset. The model scores are uncalibrated. The separate FAQ engine checks reviewed answers and safe routing remains an integration requirement. [Intent notebook](notebooks/02_intent_classification.ipynb) · [Held-out metrics](reports/metrics/intent_test.json)
 
 The local DVC graph is `prepare_data` → `train_intent` → `evaluate_intent`. Phase 4 ran evaluation alone and the unchanged check skipped it. DVC reports the graph up to date. The pinned Hugging Face snapshot requires a separate integrity check. [Architecture](documentation/architecture.md)
 

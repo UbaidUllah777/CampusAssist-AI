@@ -1,0 +1,95 @@
+{
+  "active_intent_coverage": {
+    "intents_with_verified_faq": 6,
+    "total_intents": 6,
+    "verified_faq_by_intent": {
+      "course_registration": 2,
+      "financial_aid_awards": 10,
+      "refunds_withdrawals": 2,
+      "student_portal_access": 1,
+      "timetable_access": 2,
+      "tuition_payments": 4
+    },
+    "verified_faq_count": 21
+  },
+  "changed_policy_answers": 9,
+  "conflicts_resolved": 1,
+  "conflicts_unresolved": 0,
+  "coverage_gaps": {
+    "active_intents_without_verification": [],
+    "limitations": [
+      "Verification is scoped to the audience and terms recorded for each decision.",
+      "Account details and individualized eligibility remain outside the knowledge base.",
+      "Counts measure reviewed source coverage; retrieval has not been evaluated."
+    ],
+    "nonverified_faq_ids": [
+      "faq-017",
+      "faq-022"
+    ]
+  },
+  "date_checked": {
+    "first": "2026-12-04",
+    "last": "2026-12-04"
+  },
+  "deferred_topic_coverage": {
+    "included_in_active_intents": false,
+    "intent": "student_records_requests",
+    "reviewed": 1,
+    "verified": 1
+  },
+  "distinct_official_source_urls": 17,
+  "historical_faq_count": 24,
+  "percent_verified": 91.67,
+  "retired_count": 1,
+  "reviewed_count": 24,
+  "status_counts": {
+    "conflicting": 0,
+    "historical_unverified": 1,
+    "retired": 1,
+    "verified_current": 22
+  },
+  "verification_status_by_intent": {
+    "course_registration": {
+      "conflicting": 0,
+      "historical_unverified": 1,
+      "retired": 0,
+      "verified_current": 2
+    },
+    "financial_aid_awards": {
+      "conflicting": 0,
+      "historical_unverified": 0,
+      "retired": 0,
+      "verified_current": 10
+    },
+    "refunds_withdrawals": {
+      "conflicting": 0,
+      "historical_unverified": 0,
+      "retired": 0,
+      "verified_current": 2
+    },
+    "student_portal_access": {
+      "conflicting": 0,
+      "historical_unverified": 0,
+      "retired": 0,
+      "verified_current": 1
+    },
+    "student_records_requests": {
+      "conflicting": 0,
+      "historical_unverified": 0,
+      "retired": 0,
+      "verified_current": 1
+    },
+    "timetable_access": {
+      "conflicting": 0,
+      "historical_unverified": 0,
+      "retired": 0,
+      "verified_current": 2
+    },
+    "tuition_payments": {
+      "conflicting": 0,
+      "historical_unverified": 0,
+      "retired": 1,
+      "verified_current": 4
+    }
+  }
+}

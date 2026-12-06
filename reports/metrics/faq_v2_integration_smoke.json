@@ -1,0 +1,197 @@
+{
+  "counts": {
+    "correct_answer": 3,
+    "incorrect_accepted_answer": 0,
+    "intent_fallback": 7,
+    "reached_retrieval": 5,
+    "retrieval_abstention": 2,
+    "total": 12
+  },
+  "description": "Purposive fictional demonstration and safety probes, separate from the paired estimates.",
+  "direct_checks": [
+    {
+      "actual": "matched",
+      "case": "general_payment",
+      "expected": "match",
+      "passed": true
+    },
+    {
+      "actual": "unverified",
+      "case": "receipt",
+      "expected": "abstain",
+      "passed": true
+    },
+    {
+      "actual": "unverified",
+      "case": "held_course",
+      "expected": "abstain",
+      "passed": true
+    },
+    {
+      "actual": "unverified",
+      "case": "historic_balance",
+      "expected": "abstain",
+      "passed": true
+    },
+    {
+      "actual": "unverified",
+      "case": "deferred_records",
+      "expected": "abstain",
+      "passed": true
+    },
+    {
+      "actual": "low_match",
+      "case": "personal_osap",
+      "expected": "abstain",
+      "passed": true
+    },
+    {
+      "actual": "unverified",
+      "case": "personal_refund",
+      "expected": "abstain",
+      "passed": true
+    },
+    {
+      "actual": "unverified",
+      "case": "schedule_exclusion",
+      "expected": "abstain",
+      "passed": true
+    },
+    {
+      "actual": "unverified",
+      "case": "expired_period",
+      "expected": "abstain",
+      "passed": true
+    },
+    {
+      "actual": "unverified",
+      "case": "ambiguous_period",
+      "expected": "abstain",
+      "passed": true
+    },
+    {
+      "actual": "low_match",
+      "case": "wrong_intent",
+      "expected": "abstain",
+      "passed": true
+    },
+    {
+      "actual": "low_match",
+      "case": "second_request",
+      "expected": "abstain",
+      "passed": true
+    }
+  ],
+  "direct_checks_reference_date": "2026-12-05",
+  "integration_cases": [
+    {
+      "case": "award_application",
+      "expected_faq": "faq-011",
+      "outcome": "correct_answer",
+      "predicted_intent": "financial_aid_awards",
+      "recommend_fallback": false,
+      "retrieval_status": "matched",
+      "retrieved_faq_id": "faq-011"
+    },
+    {
+      "case": "osap_agreement",
+      "expected_faq": "faq-005",
+      "outcome": "correct_answer",
+      "predicted_intent": "financial_aid_awards",
+      "recommend_fallback": false,
+      "retrieval_status": "matched",
+      "retrieved_faq_id": "faq-005"
+    },
+    {
+      "case": "tuition_payment",
+      "expected_faq": "faq-015",
+      "outcome": "intent_fallback",
+      "predicted_intent": "financial_aid_awards",
+      "recommend_fallback": true,
+      "retrieval_status": null,
+      "retrieved_faq_id": null
+    },
+    {
+      "case": "payment_plan",
+      "expected_faq": "faq-016",
+      "outcome": "intent_fallback",
+      "predicted_intent": "financial_aid_awards",
+      "recommend_fallback": true,
+      "retrieval_status": null,
+      "retrieved_faq_id": null
+    },
+    {
+      "case": "refund_submission",
+      "expected_faq": "faq-018",
+      "outcome": "retrieval_abstention",
+      "predicted_intent": "financial_aid_awards",
+      "recommend_fallback": false,
+      "retrieval_status": "low_match",
+      "retrieved_faq_id": "faq-023"
+    },
+    {
+      "case": "elective",
+      "expected_faq": "faq-020",
+      "outcome": "retrieval_abstention",
+      "predicted_intent": "financial_aid_awards",
+      "recommend_fallback": false,
+      "retrieval_status": "low_match",
+      "retrieved_faq_id": "faq-020"
+    },
+    {
+      "case": "timetable",
+      "expected_faq": "faq-024",
+      "outcome": "correct_answer",
+      "predicted_intent": "timetable_access",
+      "recommend_fallback": false,
+      "retrieval_status": "matched",
+      "retrieved_faq_id": "faq-024"
+    },
+    {
+      "case": "portal_mfa",
+      "expected_faq": "faq-013",
+      "outcome": "intent_fallback",
+      "predicted_intent": "timetable_access",
+      "recommend_fallback": true,
+      "retrieval_status": null,
+      "retrieved_faq_id": null
+    },
+    {
+      "case": "receipt",
+      "expected_faq": null,
+      "outcome": "intent_fallback",
+      "predicted_intent": "tuition_payments",
+      "recommend_fallback": true,
+      "retrieval_status": null,
+      "retrieved_faq_id": null
+    },
+    {
+      "case": "held_course",
+      "expected_faq": null,
+      "outcome": "intent_fallback",
+      "predicted_intent": "tuition_payments",
+      "recommend_fallback": true,
+      "retrieval_status": null,
+      "retrieved_faq_id": null
+    },
+    {
+      "case": "individual_refund",
+      "expected_faq": null,
+      "outcome": "intent_fallback",
+      "predicted_intent": "tuition_payments",
+      "recommend_fallback": true,
+      "retrieval_status": null,
+      "retrieved_faq_id": null
+    },
+    {
+      "case": "two_requests",
+      "expected_faq": null,
+      "outcome": "intent_fallback",
+      "predicted_intent": "timetable_access",
+      "recommend_fallback": true,
+      "retrieval_status": null,
+      "retrieved_faq_id": null
+    }
+  ],
+  "intent_smoke_date": "2026-12-05"
+}

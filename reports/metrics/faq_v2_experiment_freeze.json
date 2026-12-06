@@ -1,0 +1,87 @@
+{
+  "baseline_commit": "3e5dc07dcf06a6c9fcc3940fbe5e92635880ac38",
+  "baseline_settings": {
+    "max_review_age_days": 90,
+    "min_margin": 0.03,
+    "min_similarity": 0.3
+  },
+  "dataset_manifest_sha256": "1631d0d7f81182cb5336a95b027b56f2c15e1db4fe3ce90636a226f803c0993b",
+  "dataset_sha256": {
+    "annotation_draft.json": "3b847094b1c3098280e465e38de0cba1f402a95cd7a19ee286fe8288fd50ea5d",
+    "development_exclusions.json": "2c5a5040a1e889715167d47dcc885766a1c9a856ed8ba0f939a560fb14791f48",
+    "group_assignments.json": "b1c4992128837d0744a82e17ab113324344ccbeb88ae6d8760f7bc2acf7c2d94",
+    "test.csv": "6de7771ef3e9f4570f1dfdaf07c148fc08485689458e65fb9914e08c0850bb2f",
+    "validation.csv": "d3d4242fafbd93afbdf217035bae3297700e32080833af883a0f33c35f836c2c"
+  },
+  "grid": {
+    "margin": [
+      0.03,
+      0.05,
+      0.08
+    ],
+    "similarity": [
+      0.22,
+      0.26,
+      0.3,
+      0.34
+    ]
+  },
+  "input_sha256": {
+    "aliases": "19c80fe6c2dc3aa7187b1a8822b6249a1581c77d4b3c19003ad1dd4b5a91cf16",
+    "baseline_evaluator": "7855ea0fa68978261d577efd7a645d3011327b95cd608b986d9b90db2b82a82c",
+    "baseline_freeze": "f35b99a4606286b81ec2a26da0e6373c0de89b5eefa90161f827da63c0309e6d",
+    "baseline_retriever": "33fff5a36c58c9c1c5448b515cad10445a0abd2e6b6ed1fbffeac030927e068e",
+    "baseline_test": "0527a47cf463d9c857d36ffc6ee72af7442829bf3dac044278b7b8907b22d25c",
+    "baseline_validation": "99c7e9c74dc9373c4d655390206efb46245d98b469c128f0f86f767bc966f773",
+    "decisions": "7db9bde791005a51885bfd70ad6c0399e7bb964c7c5fb3eefa7606b453bc98b0",
+    "kb": "21de9842f443c0672b728b2fd719ce9c430897d29fb82cfc9bcb63f1d8fb129a",
+    "scope": "c05b71d8c74c4b2b50ca395ff2e05737b69045015c81e5ceb38e85b090a0f680",
+    "seed": "426272a9a12ea19458fe5653fa57f6b9298b976c31fad27055891fb5babd5826",
+    "v2_evaluator": "072f2f95527b8c60530d890f82aa310590b7085bded88367c55a9f8d6d87c9f0",
+    "v2_retriever": "94f61202f36660f3b1d9811a002d8438083632b286af38f5981e725a71ed30d9"
+  },
+  "preregistration_sha256": "28c1882b4925d47f5ec90c098232237eb7c8c57dceec9eee70d588e2b667c952",
+  "protocol": {
+    "cross_intent_limit": 0.025,
+    "deployment": "Require passing validation and paired held-out targets, more correct answers than baseline, no newly introduced incorrect acceptances or contract violations, and passing critical safety regressions. Otherwise use guided FAQ demonstration with fallback and keep free-text V2 experimental.",
+    "desirable_correct_supported": 0.5,
+    "fallback": "Prefer configurations meeting the coverage floor, then any with a correct answer. Minimize unsafe, then wrong, then maximize correct, then prefer higher similarity and margin.",
+    "maximum_unsafe_acceptance": 0.05,
+    "minimum_correct_supported": 0.25,
+    "minimum_precision": 0.9,
+    "near_duplicate_rule": "Normalized text, token-set Jaccard >= 0.70 and ordered character ratio >= 0.88. Reject cross-group and prior-source matches.",
+    "passing_order": [
+      "more correct",
+      "fewer unsafe",
+      "fewer wrong",
+      "higher similarity",
+      "higher margin"
+    ],
+    "test_comparison": "Evaluate only the validation-selected settings on held-out data.",
+    "variant_tie_break": [
+      "global",
+      "intent_aware"
+    ]
+  },
+  "reference_date": "2026-12-05",
+  "schema_version": 1,
+  "seed": 42,
+  "selected": {
+    "max_review_age_days": 90,
+    "min_margin": 0.03,
+    "min_similarity": 0.3,
+    "variant": "global"
+  },
+  "selection_status": "criteria_met",
+  "validation_sha256": "d51bb037f8a87b6656caefc0511801a4e3349dc53d895cc7fce1a2b791b8a71e",
+  "variants": [
+    "global",
+    "intent_aware"
+  ],
+  "versions": {
+    "numpy": "2.5.5",
+    "python": "3.13.7",
+    "scikit-learn": "1.9.1",
+    "scipy": "1.18.1"
+  }
+}
