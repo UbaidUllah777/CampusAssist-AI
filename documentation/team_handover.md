@@ -78,6 +78,8 @@ The reviewed dataset has 22 verified records, including the deferred student-rec
 
 The local `data/private/faq_verification/CampusAssist_FAQ_Phase3_Handover.zip` contains reviewed FAQ artifacts, frozen evaluation inputs and reports, restoration instructions and a checksum manifest. Restoration was tested separately using the approved Phase 3 source and the historical seed entry `data/processed/faq_seed.csv` from `data/private/phase4/phase4-handover.zip`. The package was prepared locally. Approved transfer and recipient access are pending.
 
+The separate Phase 3B handover is `data/private/faq_verification/CampusAssist_FAQ_Phase3B_Handover.zip`. It adds the private alias inventory, frozen V2 settings and fresh evaluation with restoration instructions. Restore it alongside the original FAQ handover and the approved historical seed. The fresh paired test returned 23/42 correct supported answers for V2 versus 10/42 for the baseline. V2 accepted three unsupported queries and missed two safety targets. Ved should use guided verified FAQ navigation with fallback and keep free-text V2 in offline review. Koushik?s personal walkthrough and approved transfer are pending. [Phase 3B results and verification](faq_retrieval_improvement.md)
+
 ## Sukhchain Singh — `sukhchain-distress-detection`
 
 Build the separate `data/processed/distress_dataset.csv` with `query_id`, `text`, `distress_label` (0 or 1), `example_origin`, `group_id` and `split`. Use approved de-identified or fictional text, keep scenario variants within one split, and freeze groups before testing. Report class support, precision, recall, F1 and the confusion matrix, especially missed support cases and unnecessary escalation.

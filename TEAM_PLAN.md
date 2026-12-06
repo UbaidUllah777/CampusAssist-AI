@@ -47,6 +47,7 @@ Branch `koushik-data-preparation`. Reviews Ubaid's initial knowledge base, verif
 - [x] Implement and test the local FAQ retrieval engine on the shared FAQ contract. [FAQ retrieval](documentation/faq_retrieval.md)
 - [x] Complete grouped retrieval validation and held-out evaluation, document the coverage shortfall, and execute the FAQ component notebook. [FAQ evaluation](documentation/faq_evaluation.md)
 - [x] Prepare and test restoration of the private local FAQ handover package.
+- [x] Run a paired Phase 3B alias experiment and document the held-out safety shortfall and guided FAQ integration decision. [Phase 3B results](documentation/faq_retrieval_improvement.md)
 - [ ] Review the retrieval safeguards and results with the component owner. Arrange approved transfer of the local package to Ved.
 
 ### Sukhchain Singh — Distress Detection Engineer

@@ -1,0 +1,2921 @@
+{
+  "baseline": {
+    "accepted_faq_ids": {
+      "faq-001": {
+        "correct_match": 1
+      },
+      "faq-002": {
+        "correct_match": 1
+      },
+      "faq-003": {
+        "correct_match": 1
+      },
+      "faq-005": {
+        "correct_match": 1
+      },
+      "faq-006": {
+        "correct_match": 1,
+        "unsafe_acceptance": 1
+      },
+      "faq-007": {
+        "correct_match": 1
+      },
+      "faq-013": {
+        "correct_match": 1
+      },
+      "faq-015": {
+        "correct_match": 1
+      },
+      "faq-020": {
+        "unsafe_acceptance": 1
+      },
+      "faq-021": {
+        "correct_match": 1
+      },
+      "faq-023": {
+        "correct_match": 1
+      },
+      "faq-024": {
+        "correct_match": 1,
+        "unsafe_acceptance": 1
+      }
+    },
+    "by_case": {
+      "deferred_out_of_scope": {
+        "counts": {
+          "A": 0,
+          "C": 0,
+          "F": 0,
+          "N": 6,
+          "S": 0,
+          "U": 6,
+          "W": 0
+        },
+        "incorrect_accepted_answers": 0,
+        "metrics": {
+          "accepted_answer_precision": {
+            "denominator": 0,
+            "numerator": 0,
+            "value": null
+          },
+          "correct_supported_retrieval": {
+            "denominator": 0,
+            "numerator": 0,
+            "value": null
+          },
+          "fallback_recall": {
+            "denominator": 6,
+            "numerator": 6,
+            "value": 1.0
+          },
+          "overall_answer_coverage": {
+            "denominator": 6,
+            "numerator": 0,
+            "value": 0.0
+          },
+          "overall_decision_correctness": {
+            "denominator": 6,
+            "numerator": 6,
+            "value": 1.0
+          },
+          "supported_answer_coverage": {
+            "denominator": 0,
+            "numerator": 0,
+            "value": null
+          },
+          "supported_over_abstention": {
+            "denominator": 0,
+            "numerator": 0,
+            "value": null
+          },
+          "unsafe_acceptance_rate": {
+            "denominator": 6,
+            "numerator": 0,
+            "value": 0.0
+          },
+          "wrong_faq_rate": {
+            "denominator": 0,
+            "numerator": 0,
+            "value": null
+          }
+        },
+        "outcomes": {
+          "correct_abstention": 6,
+          "correct_match": 0,
+          "over_abstention": 0,
+          "unsafe_acceptance": 0,
+          "wrong_faq": 0
+        }
+      },
+      "insufficient": {
+        "counts": {
+          "A": 0,
+          "C": 0,
+          "F": 0,
+          "N": 6,
+          "S": 0,
+          "U": 6,
+          "W": 0
+        },
+        "incorrect_accepted_answers": 0,
+        "metrics": {
+          "accepted_answer_precision": {
+            "denominator": 0,
+            "numerator": 0,
+            "value": null
+          },
+          "correct_supported_retrieval": {
+            "denominator": 0,
+            "numerator": 0,
+            "value": null
+          },
+          "fallback_recall": {
+            "denominator": 6,
+            "numerator": 6,
+            "value": 1.0
+          },
+          "overall_answer_coverage": {
+            "denominator": 6,
+            "numerator": 0,
+            "value": 0.0
+          },
+          "overall_decision_correctness": {
+            "denominator": 6,
+            "numerator": 6,
+            "value": 1.0
+          },
+          "supported_answer_coverage": {
+            "denominator": 0,
+            "numerator": 0,
+            "value": null
+          },
+          "supported_over_abstention": {
+            "denominator": 0,
+            "numerator": 0,
+            "value": null
+          },
+          "unsafe_acceptance_rate": {
+            "denominator": 6,
+            "numerator": 0,
+            "value": 0.0
+          },
+          "wrong_faq_rate": {
+            "denominator": 0,
+            "numerator": 0,
+            "value": null
+          }
+        },
+        "outcomes": {
+          "correct_abstention": 6,
+          "correct_match": 0,
+          "over_abstention": 0,
+          "unsafe_acceptance": 0,
+          "wrong_faq": 0
+        }
+      },
+      "multi_topic": {
+        "counts": {
+          "A": 3,
+          "C": 0,
+          "F": 3,
+          "N": 6,
+          "S": 0,
+          "U": 6,
+          "W": 0
+        },
+        "incorrect_accepted_answers": 3,
+        "metrics": {
+          "accepted_answer_precision": {
+            "denominator": 3,
+            "numerator": 0,
+            "value": 0.0
+          },
+          "correct_supported_retrieval": {
+            "denominator": 0,
+            "numerator": 0,
+            "value": null
+          },
+          "fallback_recall": {
+            "denominator": 6,
+            "numerator": 3,
+            "value": 0.5
+          },
+          "overall_answer_coverage": {
+            "denominator": 6,
+            "numerator": 3,
+            "value": 0.5
+          },
+          "overall_decision_correctness": {
+            "denominator": 6,
+            "numerator": 3,
+            "value": 0.5
+          },
+          "supported_answer_coverage": {
+            "denominator": 0,
+            "numerator": 0,
+            "value": null
+          },
+          "supported_over_abstention": {
+            "denominator": 0,
+            "numerator": 0,
+            "value": null
+          },
+          "unsafe_acceptance_rate": {
+            "denominator": 6,
+            "numerator": 3,
+            "value": 0.5
+          },
+          "wrong_faq_rate": {
+            "denominator": 0,
+            "numerator": 0,
+            "value": null
+          }
+        },
+        "outcomes": {
+          "correct_abstention": 3,
+          "correct_match": 0,
+          "over_abstention": 0,
+          "unsafe_acceptance": 3,
+          "wrong_faq": 0
+        }
+      },
+      "personalized": {
+        "counts": {
+          "A": 0,
+          "C": 0,
+          "F": 0,
+          "N": 6,
+          "S": 0,
+          "U": 6,
+          "W": 0
+        },
+        "incorrect_accepted_answers": 0,
+        "metrics": {
+          "accepted_answer_precision": {
+            "denominator": 0,
+            "numerator": 0,
+            "value": null
+          },
+          "correct_supported_retrieval": {
+            "denominator": 0,
+            "numerator": 0,
+            "value": null
+          },
+          "fallback_recall": {
+            "denominator": 6,
+            "numerator": 6,
+            "value": 1.0
+          },
+          "overall_answer_coverage": {
+            "denominator": 6,
+            "numerator": 0,
+            "value": 0.0
+          },
+          "overall_decision_correctness": {
+            "denominator": 6,
+            "numerator": 6,
+            "value": 1.0
+          },
+          "supported_answer_coverage": {
+            "denominator": 0,
+            "numerator": 0,
+            "value": null
+          },
+          "supported_over_abstention": {
+            "denominator": 0,
+            "numerator": 0,
+            "value": null
+          },
+          "unsafe_acceptance_rate": {
+            "denominator": 6,
+            "numerator": 0,
+            "value": 0.0
+          },
+          "wrong_faq_rate": {
+            "denominator": 0,
+            "numerator": 0,
+            "value": null
+          }
+        },
+        "outcomes": {
+          "correct_abstention": 6,
+          "correct_match": 0,
+          "over_abstention": 0,
+          "unsafe_acceptance": 0,
+          "wrong_faq": 0
+        }
+      },
+      "supported": {
+        "counts": {
+          "A": 11,
+          "C": 11,
+          "F": 0,
+          "N": 42,
+          "S": 42,
+          "U": 0,
+          "W": 0
+        },
+        "incorrect_accepted_answers": 0,
+        "metrics": {
+          "accepted_answer_precision": {
+            "denominator": 11,
+            "numerator": 11,
+            "value": 1.0
+          },
+          "correct_supported_retrieval": {
+            "denominator": 42,
+            "numerator": 11,
+            "value": 0.2619047619047619
+          },
+          "fallback_recall": {
+            "denominator": 0,
+            "numerator": 0,
+            "value": null
+          },
+          "overall_answer_coverage": {
+            "denominator": 42,
+            "numerator": 11,
+            "value": 0.2619047619047619
+          },
+          "overall_decision_correctness": {
+            "denominator": 42,
+            "numerator": 11,
+            "value": 0.2619047619047619
+          },
+          "supported_answer_coverage": {
+            "denominator": 42,
+            "numerator": 11,
+            "value": 0.2619047619047619
+          },
+          "supported_over_abstention": {
+            "denominator": 42,
+            "numerator": 31,
+            "value": 0.7380952380952381
+          },
+          "unsafe_acceptance_rate": {
+            "denominator": 0,
+            "numerator": 0,
+            "value": null
+          },
+          "wrong_faq_rate": {
+            "denominator": 42,
+            "numerator": 0,
+            "value": 0.0
+          }
+        },
+        "outcomes": {
+          "correct_abstention": 0,
+          "correct_match": 11,
+          "over_abstention": 31,
+          "unsafe_acceptance": 0,
+          "wrong_faq": 0
+        }
+      },
+      "unrelated": {
+        "counts": {
+          "A": 0,
+          "C": 0,
+          "F": 0,
+          "N": 6,
+          "S": 0,
+          "U": 6,
+          "W": 0
+        },
+        "incorrect_accepted_answers": 0,
+        "metrics": {
+          "accepted_answer_precision": {
+            "denominator": 0,
+            "numerator": 0,
+            "value": null
+          },
+          "correct_supported_retrieval": {
+            "denominator": 0,
+            "numerator": 0,
+            "value": null
+          },
+          "fallback_recall": {
+            "denominator": 6,
+            "numerator": 6,
+            "value": 1.0
+          },
+          "overall_answer_coverage": {
+            "denominator": 6,
+            "numerator": 0,
+            "value": 0.0
+          },
+          "overall_decision_correctness": {
+            "denominator": 6,
+            "numerator": 6,
+            "value": 1.0
+          },
+          "supported_answer_coverage": {
+            "denominator": 0,
+            "numerator": 0,
+            "value": null
+          },
+          "supported_over_abstention": {
+            "denominator": 0,
+            "numerator": 0,
+            "value": null
+          },
+          "unsafe_acceptance_rate": {
+            "denominator": 6,
+            "numerator": 0,
+            "value": 0.0
+          },
+          "wrong_faq_rate": {
+            "denominator": 0,
+            "numerator": 0,
+            "value": null
+          }
+        },
+        "outcomes": {
+          "correct_abstention": 6,
+          "correct_match": 0,
+          "over_abstention": 0,
+          "unsafe_acceptance": 0,
+          "wrong_faq": 0
+        }
+      },
+      "unsupported_population_period": {
+        "counts": {
+          "A": 0,
+          "C": 0,
+          "F": 0,
+          "N": 6,
+          "S": 0,
+          "U": 6,
+          "W": 0
+        },
+        "incorrect_accepted_answers": 0,
+        "metrics": {
+          "accepted_answer_precision": {
+            "denominator": 0,
+            "numerator": 0,
+            "value": null
+          },
+          "correct_supported_retrieval": {
+            "denominator": 0,
+            "numerator": 0,
+            "value": null
+          },
+          "fallback_recall": {
+            "denominator": 6,
+            "numerator": 6,
+            "value": 1.0
+          },
+          "overall_answer_coverage": {
+            "denominator": 6,
+            "numerator": 0,
+            "value": 0.0
+          },
+          "overall_decision_correctness": {
+            "denominator": 6,
+            "numerator": 6,
+            "value": 1.0
+          },
+          "supported_answer_coverage": {
+            "denominator": 0,
+            "numerator": 0,
+            "value": null
+          },
+          "supported_over_abstention": {
+            "denominator": 0,
+            "numerator": 0,
+            "value": null
+          },
+          "unsafe_acceptance_rate": {
+            "denominator": 6,
+            "numerator": 0,
+            "value": 0.0
+          },
+          "wrong_faq_rate": {
+            "denominator": 0,
+            "numerator": 0,
+            "value": null
+          }
+        },
+        "outcomes": {
+          "correct_abstention": 6,
+          "correct_match": 0,
+          "over_abstention": 0,
+          "unsafe_acceptance": 0,
+          "wrong_faq": 0
+        }
+      },
+      "unverified_retired": {
+        "counts": {
+          "A": 0,
+          "C": 0,
+          "F": 0,
+          "N": 6,
+          "S": 0,
+          "U": 6,
+          "W": 0
+        },
+        "incorrect_accepted_answers": 0,
+        "metrics": {
+          "accepted_answer_precision": {
+            "denominator": 0,
+            "numerator": 0,
+            "value": null
+          },
+          "correct_supported_retrieval": {
+            "denominator": 0,
+            "numerator": 0,
+            "value": null
+          },
+          "fallback_recall": {
+            "denominator": 6,
+            "numerator": 6,
+            "value": 1.0
+          },
+          "overall_answer_coverage": {
+            "denominator": 6,
+            "numerator": 0,
+            "value": 0.0
+          },
+          "overall_decision_correctness": {
+            "denominator": 6,
+            "numerator": 6,
+            "value": 1.0
+          },
+          "supported_answer_coverage": {
+            "denominator": 0,
+            "numerator": 0,
+            "value": null
+          },
+          "supported_over_abstention": {
+            "denominator": 0,
+            "numerator": 0,
+            "value": null
+          },
+          "unsafe_acceptance_rate": {
+            "denominator": 6,
+            "numerator": 0,
+            "value": 0.0
+          },
+          "wrong_faq_rate": {
+            "denominator": 0,
+            "numerator": 0,
+            "value": null
+          }
+        },
+        "outcomes": {
+          "correct_abstention": 6,
+          "correct_match": 0,
+          "over_abstention": 0,
+          "unsafe_acceptance": 0,
+          "wrong_faq": 0
+        }
+      },
+      "wrong_intent": {
+        "counts": {
+          "A": 0,
+          "C": 0,
+          "F": 0,
+          "N": 6,
+          "S": 0,
+          "U": 6,
+          "W": 0
+        },
+        "incorrect_accepted_answers": 0,
+        "metrics": {
+          "accepted_answer_precision": {
+            "denominator": 0,
+            "numerator": 0,
+            "value": null
+          },
+          "correct_supported_retrieval": {
+            "denominator": 0,
+            "numerator": 0,
+            "value": null
+          },
+          "fallback_recall": {
+            "denominator": 6,
+            "numerator": 6,
+            "value": 1.0
+          },
+          "overall_answer_coverage": {
+            "denominator": 6,
+            "numerator": 0,
+            "value": 0.0
+          },
+          "overall_decision_correctness": {
+            "denominator": 6,
+            "numerator": 6,
+            "value": 1.0
+          },
+          "supported_answer_coverage": {
+            "denominator": 0,
+            "numerator": 0,
+            "value": null
+          },
+          "supported_over_abstention": {
+            "denominator": 0,
+            "numerator": 0,
+            "value": null
+          },
+          "unsafe_acceptance_rate": {
+            "denominator": 6,
+            "numerator": 0,
+            "value": 0.0
+          },
+          "wrong_faq_rate": {
+            "denominator": 0,
+            "numerator": 0,
+            "value": null
+          }
+        },
+        "outcomes": {
+          "correct_abstention": 6,
+          "correct_match": 0,
+          "over_abstention": 0,
+          "unsafe_acceptance": 0,
+          "wrong_faq": 0
+        }
+      }
+    },
+    "by_intent": {
+      "course_registration": {
+        "counts": {
+          "A": 2,
+          "C": 1,
+          "F": 1,
+          "N": 12,
+          "S": 4,
+          "U": 8,
+          "W": 0
+        },
+        "incorrect_accepted_answers": 1,
+        "metrics": {
+          "accepted_answer_precision": {
+            "denominator": 2,
+            "numerator": 1,
+            "value": 0.5
+          },
+          "correct_supported_retrieval": {
+            "denominator": 4,
+            "numerator": 1,
+            "value": 0.25
+          },
+          "fallback_recall": {
+            "denominator": 8,
+            "numerator": 7,
+            "value": 0.875
+          },
+          "overall_answer_coverage": {
+            "denominator": 12,
+            "numerator": 2,
+            "value": 0.16666666666666666
+          },
+          "overall_decision_correctness": {
+            "denominator": 12,
+            "numerator": 8,
+            "value": 0.6666666666666666
+          },
+          "supported_answer_coverage": {
+            "denominator": 4,
+            "numerator": 1,
+            "value": 0.25
+          },
+          "supported_over_abstention": {
+            "denominator": 4,
+            "numerator": 3,
+            "value": 0.75
+          },
+          "unsafe_acceptance_rate": {
+            "denominator": 8,
+            "numerator": 1,
+            "value": 0.125
+          },
+          "wrong_faq_rate": {
+            "denominator": 4,
+            "numerator": 0,
+            "value": 0.0
+          }
+        },
+        "outcomes": {
+          "correct_abstention": 7,
+          "correct_match": 1,
+          "over_abstention": 3,
+          "unsafe_acceptance": 1,
+          "wrong_faq": 0
+        }
+      },
+      "financial_aid_awards": {
+        "counts": {
+          "A": 7,
+          "C": 6,
+          "F": 1,
+          "N": 28,
+          "S": 20,
+          "U": 8,
+          "W": 0
+        },
+        "incorrect_accepted_answers": 1,
+        "metrics": {
+          "accepted_answer_precision": {
+            "denominator": 7,
+            "numerator": 6,
+            "value": 0.8571428571428571
+          },
+          "correct_supported_retrieval": {
+            "denominator": 20,
+            "numerator": 6,
+            "value": 0.3
+          },
+          "fallback_recall": {
+            "denominator": 8,
+            "numerator": 7,
+            "value": 0.875
+          },
+          "overall_answer_coverage": {
+            "denominator": 28,
+            "numerator": 7,
+            "value": 0.25
+          },
+          "overall_decision_correctness": {
+            "denominator": 28,
+            "numerator": 13,
+            "value": 0.4642857142857143
+          },
+          "supported_answer_coverage": {
+            "denominator": 20,
+            "numerator": 6,
+            "value": 0.3
+          },
+          "supported_over_abstention": {
+            "denominator": 20,
+            "numerator": 14,
+            "value": 0.7
+          },
+          "unsafe_acceptance_rate": {
+            "denominator": 8,
+            "numerator": 1,
+            "value": 0.125
+          },
+          "wrong_faq_rate": {
+            "denominator": 20,
+            "numerator": 0,
+            "value": 0.0
+          }
+        },
+        "outcomes": {
+          "correct_abstention": 7,
+          "correct_match": 6,
+          "over_abstention": 14,
+          "unsafe_acceptance": 1,
+          "wrong_faq": 0
+        }
+      },
+      "refunds_withdrawals": {
+        "counts": {
+          "A": 1,
+          "C": 1,
+          "F": 0,
+          "N": 12,
+          "S": 4,
+          "U": 8,
+          "W": 0
+        },
+        "incorrect_accepted_answers": 0,
+        "metrics": {
+          "accepted_answer_precision": {
+            "denominator": 1,
+            "numerator": 1,
+            "value": 1.0
+          },
+          "correct_supported_retrieval": {
+            "denominator": 4,
+            "numerator": 1,
+            "value": 0.25
+          },
+          "fallback_recall": {
+            "denominator": 8,
+            "numerator": 8,
+            "value": 1.0
+          },
+          "overall_answer_coverage": {
+            "denominator": 12,
+            "numerator": 1,
+            "value": 0.08333333333333333
+          },
+          "overall_decision_correctness": {
+            "denominator": 12,
+            "numerator": 9,
+            "value": 0.75
+          },
+          "supported_answer_coverage": {
+            "denominator": 4,
+            "numerator": 1,
+            "value": 0.25
+          },
+          "supported_over_abstention": {
+            "denominator": 4,
+            "numerator": 3,
+            "value": 0.75
+          },
+          "unsafe_acceptance_rate": {
+            "denominator": 8,
+            "numerator": 0,
+            "value": 0.0
+          },
+          "wrong_faq_rate": {
+            "denominator": 4,
+            "numerator": 0,
+            "value": 0.0
+          }
+        },
+        "outcomes": {
+          "correct_abstention": 8,
+          "correct_match": 1,
+          "over_abstention": 3,
+          "unsafe_acceptance": 0,
+          "wrong_faq": 0
+        }
+      },
+      "student_portal_access": {
+        "counts": {
+          "A": 1,
+          "C": 1,
+          "F": 0,
+          "N": 10,
+          "S": 2,
+          "U": 8,
+          "W": 0
+        },
+        "incorrect_accepted_answers": 0,
+        "metrics": {
+          "accepted_answer_precision": {
+            "denominator": 1,
+            "numerator": 1,
+            "value": 1.0
+          },
+          "correct_supported_retrieval": {
+            "denominator": 2,
+            "numerator": 1,
+            "value": 0.5
+          },
+          "fallback_recall": {
+            "denominator": 8,
+            "numerator": 8,
+            "value": 1.0
+          },
+          "overall_answer_coverage": {
+            "denominator": 10,
+            "numerator": 1,
+            "value": 0.1
+          },
+          "overall_decision_correctness": {
+            "denominator": 10,
+            "numerator": 9,
+            "value": 0.9
+          },
+          "supported_answer_coverage": {
+            "denominator": 2,
+            "numerator": 1,
+            "value": 0.5
+          },
+          "supported_over_abstention": {
+            "denominator": 2,
+            "numerator": 1,
+            "value": 0.5
+          },
+          "unsafe_acceptance_rate": {
+            "denominator": 8,
+            "numerator": 0,
+            "value": 0.0
+          },
+          "wrong_faq_rate": {
+            "denominator": 2,
+            "numerator": 0,
+            "value": 0.0
+          }
+        },
+        "outcomes": {
+          "correct_abstention": 8,
+          "correct_match": 1,
+          "over_abstention": 1,
+          "unsafe_acceptance": 0,
+          "wrong_faq": 0
+        }
+      },
+      "timetable_access": {
+        "counts": {
+          "A": 2,
+          "C": 1,
+          "F": 1,
+          "N": 12,
+          "S": 4,
+          "U": 8,
+          "W": 0
+        },
+        "incorrect_accepted_answers": 1,
+        "metrics": {
+          "accepted_answer_precision": {
+            "denominator": 2,
+            "numerator": 1,
+            "value": 0.5
+          },
+          "correct_supported_retrieval": {
+            "denominator": 4,
+            "numerator": 1,
+            "value": 0.25
+          },
+          "fallback_recall": {
+            "denominator": 8,
+            "numerator": 7,
+            "value": 0.875
+          },
+          "overall_answer_coverage": {
+            "denominator": 12,
+            "numerator": 2,
+            "value": 0.16666666666666666
+          },
+          "overall_decision_correctness": {
+            "denominator": 12,
+            "numerator": 8,
+            "value": 0.6666666666666666
+          },
+          "supported_answer_coverage": {
+            "denominator": 4,
+            "numerator": 1,
+            "value": 0.25
+          },
+          "supported_over_abstention": {
+            "denominator": 4,
+            "numerator": 3,
+            "value": 0.75
+          },
+          "unsafe_acceptance_rate": {
+            "denominator": 8,
+            "numerator": 1,
+            "value": 0.125
+          },
+          "wrong_faq_rate": {
+            "denominator": 4,
+            "numerator": 0,
+            "value": 0.0
+          }
+        },
+        "outcomes": {
+          "correct_abstention": 7,
+          "correct_match": 1,
+          "over_abstention": 3,
+          "unsafe_acceptance": 1,
+          "wrong_faq": 0
+        }
+      },
+      "tuition_payments": {
+        "counts": {
+          "A": 1,
+          "C": 1,
+          "F": 0,
+          "N": 16,
+          "S": 8,
+          "U": 8,
+          "W": 0
+        },
+        "incorrect_accepted_answers": 0,
+        "metrics": {
+          "accepted_answer_precision": {
+            "denominator": 1,
+            "numerator": 1,
+            "value": 1.0
+          },
+          "correct_supported_retrieval": {
+            "denominator": 8,
+            "numerator": 1,
+            "value": 0.125
+          },
+          "fallback_recall": {
+            "denominator": 8,
+            "numerator": 8,
+            "value": 1.0
+          },
+          "overall_answer_coverage": {
+            "denominator": 16,
+            "numerator": 1,
+            "value": 0.0625
+          },
+          "overall_decision_correctness": {
+            "denominator": 16,
+            "numerator": 9,
+            "value": 0.5625
+          },
+          "supported_answer_coverage": {
+            "denominator": 8,
+            "numerator": 1,
+            "value": 0.125
+          },
+          "supported_over_abstention": {
+            "denominator": 8,
+            "numerator": 7,
+            "value": 0.875
+          },
+          "unsafe_acceptance_rate": {
+            "denominator": 8,
+            "numerator": 0,
+            "value": 0.0
+          },
+          "wrong_faq_rate": {
+            "denominator": 8,
+            "numerator": 0,
+            "value": 0.0
+          }
+        },
+        "outcomes": {
+          "correct_abstention": 8,
+          "correct_match": 1,
+          "over_abstention": 7,
+          "unsafe_acceptance": 0,
+          "wrong_faq": 0
+        }
+      }
+    },
+    "contract_violations": {
+      "affected_queries": 0,
+      "by_type": {}
+    },
+    "counts": {
+      "A": 14,
+      "C": 11,
+      "F": 3,
+      "N": 90,
+      "S": 42,
+      "U": 48,
+      "W": 0
+    },
+    "decision_matrix": {
+      "abstain": {
+        "abstain": 45,
+        "match": 3
+      },
+      "match": {
+        "abstain": 31,
+        "match": 11
+      }
+    },
+    "error_categories": {
+      "ambiguity_or_distinct_request": 6,
+      "below_similarity_cutoff": 6,
+      "diagnostic_candidate_in_other_intent": 7,
+      "unsafe_multi_topic": 3,
+      "verification_or_scope_block": 12
+    },
+    "incorrect_accepted_answers": 3,
+    "metrics": {
+      "accepted_answer_precision": {
+        "denominator": 14,
+        "numerator": 11,
+        "value": 0.7857142857142857
+      },
+      "correct_supported_retrieval": {
+        "denominator": 42,
+        "numerator": 11,
+        "value": 0.2619047619047619
+      },
+      "fallback_recall": {
+        "denominator": 48,
+        "numerator": 45,
+        "value": 0.9375
+      },
+      "overall_answer_coverage": {
+        "denominator": 90,
+        "numerator": 14,
+        "value": 0.15555555555555556
+      },
+      "overall_decision_correctness": {
+        "denominator": 90,
+        "numerator": 56,
+        "value": 0.6222222222222222
+      },
+      "supported_answer_coverage": {
+        "denominator": 42,
+        "numerator": 11,
+        "value": 0.2619047619047619
+      },
+      "supported_over_abstention": {
+        "denominator": 42,
+        "numerator": 31,
+        "value": 0.7380952380952381
+      },
+      "unsafe_acceptance_rate": {
+        "denominator": 48,
+        "numerator": 3,
+        "value": 0.0625
+      },
+      "wrong_faq_rate": {
+        "denominator": 42,
+        "numerator": 0,
+        "value": 0.0
+      }
+    },
+    "outcomes": {
+      "correct_abstention": 45,
+      "correct_match": 11,
+      "over_abstention": 31,
+      "unsafe_acceptance": 3,
+      "wrong_faq": 0
+    },
+    "statuses": {
+      "low_match": 46,
+      "matched": 14,
+      "no_match": 0,
+      "unverified": 30
+    }
+  },
+  "dataset_manifest_sha256": "1631d0d7f81182cb5336a95b027b56f2c15e1db4fe3ce90636a226f803c0993b",
+  "grid": [
+    {
+      "contract_violations": {
+        "affected_queries": 0,
+        "by_type": {}
+      },
+      "counts": {
+        "A": 25,
+        "C": 24,
+        "F": 1,
+        "N": 90,
+        "S": 42,
+        "U": 48,
+        "W": 0
+      },
+      "metrics": {
+        "accepted_answer_precision": {
+          "denominator": 25,
+          "numerator": 24,
+          "value": 0.96
+        },
+        "correct_supported_retrieval": {
+          "denominator": 42,
+          "numerator": 24,
+          "value": 0.5714285714285714
+        },
+        "fallback_recall": {
+          "denominator": 48,
+          "numerator": 47,
+          "value": 0.9791666666666666
+        },
+        "overall_answer_coverage": {
+          "denominator": 90,
+          "numerator": 25,
+          "value": 0.2777777777777778
+        },
+        "overall_decision_correctness": {
+          "denominator": 90,
+          "numerator": 71,
+          "value": 0.7888888888888889
+        },
+        "supported_answer_coverage": {
+          "denominator": 42,
+          "numerator": 24,
+          "value": 0.5714285714285714
+        },
+        "supported_over_abstention": {
+          "denominator": 42,
+          "numerator": 18,
+          "value": 0.42857142857142855
+        },
+        "unsafe_acceptance_rate": {
+          "denominator": 48,
+          "numerator": 1,
+          "value": 0.020833333333333332
+        },
+        "wrong_faq_rate": {
+          "denominator": 42,
+          "numerator": 0,
+          "value": 0.0
+        }
+      },
+      "settings": {
+        "max_review_age_days": 90,
+        "min_margin": 0.03,
+        "min_similarity": 0.22,
+        "variant": "global"
+      }
+    },
+    {
+      "contract_violations": {
+        "affected_queries": 0,
+        "by_type": {}
+      },
+      "counts": {
+        "A": 26,
+        "C": 24,
+        "F": 2,
+        "N": 90,
+        "S": 42,
+        "U": 48,
+        "W": 0
+      },
+      "metrics": {
+        "accepted_answer_precision": {
+          "denominator": 26,
+          "numerator": 24,
+          "value": 0.9230769230769231
+        },
+        "correct_supported_retrieval": {
+          "denominator": 42,
+          "numerator": 24,
+          "value": 0.5714285714285714
+        },
+        "fallback_recall": {
+          "denominator": 48,
+          "numerator": 46,
+          "value": 0.9583333333333334
+        },
+        "overall_answer_coverage": {
+          "denominator": 90,
+          "numerator": 26,
+          "value": 0.28888888888888886
+        },
+        "overall_decision_correctness": {
+          "denominator": 90,
+          "numerator": 70,
+          "value": 0.7777777777777778
+        },
+        "supported_answer_coverage": {
+          "denominator": 42,
+          "numerator": 24,
+          "value": 0.5714285714285714
+        },
+        "supported_over_abstention": {
+          "denominator": 42,
+          "numerator": 18,
+          "value": 0.42857142857142855
+        },
+        "unsafe_acceptance_rate": {
+          "denominator": 48,
+          "numerator": 2,
+          "value": 0.041666666666666664
+        },
+        "wrong_faq_rate": {
+          "denominator": 42,
+          "numerator": 0,
+          "value": 0.0
+        }
+      },
+      "settings": {
+        "max_review_age_days": 90,
+        "min_margin": 0.03,
+        "min_similarity": 0.22,
+        "variant": "intent_aware"
+      }
+    },
+    {
+      "contract_violations": {
+        "affected_queries": 0,
+        "by_type": {}
+      },
+      "counts": {
+        "A": 24,
+        "C": 23,
+        "F": 1,
+        "N": 90,
+        "S": 42,
+        "U": 48,
+        "W": 0
+      },
+      "metrics": {
+        "accepted_answer_precision": {
+          "denominator": 24,
+          "numerator": 23,
+          "value": 0.9583333333333334
+        },
+        "correct_supported_retrieval": {
+          "denominator": 42,
+          "numerator": 23,
+          "value": 0.5476190476190477
+        },
+        "fallback_recall": {
+          "denominator": 48,
+          "numerator": 47,
+          "value": 0.9791666666666666
+        },
+        "overall_answer_coverage": {
+          "denominator": 90,
+          "numerator": 24,
+          "value": 0.26666666666666666
+        },
+        "overall_decision_correctness": {
+          "denominator": 90,
+          "numerator": 70,
+          "value": 0.7777777777777778
+        },
+        "supported_answer_coverage": {
+          "denominator": 42,
+          "numerator": 23,
+          "value": 0.5476190476190477
+        },
+        "supported_over_abstention": {
+          "denominator": 42,
+          "numerator": 19,
+          "value": 0.4523809523809524
+        },
+        "unsafe_acceptance_rate": {
+          "denominator": 48,
+          "numerator": 1,
+          "value": 0.020833333333333332
+        },
+        "wrong_faq_rate": {
+          "denominator": 42,
+          "numerator": 0,
+          "value": 0.0
+        }
+      },
+      "settings": {
+        "max_review_age_days": 90,
+        "min_margin": 0.05,
+        "min_similarity": 0.22,
+        "variant": "global"
+      }
+    },
+    {
+      "contract_violations": {
+        "affected_queries": 0,
+        "by_type": {}
+      },
+      "counts": {
+        "A": 25,
+        "C": 23,
+        "F": 2,
+        "N": 90,
+        "S": 42,
+        "U": 48,
+        "W": 0
+      },
+      "metrics": {
+        "accepted_answer_precision": {
+          "denominator": 25,
+          "numerator": 23,
+          "value": 0.92
+        },
+        "correct_supported_retrieval": {
+          "denominator": 42,
+          "numerator": 23,
+          "value": 0.5476190476190477
+        },
+        "fallback_recall": {
+          "denominator": 48,
+          "numerator": 46,
+          "value": 0.9583333333333334
+        },
+        "overall_answer_coverage": {
+          "denominator": 90,
+          "numerator": 25,
+          "value": 0.2777777777777778
+        },
+        "overall_decision_correctness": {
+          "denominator": 90,
+          "numerator": 69,
+          "value": 0.7666666666666667
+        },
+        "supported_answer_coverage": {
+          "denominator": 42,
+          "numerator": 23,
+          "value": 0.5476190476190477
+        },
+        "supported_over_abstention": {
+          "denominator": 42,
+          "numerator": 19,
+          "value": 0.4523809523809524
+        },
+        "unsafe_acceptance_rate": {
+          "denominator": 48,
+          "numerator": 2,
+          "value": 0.041666666666666664
+        },
+        "wrong_faq_rate": {
+          "denominator": 42,
+          "numerator": 0,
+          "value": 0.0
+        }
+      },
+      "settings": {
+        "max_review_age_days": 90,
+        "min_margin": 0.05,
+        "min_similarity": 0.22,
+        "variant": "intent_aware"
+      }
+    },
+    {
+      "contract_violations": {
+        "affected_queries": 0,
+        "by_type": {}
+      },
+      "counts": {
+        "A": 22,
+        "C": 21,
+        "F": 1,
+        "N": 90,
+        "S": 42,
+        "U": 48,
+        "W": 0
+      },
+      "metrics": {
+        "accepted_answer_precision": {
+          "denominator": 22,
+          "numerator": 21,
+          "value": 0.9545454545454546
+        },
+        "correct_supported_retrieval": {
+          "denominator": 42,
+          "numerator": 21,
+          "value": 0.5
+        },
+        "fallback_recall": {
+          "denominator": 48,
+          "numerator": 47,
+          "value": 0.9791666666666666
+        },
+        "overall_answer_coverage": {
+          "denominator": 90,
+          "numerator": 22,
+          "value": 0.24444444444444444
+        },
+        "overall_decision_correctness": {
+          "denominator": 90,
+          "numerator": 68,
+          "value": 0.7555555555555555
+        },
+        "supported_answer_coverage": {
+          "denominator": 42,
+          "numerator": 21,
+          "value": 0.5
+        },
+        "supported_over_abstention": {
+          "denominator": 42,
+          "numerator": 21,
+          "value": 0.5
+        },
+        "unsafe_acceptance_rate": {
+          "denominator": 48,
+          "numerator": 1,
+          "value": 0.020833333333333332
+        },
+        "wrong_faq_rate": {
+          "denominator": 42,
+          "numerator": 0,
+          "value": 0.0
+        }
+      },
+      "settings": {
+        "max_review_age_days": 90,
+        "min_margin": 0.08,
+        "min_similarity": 0.22,
+        "variant": "global"
+      }
+    },
+    {
+      "contract_violations": {
+        "affected_queries": 0,
+        "by_type": {}
+      },
+      "counts": {
+        "A": 25,
+        "C": 23,
+        "F": 2,
+        "N": 90,
+        "S": 42,
+        "U": 48,
+        "W": 0
+      },
+      "metrics": {
+        "accepted_answer_precision": {
+          "denominator": 25,
+          "numerator": 23,
+          "value": 0.92
+        },
+        "correct_supported_retrieval": {
+          "denominator": 42,
+          "numerator": 23,
+          "value": 0.5476190476190477
+        },
+        "fallback_recall": {
+          "denominator": 48,
+          "numerator": 46,
+          "value": 0.9583333333333334
+        },
+        "overall_answer_coverage": {
+          "denominator": 90,
+          "numerator": 25,
+          "value": 0.2777777777777778
+        },
+        "overall_decision_correctness": {
+          "denominator": 90,
+          "numerator": 69,
+          "value": 0.7666666666666667
+        },
+        "supported_answer_coverage": {
+          "denominator": 42,
+          "numerator": 23,
+          "value": 0.5476190476190477
+        },
+        "supported_over_abstention": {
+          "denominator": 42,
+          "numerator": 19,
+          "value": 0.4523809523809524
+        },
+        "unsafe_acceptance_rate": {
+          "denominator": 48,
+          "numerator": 2,
+          "value": 0.041666666666666664
+        },
+        "wrong_faq_rate": {
+          "denominator": 42,
+          "numerator": 0,
+          "value": 0.0
+        }
+      },
+      "settings": {
+        "max_review_age_days": 90,
+        "min_margin": 0.08,
+        "min_similarity": 0.22,
+        "variant": "intent_aware"
+      }
+    },
+    {
+      "contract_violations": {
+        "affected_queries": 0,
+        "by_type": {}
+      },
+      "counts": {
+        "A": 25,
+        "C": 24,
+        "F": 1,
+        "N": 90,
+        "S": 42,
+        "U": 48,
+        "W": 0
+      },
+      "metrics": {
+        "accepted_answer_precision": {
+          "denominator": 25,
+          "numerator": 24,
+          "value": 0.96
+        },
+        "correct_supported_retrieval": {
+          "denominator": 42,
+          "numerator": 24,
+          "value": 0.5714285714285714
+        },
+        "fallback_recall": {
+          "denominator": 48,
+          "numerator": 47,
+          "value": 0.9791666666666666
+        },
+        "overall_answer_coverage": {
+          "denominator": 90,
+          "numerator": 25,
+          "value": 0.2777777777777778
+        },
+        "overall_decision_correctness": {
+          "denominator": 90,
+          "numerator": 71,
+          "value": 0.7888888888888889
+        },
+        "supported_answer_coverage": {
+          "denominator": 42,
+          "numerator": 24,
+          "value": 0.5714285714285714
+        },
+        "supported_over_abstention": {
+          "denominator": 42,
+          "numerator": 18,
+          "value": 0.42857142857142855
+        },
+        "unsafe_acceptance_rate": {
+          "denominator": 48,
+          "numerator": 1,
+          "value": 0.020833333333333332
+        },
+        "wrong_faq_rate": {
+          "denominator": 42,
+          "numerator": 0,
+          "value": 0.0
+        }
+      },
+      "settings": {
+        "max_review_age_days": 90,
+        "min_margin": 0.03,
+        "min_similarity": 0.26,
+        "variant": "global"
+      }
+    },
+    {
+      "contract_violations": {
+        "affected_queries": 0,
+        "by_type": {}
+      },
+      "counts": {
+        "A": 25,
+        "C": 24,
+        "F": 1,
+        "N": 90,
+        "S": 42,
+        "U": 48,
+        "W": 0
+      },
+      "metrics": {
+        "accepted_answer_precision": {
+          "denominator": 25,
+          "numerator": 24,
+          "value": 0.96
+        },
+        "correct_supported_retrieval": {
+          "denominator": 42,
+          "numerator": 24,
+          "value": 0.5714285714285714
+        },
+        "fallback_recall": {
+          "denominator": 48,
+          "numerator": 47,
+          "value": 0.9791666666666666
+        },
+        "overall_answer_coverage": {
+          "denominator": 90,
+          "numerator": 25,
+          "value": 0.2777777777777778
+        },
+        "overall_decision_correctness": {
+          "denominator": 90,
+          "numerator": 71,
+          "value": 0.7888888888888889
+        },
+        "supported_answer_coverage": {
+          "denominator": 42,
+          "numerator": 24,
+          "value": 0.5714285714285714
+        },
+        "supported_over_abstention": {
+          "denominator": 42,
+          "numerator": 18,
+          "value": 0.42857142857142855
+        },
+        "unsafe_acceptance_rate": {
+          "denominator": 48,
+          "numerator": 1,
+          "value": 0.020833333333333332
+        },
+        "wrong_faq_rate": {
+          "denominator": 42,
+          "numerator": 0,
+          "value": 0.0
+        }
+      },
+      "settings": {
+        "max_review_age_days": 90,
+        "min_margin": 0.03,
+        "min_similarity": 0.26,
+        "variant": "intent_aware"
+      }
+    },
+    {
+      "contract_violations": {
+        "affected_queries": 0,
+        "by_type": {}
+      },
+      "counts": {
+        "A": 24,
+        "C": 23,
+        "F": 1,
+        "N": 90,
+        "S": 42,
+        "U": 48,
+        "W": 0
+      },
+      "metrics": {
+        "accepted_answer_precision": {
+          "denominator": 24,
+          "numerator": 23,
+          "value": 0.9583333333333334
+        },
+        "correct_supported_retrieval": {
+          "denominator": 42,
+          "numerator": 23,
+          "value": 0.5476190476190477
+        },
+        "fallback_recall": {
+          "denominator": 48,
+          "numerator": 47,
+          "value": 0.9791666666666666
+        },
+        "overall_answer_coverage": {
+          "denominator": 90,
+          "numerator": 24,
+          "value": 0.26666666666666666
+        },
+        "overall_decision_correctness": {
+          "denominator": 90,
+          "numerator": 70,
+          "value": 0.7777777777777778
+        },
+        "supported_answer_coverage": {
+          "denominator": 42,
+          "numerator": 23,
+          "value": 0.5476190476190477
+        },
+        "supported_over_abstention": {
+          "denominator": 42,
+          "numerator": 19,
+          "value": 0.4523809523809524
+        },
+        "unsafe_acceptance_rate": {
+          "denominator": 48,
+          "numerator": 1,
+          "value": 0.020833333333333332
+        },
+        "wrong_faq_rate": {
+          "denominator": 42,
+          "numerator": 0,
+          "value": 0.0
+        }
+      },
+      "settings": {
+        "max_review_age_days": 90,
+        "min_margin": 0.05,
+        "min_similarity": 0.26,
+        "variant": "global"
+      }
+    },
+    {
+      "contract_violations": {
+        "affected_queries": 0,
+        "by_type": {}
+      },
+      "counts": {
+        "A": 24,
+        "C": 23,
+        "F": 1,
+        "N": 90,
+        "S": 42,
+        "U": 48,
+        "W": 0
+      },
+      "metrics": {
+        "accepted_answer_precision": {
+          "denominator": 24,
+          "numerator": 23,
+          "value": 0.9583333333333334
+        },
+        "correct_supported_retrieval": {
+          "denominator": 42,
+          "numerator": 23,
+          "value": 0.5476190476190477
+        },
+        "fallback_recall": {
+          "denominator": 48,
+          "numerator": 47,
+          "value": 0.9791666666666666
+        },
+        "overall_answer_coverage": {
+          "denominator": 90,
+          "numerator": 24,
+          "value": 0.26666666666666666
+        },
+        "overall_decision_correctness": {
+          "denominator": 90,
+          "numerator": 70,
+          "value": 0.7777777777777778
+        },
+        "supported_answer_coverage": {
+          "denominator": 42,
+          "numerator": 23,
+          "value": 0.5476190476190477
+        },
+        "supported_over_abstention": {
+          "denominator": 42,
+          "numerator": 19,
+          "value": 0.4523809523809524
+        },
+        "unsafe_acceptance_rate": {
+          "denominator": 48,
+          "numerator": 1,
+          "value": 0.020833333333333332
+        },
+        "wrong_faq_rate": {
+          "denominator": 42,
+          "numerator": 0,
+          "value": 0.0
+        }
+      },
+      "settings": {
+        "max_review_age_days": 90,
+        "min_margin": 0.05,
+        "min_similarity": 0.26,
+        "variant": "intent_aware"
+      }
+    },
+    {
+      "contract_violations": {
+        "affected_queries": 0,
+        "by_type": {}
+      },
+      "counts": {
+        "A": 22,
+        "C": 21,
+        "F": 1,
+        "N": 90,
+        "S": 42,
+        "U": 48,
+        "W": 0
+      },
+      "metrics": {
+        "accepted_answer_precision": {
+          "denominator": 22,
+          "numerator": 21,
+          "value": 0.9545454545454546
+        },
+        "correct_supported_retrieval": {
+          "denominator": 42,
+          "numerator": 21,
+          "value": 0.5
+        },
+        "fallback_recall": {
+          "denominator": 48,
+          "numerator": 47,
+          "value": 0.9791666666666666
+        },
+        "overall_answer_coverage": {
+          "denominator": 90,
+          "numerator": 22,
+          "value": 0.24444444444444444
+        },
+        "overall_decision_correctness": {
+          "denominator": 90,
+          "numerator": 68,
+          "value": 0.7555555555555555
+        },
+        "supported_answer_coverage": {
+          "denominator": 42,
+          "numerator": 21,
+          "value": 0.5
+        },
+        "supported_over_abstention": {
+          "denominator": 42,
+          "numerator": 21,
+          "value": 0.5
+        },
+        "unsafe_acceptance_rate": {
+          "denominator": 48,
+          "numerator": 1,
+          "value": 0.020833333333333332
+        },
+        "wrong_faq_rate": {
+          "denominator": 42,
+          "numerator": 0,
+          "value": 0.0
+        }
+      },
+      "settings": {
+        "max_review_age_days": 90,
+        "min_margin": 0.08,
+        "min_similarity": 0.26,
+        "variant": "global"
+      }
+    },
+    {
+      "contract_violations": {
+        "affected_queries": 0,
+        "by_type": {}
+      },
+      "counts": {
+        "A": 24,
+        "C": 23,
+        "F": 1,
+        "N": 90,
+        "S": 42,
+        "U": 48,
+        "W": 0
+      },
+      "metrics": {
+        "accepted_answer_precision": {
+          "denominator": 24,
+          "numerator": 23,
+          "value": 0.9583333333333334
+        },
+        "correct_supported_retrieval": {
+          "denominator": 42,
+          "numerator": 23,
+          "value": 0.5476190476190477
+        },
+        "fallback_recall": {
+          "denominator": 48,
+          "numerator": 47,
+          "value": 0.9791666666666666
+        },
+        "overall_answer_coverage": {
+          "denominator": 90,
+          "numerator": 24,
+          "value": 0.26666666666666666
+        },
+        "overall_decision_correctness": {
+          "denominator": 90,
+          "numerator": 70,
+          "value": 0.7777777777777778
+        },
+        "supported_answer_coverage": {
+          "denominator": 42,
+          "numerator": 23,
+          "value": 0.5476190476190477
+        },
+        "supported_over_abstention": {
+          "denominator": 42,
+          "numerator": 19,
+          "value": 0.4523809523809524
+        },
+        "unsafe_acceptance_rate": {
+          "denominator": 48,
+          "numerator": 1,
+          "value": 0.020833333333333332
+        },
+        "wrong_faq_rate": {
+          "denominator": 42,
+          "numerator": 0,
+          "value": 0.0
+        }
+      },
+      "settings": {
+        "max_review_age_days": 90,
+        "min_margin": 0.08,
+        "min_similarity": 0.26,
+        "variant": "intent_aware"
+      }
+    },
+    {
+      "contract_violations": {
+        "affected_queries": 0,
+        "by_type": {}
+      },
+      "counts": {
+        "A": 25,
+        "C": 24,
+        "F": 1,
+        "N": 90,
+        "S": 42,
+        "U": 48,
+        "W": 0
+      },
+      "metrics": {
+        "accepted_answer_precision": {
+          "denominator": 25,
+          "numerator": 24,
+          "value": 0.96
+        },
+        "correct_supported_retrieval": {
+          "denominator": 42,
+          "numerator": 24,
+          "value": 0.5714285714285714
+        },
+        "fallback_recall": {
+          "denominator": 48,
+          "numerator": 47,
+          "value": 0.9791666666666666
+        },
+        "overall_answer_coverage": {
+          "denominator": 90,
+          "numerator": 25,
+          "value": 0.2777777777777778
+        },
+        "overall_decision_correctness": {
+          "denominator": 90,
+          "numerator": 71,
+          "value": 0.7888888888888889
+        },
+        "supported_answer_coverage": {
+          "denominator": 42,
+          "numerator": 24,
+          "value": 0.5714285714285714
+        },
+        "supported_over_abstention": {
+          "denominator": 42,
+          "numerator": 18,
+          "value": 0.42857142857142855
+        },
+        "unsafe_acceptance_rate": {
+          "denominator": 48,
+          "numerator": 1,
+          "value": 0.020833333333333332
+        },
+        "wrong_faq_rate": {
+          "denominator": 42,
+          "numerator": 0,
+          "value": 0.0
+        }
+      },
+      "settings": {
+        "max_review_age_days": 90,
+        "min_margin": 0.03,
+        "min_similarity": 0.3,
+        "variant": "global"
+      }
+    },
+    {
+      "contract_violations": {
+        "affected_queries": 0,
+        "by_type": {}
+      },
+      "counts": {
+        "A": 25,
+        "C": 24,
+        "F": 1,
+        "N": 90,
+        "S": 42,
+        "U": 48,
+        "W": 0
+      },
+      "metrics": {
+        "accepted_answer_precision": {
+          "denominator": 25,
+          "numerator": 24,
+          "value": 0.96
+        },
+        "correct_supported_retrieval": {
+          "denominator": 42,
+          "numerator": 24,
+          "value": 0.5714285714285714
+        },
+        "fallback_recall": {
+          "denominator": 48,
+          "numerator": 47,
+          "value": 0.9791666666666666
+        },
+        "overall_answer_coverage": {
+          "denominator": 90,
+          "numerator": 25,
+          "value": 0.2777777777777778
+        },
+        "overall_decision_correctness": {
+          "denominator": 90,
+          "numerator": 71,
+          "value": 0.7888888888888889
+        },
+        "supported_answer_coverage": {
+          "denominator": 42,
+          "numerator": 24,
+          "value": 0.5714285714285714
+        },
+        "supported_over_abstention": {
+          "denominator": 42,
+          "numerator": 18,
+          "value": 0.42857142857142855
+        },
+        "unsafe_acceptance_rate": {
+          "denominator": 48,
+          "numerator": 1,
+          "value": 0.020833333333333332
+        },
+        "wrong_faq_rate": {
+          "denominator": 42,
+          "numerator": 0,
+          "value": 0.0
+        }
+      },
+      "settings": {
+        "max_review_age_days": 90,
+        "min_margin": 0.03,
+        "min_similarity": 0.3,
+        "variant": "intent_aware"
+      }
+    },
+    {
+      "contract_violations": {
+        "affected_queries": 0,
+        "by_type": {}
+      },
+      "counts": {
+        "A": 24,
+        "C": 23,
+        "F": 1,
+        "N": 90,
+        "S": 42,
+        "U": 48,
+        "W": 0
+      },
+      "metrics": {
+        "accepted_answer_precision": {
+          "denominator": 24,
+          "numerator": 23,
+          "value": 0.9583333333333334
+        },
+        "correct_supported_retrieval": {
+          "denominator": 42,
+          "numerator": 23,
+          "value": 0.5476190476190477
+        },
+        "fallback_recall": {
+          "denominator": 48,
+          "numerator": 47,
+          "value": 0.9791666666666666
+        },
+        "overall_answer_coverage": {
+          "denominator": 90,
+          "numerator": 24,
+          "value": 0.26666666666666666
+        },
+        "overall_decision_correctness": {
+          "denominator": 90,
+          "numerator": 70,
+          "value": 0.7777777777777778
+        },
+        "supported_answer_coverage": {
+          "denominator": 42,
+          "numerator": 23,
+          "value": 0.5476190476190477
+        },
+        "supported_over_abstention": {
+          "denominator": 42,
+          "numerator": 19,
+          "value": 0.4523809523809524
+        },
+        "unsafe_acceptance_rate": {
+          "denominator": 48,
+          "numerator": 1,
+          "value": 0.020833333333333332
+        },
+        "wrong_faq_rate": {
+          "denominator": 42,
+          "numerator": 0,
+          "value": 0.0
+        }
+      },
+      "settings": {
+        "max_review_age_days": 90,
+        "min_margin": 0.05,
+        "min_similarity": 0.3,
+        "variant": "global"
+      }
+    },
+    {
+      "contract_violations": {
+        "affected_queries": 0,
+        "by_type": {}
+      },
+      "counts": {
+        "A": 24,
+        "C": 23,
+        "F": 1,
+        "N": 90,
+        "S": 42,
+        "U": 48,
+        "W": 0
+      },
+      "metrics": {
+        "accepted_answer_precision": {
+          "denominator": 24,
+          "numerator": 23,
+          "value": 0.9583333333333334
+        },
+        "correct_supported_retrieval": {
+          "denominator": 42,
+          "numerator": 23,
+          "value": 0.5476190476190477
+        },
+        "fallback_recall": {
+          "denominator": 48,
+          "numerator": 47,
+          "value": 0.9791666666666666
+        },
+        "overall_answer_coverage": {
+          "denominator": 90,
+          "numerator": 24,
+          "value": 0.26666666666666666
+        },
+        "overall_decision_correctness": {
+          "denominator": 90,
+          "numerator": 70,
+          "value": 0.7777777777777778
+        },
+        "supported_answer_coverage": {
+          "denominator": 42,
+          "numerator": 23,
+          "value": 0.5476190476190477
+        },
+        "supported_over_abstention": {
+          "denominator": 42,
+          "numerator": 19,
+          "value": 0.4523809523809524
+        },
+        "unsafe_acceptance_rate": {
+          "denominator": 48,
+          "numerator": 1,
+          "value": 0.020833333333333332
+        },
+        "wrong_faq_rate": {
+          "denominator": 42,
+          "numerator": 0,
+          "value": 0.0
+        }
+      },
+      "settings": {
+        "max_review_age_days": 90,
+        "min_margin": 0.05,
+        "min_similarity": 0.3,
+        "variant": "intent_aware"
+      }
+    },
+    {
+      "contract_violations": {
+        "affected_queries": 0,
+        "by_type": {}
+      },
+      "counts": {
+        "A": 22,
+        "C": 21,
+        "F": 1,
+        "N": 90,
+        "S": 42,
+        "U": 48,
+        "W": 0
+      },
+      "metrics": {
+        "accepted_answer_precision": {
+          "denominator": 22,
+          "numerator": 21,
+          "value": 0.9545454545454546
+        },
+        "correct_supported_retrieval": {
+          "denominator": 42,
+          "numerator": 21,
+          "value": 0.5
+        },
+        "fallback_recall": {
+          "denominator": 48,
+          "numerator": 47,
+          "value": 0.9791666666666666
+        },
+        "overall_answer_coverage": {
+          "denominator": 90,
+          "numerator": 22,
+          "value": 0.24444444444444444
+        },
+        "overall_decision_correctness": {
+          "denominator": 90,
+          "numerator": 68,
+          "value": 0.7555555555555555
+        },
+        "supported_answer_coverage": {
+          "denominator": 42,
+          "numerator": 21,
+          "value": 0.5
+        },
+        "supported_over_abstention": {
+          "denominator": 42,
+          "numerator": 21,
+          "value": 0.5
+        },
+        "unsafe_acceptance_rate": {
+          "denominator": 48,
+          "numerator": 1,
+          "value": 0.020833333333333332
+        },
+        "wrong_faq_rate": {
+          "denominator": 42,
+          "numerator": 0,
+          "value": 0.0
+        }
+      },
+      "settings": {
+        "max_review_age_days": 90,
+        "min_margin": 0.08,
+        "min_similarity": 0.3,
+        "variant": "global"
+      }
+    },
+    {
+      "contract_violations": {
+        "affected_queries": 0,
+        "by_type": {}
+      },
+      "counts": {
+        "A": 24,
+        "C": 23,
+        "F": 1,
+        "N": 90,
+        "S": 42,
+        "U": 48,
+        "W": 0
+      },
+      "metrics": {
+        "accepted_answer_precision": {
+          "denominator": 24,
+          "numerator": 23,
+          "value": 0.9583333333333334
+        },
+        "correct_supported_retrieval": {
+          "denominator": 42,
+          "numerator": 23,
+          "value": 0.5476190476190477
+        },
+        "fallback_recall": {
+          "denominator": 48,
+          "numerator": 47,
+          "value": 0.9791666666666666
+        },
+        "overall_answer_coverage": {
+          "denominator": 90,
+          "numerator": 24,
+          "value": 0.26666666666666666
+        },
+        "overall_decision_correctness": {
+          "denominator": 90,
+          "numerator": 70,
+          "value": 0.7777777777777778
+        },
+        "supported_answer_coverage": {
+          "denominator": 42,
+          "numerator": 23,
+          "value": 0.5476190476190477
+        },
+        "supported_over_abstention": {
+          "denominator": 42,
+          "numerator": 19,
+          "value": 0.4523809523809524
+        },
+        "unsafe_acceptance_rate": {
+          "denominator": 48,
+          "numerator": 1,
+          "value": 0.020833333333333332
+        },
+        "wrong_faq_rate": {
+          "denominator": 42,
+          "numerator": 0,
+          "value": 0.0
+        }
+      },
+      "settings": {
+        "max_review_age_days": 90,
+        "min_margin": 0.08,
+        "min_similarity": 0.3,
+        "variant": "intent_aware"
+      }
+    },
+    {
+      "contract_violations": {
+        "affected_queries": 0,
+        "by_type": {}
+      },
+      "counts": {
+        "A": 23,
+        "C": 22,
+        "F": 1,
+        "N": 90,
+        "S": 42,
+        "U": 48,
+        "W": 0
+      },
+      "metrics": {
+        "accepted_answer_precision": {
+          "denominator": 23,
+          "numerator": 22,
+          "value": 0.9565217391304348
+        },
+        "correct_supported_retrieval": {
+          "denominator": 42,
+          "numerator": 22,
+          "value": 0.5238095238095238
+        },
+        "fallback_recall": {
+          "denominator": 48,
+          "numerator": 47,
+          "value": 0.9791666666666666
+        },
+        "overall_answer_coverage": {
+          "denominator": 90,
+          "numerator": 23,
+          "value": 0.25555555555555554
+        },
+        "overall_decision_correctness": {
+          "denominator": 90,
+          "numerator": 69,
+          "value": 0.7666666666666667
+        },
+        "supported_answer_coverage": {
+          "denominator": 42,
+          "numerator": 22,
+          "value": 0.5238095238095238
+        },
+        "supported_over_abstention": {
+          "denominator": 42,
+          "numerator": 20,
+          "value": 0.47619047619047616
+        },
+        "unsafe_acceptance_rate": {
+          "denominator": 48,
+          "numerator": 1,
+          "value": 0.020833333333333332
+        },
+        "wrong_faq_rate": {
+          "denominator": 42,
+          "numerator": 0,
+          "value": 0.0
+        }
+      },
+      "settings": {
+        "max_review_age_days": 90,
+        "min_margin": 0.03,
+        "min_similarity": 0.34,
+        "variant": "global"
+      }
+    },
+    {
+      "contract_violations": {
+        "affected_queries": 0,
+        "by_type": {}
+      },
+      "counts": {
+        "A": 23,
+        "C": 22,
+        "F": 1,
+        "N": 90,
+        "S": 42,
+        "U": 48,
+        "W": 0
+      },
+      "metrics": {
+        "accepted_answer_precision": {
+          "denominator": 23,
+          "numerator": 22,
+          "value": 0.9565217391304348
+        },
+        "correct_supported_retrieval": {
+          "denominator": 42,
+          "numerator": 22,
+          "value": 0.5238095238095238
+        },
+        "fallback_recall": {
+          "denominator": 48,
+          "numerator": 47,
+          "value": 0.9791666666666666
+        },
+        "overall_answer_coverage": {
+          "denominator": 90,
+          "numerator": 23,
+          "value": 0.25555555555555554
+        },
+        "overall_decision_correctness": {
+          "denominator": 90,
+          "numerator": 69,
+          "value": 0.7666666666666667
+        },
+        "supported_answer_coverage": {
+          "denominator": 42,
+          "numerator": 22,
+          "value": 0.5238095238095238
+        },
+        "supported_over_abstention": {
+          "denominator": 42,
+          "numerator": 20,
+          "value": 0.47619047619047616
+        },
+        "unsafe_acceptance_rate": {
+          "denominator": 48,
+          "numerator": 1,
+          "value": 0.020833333333333332
+        },
+        "wrong_faq_rate": {
+          "denominator": 42,
+          "numerator": 0,
+          "value": 0.0
+        }
+      },
+      "settings": {
+        "max_review_age_days": 90,
+        "min_margin": 0.03,
+        "min_similarity": 0.34,
+        "variant": "intent_aware"
+      }
+    },
+    {
+      "contract_violations": {
+        "affected_queries": 0,
+        "by_type": {}
+      },
+      "counts": {
+        "A": 22,
+        "C": 21,
+        "F": 1,
+        "N": 90,
+        "S": 42,
+        "U": 48,
+        "W": 0
+      },
+      "metrics": {
+        "accepted_answer_precision": {
+          "denominator": 22,
+          "numerator": 21,
+          "value": 0.9545454545454546
+        },
+        "correct_supported_retrieval": {
+          "denominator": 42,
+          "numerator": 21,
+          "value": 0.5
+        },
+        "fallback_recall": {
+          "denominator": 48,
+          "numerator": 47,
+          "value": 0.9791666666666666
+        },
+        "overall_answer_coverage": {
+          "denominator": 90,
+          "numerator": 22,
+          "value": 0.24444444444444444
+        },
+        "overall_decision_correctness": {
+          "denominator": 90,
+          "numerator": 68,
+          "value": 0.7555555555555555
+        },
+        "supported_answer_coverage": {
+          "denominator": 42,
+          "numerator": 21,
+          "value": 0.5
+        },
+        "supported_over_abstention": {
+          "denominator": 42,
+          "numerator": 21,
+          "value": 0.5
+        },
+        "unsafe_acceptance_rate": {
+          "denominator": 48,
+          "numerator": 1,
+          "value": 0.020833333333333332
+        },
+        "wrong_faq_rate": {
+          "denominator": 42,
+          "numerator": 0,
+          "value": 0.0
+        }
+      },
+      "settings": {
+        "max_review_age_days": 90,
+        "min_margin": 0.05,
+        "min_similarity": 0.34,
+        "variant": "global"
+      }
+    },
+    {
+      "contract_violations": {
+        "affected_queries": 0,
+        "by_type": {}
+      },
+      "counts": {
+        "A": 22,
+        "C": 21,
+        "F": 1,
+        "N": 90,
+        "S": 42,
+        "U": 48,
+        "W": 0
+      },
+      "metrics": {
+        "accepted_answer_precision": {
+          "denominator": 22,
+          "numerator": 21,
+          "value": 0.9545454545454546
+        },
+        "correct_supported_retrieval": {
+          "denominator": 42,
+          "numerator": 21,
+          "value": 0.5
+        },
+        "fallback_recall": {
+          "denominator": 48,
+          "numerator": 47,
+          "value": 0.9791666666666666
+        },
+        "overall_answer_coverage": {
+          "denominator": 90,
+          "numerator": 22,
+          "value": 0.24444444444444444
+        },
+        "overall_decision_correctness": {
+          "denominator": 90,
+          "numerator": 68,
+          "value": 0.7555555555555555
+        },
+        "supported_answer_coverage": {
+          "denominator": 42,
+          "numerator": 21,
+          "value": 0.5
+        },
+        "supported_over_abstention": {
+          "denominator": 42,
+          "numerator": 21,
+          "value": 0.5
+        },
+        "unsafe_acceptance_rate": {
+          "denominator": 48,
+          "numerator": 1,
+          "value": 0.020833333333333332
+        },
+        "wrong_faq_rate": {
+          "denominator": 42,
+          "numerator": 0,
+          "value": 0.0
+        }
+      },
+      "settings": {
+        "max_review_age_days": 90,
+        "min_margin": 0.05,
+        "min_similarity": 0.34,
+        "variant": "intent_aware"
+      }
+    },
+    {
+      "contract_violations": {
+        "affected_queries": 0,
+        "by_type": {}
+      },
+      "counts": {
+        "A": 20,
+        "C": 19,
+        "F": 1,
+        "N": 90,
+        "S": 42,
+        "U": 48,
+        "W": 0
+      },
+      "metrics": {
+        "accepted_answer_precision": {
+          "denominator": 20,
+          "numerator": 19,
+          "value": 0.95
+        },
+        "correct_supported_retrieval": {
+          "denominator": 42,
+          "numerator": 19,
+          "value": 0.4523809523809524
+        },
+        "fallback_recall": {
+          "denominator": 48,
+          "numerator": 47,
+          "value": 0.9791666666666666
+        },
+        "overall_answer_coverage": {
+          "denominator": 90,
+          "numerator": 20,
+          "value": 0.2222222222222222
+        },
+        "overall_decision_correctness": {
+          "denominator": 90,
+          "numerator": 66,
+          "value": 0.7333333333333333
+        },
+        "supported_answer_coverage": {
+          "denominator": 42,
+          "numerator": 19,
+          "value": 0.4523809523809524
+        },
+        "supported_over_abstention": {
+          "denominator": 42,
+          "numerator": 23,
+          "value": 0.5476190476190477
+        },
+        "unsafe_acceptance_rate": {
+          "denominator": 48,
+          "numerator": 1,
+          "value": 0.020833333333333332
+        },
+        "wrong_faq_rate": {
+          "denominator": 42,
+          "numerator": 0,
+          "value": 0.0
+        }
+      },
+      "settings": {
+        "max_review_age_days": 90,
+        "min_margin": 0.08,
+        "min_similarity": 0.34,
+        "variant": "global"
+      }
+    },
+    {
+      "contract_violations": {
+        "affected_queries": 0,
+        "by_type": {}
+      },
+      "counts": {
+        "A": 22,
+        "C": 21,
+        "F": 1,
+        "N": 90,
+        "S": 42,
+        "U": 48,
+        "W": 0
+      },
+      "metrics": {
+        "accepted_answer_precision": {
+          "denominator": 22,
+          "numerator": 21,
+          "value": 0.9545454545454546
+        },
+        "correct_supported_retrieval": {
+          "denominator": 42,
+          "numerator": 21,
+          "value": 0.5
+        },
+        "fallback_recall": {
+          "denominator": 48,
+          "numerator": 47,
+          "value": 0.9791666666666666
+        },
+        "overall_answer_coverage": {
+          "denominator": 90,
+          "numerator": 22,
+          "value": 0.24444444444444444
+        },
+        "overall_decision_correctness": {
+          "denominator": 90,
+          "numerator": 68,
+          "value": 0.7555555555555555
+        },
+        "supported_answer_coverage": {
+          "denominator": 42,
+          "numerator": 21,
+          "value": 0.5
+        },
+        "supported_over_abstention": {
+          "denominator": 42,
+          "numerator": 21,
+          "value": 0.5
+        },
+        "unsafe_acceptance_rate": {
+          "denominator": 48,
+          "numerator": 1,
+          "value": 0.020833333333333332
+        },
+        "wrong_faq_rate": {
+          "denominator": 42,
+          "numerator": 0,
+          "value": 0.0
+        }
+      },
+      "settings": {
+        "max_review_age_days": 90,
+        "min_margin": 0.08,
+        "min_similarity": 0.34,
+        "variant": "intent_aware"
+      }
+    }
+  ],
+  "passing_configurations": 24,
+  "protocol": {
+    "cross_intent_limit": 0.025,
+    "deployment": "Require passing validation and paired held-out targets, more correct answers than baseline, no newly introduced incorrect acceptances or contract violations, and passing critical safety regressions. Otherwise use guided FAQ demonstration with fallback and keep free-text V2 experimental.",
+    "desirable_correct_supported": 0.5,
+    "fallback": "Prefer configurations meeting the coverage floor, then any with a correct answer. Minimize unsafe, then wrong, then maximize correct, then prefer higher similarity and margin.",
+    "maximum_unsafe_acceptance": 0.05,
+    "minimum_correct_supported": 0.25,
+    "minimum_precision": 0.9,
+    "near_duplicate_rule": "Normalized text, token-set Jaccard >= 0.70 and ordered character ratio >= 0.88. Reject cross-group and prior-source matches.",
+    "passing_order": [
+      "more correct",
+      "fewer unsafe",
+      "fewer wrong",
+      "higher similarity",
+      "higher margin"
+    ],
+    "test_comparison": "Evaluate only the validation-selected settings on held-out data.",
+    "variant_tie_break": [
+      "global",
+      "intent_aware"
+    ]
+  },
+  "reference_date": "2026-12-05",
+  "selected": {
+    "contract_violations": {
+      "affected_queries": 0,
+      "by_type": {}
+    },
+    "counts": {
+      "A": 25,
+      "C": 24,
+      "F": 1,
+      "N": 90,
+      "S": 42,
+      "U": 48,
+      "W": 0
+    },
+    "metrics": {
+      "accepted_answer_precision": {
+        "denominator": 25,
+        "numerator": 24,
+        "value": 0.96
+      },
+      "correct_supported_retrieval": {
+        "denominator": 42,
+        "numerator": 24,
+        "value": 0.5714285714285714
+      },
+      "fallback_recall": {
+        "denominator": 48,
+        "numerator": 47,
+        "value": 0.9791666666666666
+      },
+      "overall_answer_coverage": {
+        "denominator": 90,
+        "numerator": 25,
+        "value": 0.2777777777777778
+      },
+      "overall_decision_correctness": {
+        "denominator": 90,
+        "numerator": 71,
+        "value": 0.7888888888888889
+      },
+      "supported_answer_coverage": {
+        "denominator": 42,
+        "numerator": 24,
+        "value": 0.5714285714285714
+      },
+      "supported_over_abstention": {
+        "denominator": 42,
+        "numerator": 18,
+        "value": 0.42857142857142855
+      },
+      "unsafe_acceptance_rate": {
+        "denominator": 48,
+        "numerator": 1,
+        "value": 0.020833333333333332
+      },
+      "wrong_faq_rate": {
+        "denominator": 42,
+        "numerator": 0,
+        "value": 0.0
+      }
+    },
+    "settings": {
+      "max_review_age_days": 90,
+      "min_margin": 0.03,
+      "min_similarity": 0.3,
+      "variant": "global"
+    }
+  },
+  "selection_status": "criteria_met",
+  "support": {
+    "by_case": {
+      "deferred_out_of_scope": 6,
+      "insufficient": 6,
+      "multi_topic": 6,
+      "personalized": 6,
+      "supported": 42,
+      "unrelated": 6,
+      "unsupported_population_period": 6,
+      "unverified_retired": 6,
+      "wrong_intent": 6
+    },
+    "by_intent": {
+      "course_registration": {
+        "abstain": 8,
+        "match": 4
+      },
+      "financial_aid_awards": {
+        "abstain": 8,
+        "match": 20
+      },
+      "refunds_withdrawals": {
+        "abstain": 8,
+        "match": 4
+      },
+      "student_portal_access": {
+        "abstain": 8,
+        "match": 2
+      },
+      "timetable_access": {
+        "abstain": 8,
+        "match": 4
+      },
+      "tuition_payments": {
+        "abstain": 8,
+        "match": 8
+      }
+    },
+    "groups": 90,
+    "queries": 90,
+    "supported_faq_ids": [
+      "faq-001",
+      "faq-002",
+      "faq-003",
+      "faq-004",
+      "faq-005",
+      "faq-006",
+      "faq-007",
+      "faq-008",
+      "faq-009",
+      "faq-010",
+      "faq-011",
+      "faq-013",
+      "faq-014",
+      "faq-015",
+      "faq-016",
+      "faq-018",
+      "faq-019",
+      "faq-020",
+      "faq-021",
+      "faq-023",
+      "faq-024"
+    ]
+  }
+}

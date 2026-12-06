@@ -1,0 +1,20 @@
+{
+  "both_correct_abstentions": 45,
+  "both_correct_matches": 8,
+  "freeze_sha256": "f154eeac4f493ed3202b45d2b0052e97e0069dbebb201e6bb53f213ab4f18458",
+  "improved": 15,
+  "new_unsafe_acceptance": 3,
+  "new_wrong_faq": 0,
+  "paired_performance_gate_passed": false,
+  "queries": 90,
+  "remaining_v2_errors": 22,
+  "transitions": {
+    "correct_abstention -> correct_abstention": 45,
+    "correct_abstention -> unsafe_acceptance": 3,
+    "correct_match -> correct_match": 8,
+    "correct_match -> over_abstention": 2,
+    "over_abstention -> correct_match": 15,
+    "over_abstention -> over_abstention": 17
+  },
+  "worsened": 5
+}
