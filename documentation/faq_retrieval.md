@@ -10,15 +10,15 @@ The retrieval engine finds one reviewed FAQ for a known intent and returns its e
 4. Sort by descending similarity and ascending canonical ID. Examine the highest-scoring row and its closest global competitor. A weak score, close competitor, clear second request or conflict with the supplied intent causes abstention. An unverified, retired or deferred top row can block a verified runner-up. A lexical block for a known coverage gap can also stop the response before selecting a verified row.
 5. Require an active, currently verified and fresh row, plus a matching scope anchor. Private exclusions, personal-request phrases and term checks can block service. Return the stored reviewed answer and source URL only after these checks.
 
-### Provisional settings
+### Frozen application settings
 
 | `RetrievalSettings` field | Default | Purpose |
 | --- | ---: | --- |
-| `min_similarity` | 0.35 | Minimum cosine score of the global leader. |
-| `min_margin` | 0.08 | Minimum score difference between the global leader and runner-up. |
+| `min_similarity` | 0.30 | Minimum cosine score of the global leader. |
+| `min_margin` | 0.03 | Minimum score difference between the global leader and runner-up. |
 | `max_review_age_days` | 90 | Maximum elapsed calendar days since source verification. |
 
-The configuration is a starting point for development. It is independent of the intent model cutoff. Call `FAQRetriever.load(settings=RetrievalSettings(...))` to try a different configuration on development or validation examples. A date-producing `clock` can be supplied for deterministic tests. Freshness is checked for every query, including for a cached index. Unknown, expired and ambiguous periods cause abstention. Two-digit academic year ranges like `24/25` are detected before slash and hyphen separators are removed. Invoice percentages remain valid. Term cutoffs in the local rules are project safety limits for the reviewed snapshot. Confirm the underlying policy and dates manually before a demonstration or deployment.
+The validation fallback selected this pair after every candidate missed the coverage floor. The original development pair was 0.35/0.08. Retrieval settings are independent of the intent model cutoff. Call `FAQRetriever.load(settings=RetrievalSettings(...))` to try a different configuration on development or validation examples for a new experiment. A date-producing `clock` can be supplied for deterministic tests. Freshness is checked for every query, including for a cached index. Unknown, expired and ambiguous periods cause abstention. Two-digit academic year ranges like `24/25` are detected before slash and hyphen separators are removed. Invoice percentages remain valid. Term cutoffs in the local rules are project safety limits for the reviewed snapshot. Confirm the underlying policy and dates manually before a demonstration or deployment. [Evaluation and limitations](faq_evaluation.md)
 
 ## Scope controls
 
@@ -75,6 +75,6 @@ $testTemp = '.pytest_cache/faq-retrieval-' + [guid]::NewGuid().ToString('N')
 
 Koushik can inspect the private rows and rules for payment posting, payment schedules, held enrolment and student-record consent. For each case, run one supported or blocked fictional utterance and explain the top candidate, score, margin or scope rule, and whether the response may include an answer and URL. Trace `retrieve_faq` from the input through the cached retriever to the result. Record those reviews after they occur.
 
-In Phase 3, create independent example groups for each active intent and for incorrect intents, cross-topic ambiguity, unsupported scopes and known gaps. Split by scenario or paraphrase group. Choose similarity and margin settings on validation data with attention to incorrect acceptance, then freeze the settings before opening the held-out test split. Report per-intent support, verified-answer precision and coverage, fallback and unsafe acceptance, and representative errors. The current smoke queries are development checks.
+Phase 3 froze scenario-grouped fictional validation and test splits before prediction, selected the application defaults on validation, and measured held-out correctness, coverage and abstention. The smoke queries remain separate development checks. [Evaluation protocol and results](faq_evaluation.md)
 
 Ved owns application routing and integrated DVC. The app can pass an accepted intent prediction into this callable and route abstentions to clarification or human support. Distress and emergency handling remain separate integration responsibilities. The existing DVC graph covers the intent experiment.

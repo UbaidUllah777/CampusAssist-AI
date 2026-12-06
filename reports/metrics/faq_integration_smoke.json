@@ -1,0 +1,95 @@
+{
+  "description": "Two small batches of fictional integration smoke checks. Every case respects the frozen intent fallback. Separate from held-out FAQ metrics.",
+  "results": [
+    {
+      "answer_returned": false,
+      "case": "portal_login",
+      "prediction": {
+        "intent": "financial_aid_awards",
+        "recommend_fallback": true,
+        "score": 0.2141381800174713
+      },
+      "retrieval_status": null
+    },
+    {
+      "answer_returned": false,
+      "case": "pay_tuition",
+      "prediction": {
+        "intent": "financial_aid_awards",
+        "recommend_fallback": true,
+        "score": 0.27698734402656555
+      },
+      "retrieval_status": null
+    },
+    {
+      "answer_returned": false,
+      "case": "weekly_timetable",
+      "prediction": {
+        "intent": "timetable_access",
+        "recommend_fallback": true,
+        "score": 0.2962380349636078
+      },
+      "retrieval_status": null
+    },
+    {
+      "answer_returned": false,
+      "case": "off_topic",
+      "prediction": {
+        "intent": "course_registration",
+        "recommend_fallback": true,
+        "score": 0.23059768974781036
+      },
+      "retrieval_status": null
+    },
+    {
+      "answer_returned": false,
+      "case": "financial_aid_processor",
+      "prediction": {
+        "intent": "financial_aid_awards",
+        "recommend_fallback": false,
+        "score": 0.30715426802635193
+      },
+      "retrieval_status": "low_match"
+    },
+    {
+      "answer_returned": false,
+      "case": "refund_form",
+      "prediction": {
+        "intent": "financial_aid_awards",
+        "recommend_fallback": true,
+        "score": 0.27919989824295044
+      },
+      "retrieval_status": null
+    },
+    {
+      "answer_returned": false,
+      "case": "elective_portal",
+      "prediction": {
+        "intent": "course_registration",
+        "recommend_fallback": true,
+        "score": 0.2666007876396179
+      },
+      "retrieval_status": null
+    },
+    {
+      "answer_returned": false,
+      "case": "course_drop",
+      "prediction": {
+        "intent": "course_registration",
+        "recommend_fallback": true,
+        "score": 0.2024943083524704
+      },
+      "retrieval_status": null
+    },
+    {
+      "answer_returned": false,
+      "case": "award_application",
+      "prediction": {
+        "intent": "financial_aid_awards",
+        "recommend_fallback": false,
+        "score": 0.3528597950935364
+      },
+      "retrieval_status": "low_match"
+    }
+  ]
+}

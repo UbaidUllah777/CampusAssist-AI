@@ -79,8 +79,8 @@ class FAQResult(TypedDict):
 class RetrievalSettings:
     """Provisional review, similarity and ambiguity cutoffs."""
 
-    min_similarity: float = 0.35
-    min_margin: float = 0.08
+    min_similarity: float = 0.30
+    min_margin: float = 0.03
     max_review_age_days: int = 90
 
     def __post_init__(self) -> None:

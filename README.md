@@ -8,7 +8,7 @@ CampusAssist AI is a student affairs chatbot project. Student Success Advisors r
 
 ## Project status
 
-Ubaid's intent component is complete through held-out evaluation and local handover and was merged in [PR #1](https://github.com/UbaidUllah777/CampusAssist-AI/pull/1). Koushik's component has a local reviewed knowledge base and an offline FAQ retrieval engine with intent, ambiguity, freshness and scope checks. Retrieval evaluation, distress detection, Streamlit, and the integrated notebook and report are pending. [FAQ knowledge base](documentation/faq_knowledge_base.md) · [FAQ retrieval](documentation/faq_retrieval.md) · [Team handover](documentation/team_handover.md) · [Team plan](TEAM_PLAN.md)
+Ubaid's intent component is complete through held-out evaluation and local handover and was merged in [PR #1](https://github.com/UbaidUllah777/CampusAssist-AI/pull/1). Koushik's FAQ component has a local reviewed knowledge base, an offline retriever and a frozen fictional evaluation. The held-out run retrieved 2 of 42 supported FAQs correctly and withheld all 48 expected abstentions. Distress detection, Streamlit, and the integrated notebook and report are pending. [FAQ knowledge base](documentation/faq_knowledge_base.md) · [FAQ retrieval and results](documentation/faq_evaluation.md) · [Team handover](documentation/team_handover.md) · [Team plan](TEAM_PLAN.md)
 
 ## Planned application
 

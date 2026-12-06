@@ -74,7 +74,9 @@ The frozen order is `financial_aid_awards`, `tuition_payments`, `refunds_withdra
 
 Start with `data/processed/faq_seed.csv` and maintain its canonical IDs `faq-001` through `faq-024` in the verified knowledge base `data/processed/faq_kb.csv`. The schema is `faq_id`, `question`, `answer`, `intent`, `source_document`, `source_page`, `source_url`, `verification_status` and `verified_on`. Evidence and alternate source references are in `data/private/phase2/source_manifest.json`. The payment-schedule conflict is `faq-016` in both the seed and local manifest.
 
-The 23 historical-unverified entries and one conflicting entry require current official verification before serving. Document verification date, source URL, scope and any disagreements. Serve verified, in-scope matches through `retrieve_faq(text, intent)` with `status`, `faq_id`, `answer`, `score` and `source_url`. Use a safe non-match for weak, ambiguous, unsupported or unverified cases. Provide fictional unit tests for good matches, stale/conflicting rows and the non-match paths. Document source and redistribution limitations. [FAQ contract](data_contract.md#faq-knowledge-base)
+The reviewed dataset has 22 verified records, including the deferred student-records topic. The held-out fictional retrieval run served two correct FAQ answers out of 42 supported questions and withheld all 48 expected abstentions. Use the shared retrieval contract, serve the answer only for `matched`, and preserve clarification or authorized human support for abstentions. [FAQ contract](data_contract.md#faq-knowledge-base) · [FAQ evaluation](faq_evaluation.md)
+
+The local `data/private/faq_verification/CampusAssist_FAQ_Phase3_Handover.zip` contains reviewed FAQ artifacts, frozen evaluation inputs and reports, restoration instructions and a checksum manifest. Restoration was tested separately using the approved Phase 3 source and the historical seed entry `data/processed/faq_seed.csv` from `data/private/phase4/phase4-handover.zip`. The package was prepared locally. Approved transfer and recipient access are pending.
 
 ## Sukhchain Singh — `sukhchain-distress-detection`
 

@@ -1,0 +1,81 @@
+{
+  "approved_base": "bd5e6c2a74fef38bfb30d9b23b7fb81427e4ea58",
+  "dataset_files_sha256": {
+    "development_exclusions.json": "25bb571a26a7453cc11035d57bba4ed5506f93613da86d1f6bb988a3365119c6",
+    "group_assignments.json": "304b781b3006d7950ca3574757ee6cbb4dc6de1facf6b084b44d18d6fee40cef",
+    "test.csv": "e56efa8b7dbfb30a56f47a85d7f6193296d74ec89f09bfc7d49aea1dd4ad8367",
+    "validation.csv": "0fcdf6886618e71e5c83837397c76fc7c1169be9eafca41c54905d362ef6a943"
+  },
+  "dataset_manifest_sha256": "513e4be0cf563224c0e4242b1b68433ad950d694bf90886f1bd918d974ce55dc",
+  "evaluation_code_sha256": "7855ea0fa68978261d577efd7a645d3011327b95cd608b986d9b90db2b82a82c",
+  "grid": {
+    "min_margin": [
+      0.03,
+      0.05,
+      0.08,
+      0.1,
+      0.15
+    ],
+    "min_similarity": [
+      0.2,
+      0.25,
+      0.3,
+      0.35,
+      0.4,
+      0.45,
+      0.5
+    ]
+  },
+  "kb_snapshot_sha256": {
+    "decisions": "7db9bde791005a51885bfd70ad6c0399e7bb964c7c5fb3eefa7606b453bc98b0",
+    "kb": "21de9842f443c0672b728b2fd719ce9c430897d29fb82cfc9bcb63f1d8fb129a",
+    "scope": "c05b71d8c74c4b2b50ca395ff2e05737b69045015c81e5ceb38e85b090a0f680",
+    "seed": "426272a9a12ea19458fe5653fa57f6b9298b976c31fad27055891fb5babd5826"
+  },
+  "phase2_retriever_sha256": "e290f025233f14c080fe9757230b78caaffc3a7da776e1ae6c42f59480033d2f",
+  "protocol": {
+    "fallback": "Prefer configurations meeting the coverage floor, then any with a correct answer. Minimize unsafe, then wrong, then maximize correct, then prefer higher similarity and margin.",
+    "maximum_unsafe_acceptance": 0.05,
+    "minimum_correct_supported": 0.25,
+    "minimum_precision": 0.9,
+    "passing_order": [
+      "more correct",
+      "fewer unsafe",
+      "fewer wrong",
+      "higher similarity",
+      "higher margin"
+    ],
+    "test_comparison": "Evaluate only the validation-selected settings on held-out data."
+  },
+  "reference_date": "2026-12-05",
+  "retriever_code_excluding_defaults_sha256": "3ff9c6d3b469aa5e17123d4cc29b4583b8942770aa7942d4c88713c968d1c46f",
+  "retriever_sha256": "33fff5a36c58c9c1c5448b515cad10445a0abd2e6b6ed1fbffeac030927e068e",
+  "schema_version": 1,
+  "seed": 42,
+  "selected": {
+    "max_review_age_days": 90,
+    "min_margin": 0.03,
+    "min_similarity": 0.3
+  },
+  "selection_status": "coverage_floor_not_met",
+  "validation_report_sha256": "99c7e9c74dc9373c4d655390206efb46245d98b469c128f0f86f767bc966f773",
+  "vectorizer": {
+    "lowercase": false,
+    "ngram_range": [
+      1,
+      2
+    ],
+    "norm": "l2",
+    "normalizer": "duplicate_key",
+    "representation": "canonical questions",
+    "smooth_idf": true,
+    "stop_words": null,
+    "token_pattern": "(?u)\\b\\w\\w+\\b"
+  },
+  "versions": {
+    "numpy": "2.5.5",
+    "python": "3.13.7",
+    "scikit-learn": "1.9.1",
+    "scipy": "1.18.1"
+  }
+}
