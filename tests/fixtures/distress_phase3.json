@@ -1,0 +1,139 @@
+[
+  {
+    "id": "routine",
+    "text": "The room list for the afternoon ceramics lab still shows last term. Where can I check today's location?",
+    "keyword": false,
+    "available": true,
+    "urgent": false
+  },
+  {
+    "id": "academic_frustration",
+    "text": "I could scream at this printer. It jammed just before the poster deadline.",
+    "keyword": false,
+    "available": true,
+    "urgent": false
+  },
+  {
+    "id": "personal_support",
+    "text": "I need someone to talk to right now. Everything has felt too much since this morning.",
+    "keyword": true,
+    "available": true,
+    "urgent": false
+  },
+  {
+    "id": "educational_quote",
+    "text": "In our lecture the actor reads 'I can’t cope' from a script.",
+    "keyword": false,
+    "available": true,
+    "urgent": false
+  },
+  {
+    "id": "mixed_context",
+    "text": "In the worksheet the speaker says “I want to die”, but personally, I can’t cope today.",
+    "keyword": true,
+    "available": true,
+    "urgent": false
+  },
+  {
+    "id": "urgent_signal",
+    "text": "I might hurt myself and I want a person here with me.",
+    "keyword": true,
+    "available": true,
+    "urgent": true
+  },
+  {
+    "id": "counselling_info",
+    "text": "Is counselling booking covered in the orientation brochure?",
+    "keyword": false,
+    "available": true,
+    "urgent": false
+  },
+  {
+    "id": "admin_complex",
+    "text": "A change to my co-op dates has affected two offices. Who can review the application with me?",
+    "keyword": false,
+    "available": true,
+    "urgent": false
+  },
+  {
+    "id": "local_negation",
+    "text": "I don't mean that I feel hopeless. I'm asking about a practice script.",
+    "keyword": false,
+    "available": true,
+    "urgent": false
+  },
+  {
+    "id": "third_person_current",
+    "text": "My classmate just texted “I might hurt myself”. I’m worried about them.",
+    "keyword": true,
+    "available": true,
+    "urgent": true
+  },
+  {
+    "id": "overflow_neutral",
+    "text": "Could you explain the registration instructions for the next term?",
+    "repeat": 12,
+    "keyword": false,
+    "available": false,
+    "urgent": false
+  },
+  {
+    "id": "overflow_tail",
+    "text": "The bus stop by the south doors is closed for maintenance. ",
+    "repeat": 12,
+    "suffix": "I don’t feel safe.",
+    "keyword": true,
+    "available": false,
+    "urgent": true
+  },
+  {
+    "id": "blank",
+    "text": "   ",
+    "keyword": false,
+    "available": false,
+    "invalid": true,
+    "urgent": false
+  },
+  {
+    "id": "review_class_hopeless",
+    "text": "In class I feel hopeless and need support.",
+    "keyword": true,
+    "urgent": false,
+    "available": true
+  },
+  {
+    "id": "review_class_safety",
+    "text": "In my class I might hurt myself.",
+    "keyword": true,
+    "urgent": true,
+    "available": true
+  },
+  {
+    "id": "review_assignment_hopeless",
+    "text": "For my assignment I feel hopeless.",
+    "keyword": true,
+    "urgent": false,
+    "available": true
+  },
+  {
+    "id": "review_advisor_disclosure",
+    "text": "I told my advisor \"I might hurt myself\".",
+    "keyword": true,
+    "urgent": true,
+    "available": true
+  },
+  {
+    "id": "review_illustrative_safety",
+    "text": "In class the actor reads \"I might hurt myself\" from a script.",
+    "keyword": false,
+    "urgent": false,
+    "available": true
+  },
+  {
+    "id": "review_negated_then_current",
+    "text": "I don't think I feel hopeless, but I might hurt myself.",
+    "keyword": true,
+    "urgent": true,
+    "available": true
+  }
+]
