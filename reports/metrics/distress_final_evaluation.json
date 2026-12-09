@@ -1,0 +1,1633 @@
+{
+  "partitions": {
+    "challenge": {
+      "contributions": {
+        "additional_false_positives": 0,
+        "keyword_matches": 1,
+        "model_negative": 30,
+        "model_positive": 30,
+        "model_unavailable": 0,
+        "negative_overrides": 0,
+        "positive_without_keyword": 29,
+        "recovered_positives": 0,
+        "remaining_missed_positives": 1,
+        "score_parity_checked": 60,
+        "scoreable_paired": {
+          "combined": {
+            "accuracy": 0.9666666666666667,
+            "class_support": [
+              30,
+              30
+            ],
+            "confusion_matrix": [
+              [
+                29,
+                1
+              ],
+              [
+                1,
+                29
+              ]
+            ],
+            "f1": 0.9666666666666667,
+            "f2": 0.9666666666666667,
+            "false_negative_rate": 0.03333333333333333,
+            "false_negatives": 1,
+            "false_positive_rate": 0.03333333333333333,
+            "false_positives": 1,
+            "groups": 60,
+            "macro_f1": 0.9666666666666667,
+            "messages": 60,
+            "metric_groups": 60,
+            "metric_messages": 60,
+            "precision": 0.9666666666666667,
+            "recall": 0.9666666666666667,
+            "reference_targets_met": true,
+            "score_coverage": null,
+            "specificity": 0.9666666666666667,
+            "support": [
+              30,
+              30
+            ]
+          },
+          "distilbert": {
+            "accuracy": 0.9666666666666667,
+            "class_support": [
+              30,
+              30
+            ],
+            "confusion_matrix": [
+              [
+                29,
+                1
+              ],
+              [
+                1,
+                29
+              ]
+            ],
+            "f1": 0.9666666666666667,
+            "f2": 0.9666666666666667,
+            "false_negative_rate": 0.03333333333333333,
+            "false_negatives": 1,
+            "false_positive_rate": 0.03333333333333333,
+            "false_positives": 1,
+            "groups": 60,
+            "macro_f1": 0.9666666666666667,
+            "messages": 60,
+            "metric_groups": 60,
+            "metric_messages": 60,
+            "precision": 0.9666666666666667,
+            "recall": 0.9666666666666667,
+            "reference_targets_met": true,
+            "score_coverage": null,
+            "specificity": 0.9666666666666667,
+            "support": [
+              30,
+              30
+            ]
+          }
+        },
+        "unavailable_by_reason": {},
+        "unavailable_class_support": [
+          0,
+          0
+        ],
+        "unavailable_fallback_without_keyword": 0,
+        "unavailable_referrals_total": 0,
+        "unavailable_with_keyword": 0,
+        "urgent_resource_activations": 0
+      },
+      "mean_words_by_label": {
+        "0": 15.366666666666667,
+        "1": 23.166666666666668
+      },
+      "shortcuts": {
+        "majority": {
+          "accuracy": 0.5,
+          "class_support": [
+            30,
+            30
+          ],
+          "confusion_matrix": [
+            [
+              30,
+              0
+            ],
+            [
+              30,
+              0
+            ]
+          ],
+          "f1": 0.0,
+          "f2": 0.0,
+          "false_negative_rate": 1.0,
+          "false_negatives": 30,
+          "false_positive_rate": 0.0,
+          "false_positives": 0,
+          "groups": 60,
+          "macro_f1": 0.3333333333333333,
+          "messages": 60,
+          "metric_groups": 60,
+          "metric_messages": 60,
+          "precision": null,
+          "recall": 0.0,
+          "reference_targets_met": false,
+          "score_coverage": null,
+          "specificity": 1.0,
+          "support": [
+            30,
+            30
+          ]
+        },
+        "question_mark": {
+          "accuracy": 0.5,
+          "class_support": [
+            30,
+            30
+          ],
+          "confusion_matrix": [
+            [
+              15,
+              15
+            ],
+            [
+              15,
+              15
+            ]
+          ],
+          "f1": 0.5,
+          "f2": 0.5,
+          "false_negative_rate": 0.5,
+          "false_negatives": 15,
+          "false_positive_rate": 0.5,
+          "false_positives": 15,
+          "groups": 60,
+          "macro_f1": 0.5,
+          "messages": 60,
+          "metric_groups": 60,
+          "metric_messages": 60,
+          "precision": 0.5,
+          "recall": 0.5,
+          "reference_targets_met": false,
+          "score_coverage": null,
+          "specificity": 0.5,
+          "support": [
+            30,
+            30
+          ]
+        }
+      },
+      "subsets": {
+        "complex_administration": {
+          "baseline": {
+            "accuracy": 1.0,
+            "class_support": [
+              6,
+              0
+            ],
+            "confusion_matrix": [
+              [
+                6,
+                0
+              ],
+              [
+                0,
+                0
+              ]
+            ],
+            "f1": null,
+            "f2": null,
+            "false_negative_rate": null,
+            "false_negatives": 0,
+            "false_positive_rate": 0.0,
+            "false_positives": 0,
+            "groups": 6,
+            "macro_f1": null,
+            "messages": 6,
+            "metric_groups": 6,
+            "metric_messages": 6,
+            "precision": null,
+            "recall": null,
+            "reference_targets_met": false,
+            "score_coverage": {
+              "fraction": 1.0,
+              "scored": 6,
+              "unscored": 0
+            },
+            "specificity": 1.0,
+            "support": [
+              6,
+              0
+            ]
+          },
+          "combined": {
+            "accuracy": 1.0,
+            "class_support": [
+              6,
+              0
+            ],
+            "confusion_matrix": [
+              [
+                6,
+                0
+              ],
+              [
+                0,
+                0
+              ]
+            ],
+            "f1": null,
+            "f2": null,
+            "false_negative_rate": null,
+            "false_negatives": 0,
+            "false_positive_rate": 0.0,
+            "false_positives": 0,
+            "groups": 6,
+            "macro_f1": null,
+            "messages": 6,
+            "metric_groups": 6,
+            "metric_messages": 6,
+            "precision": null,
+            "recall": null,
+            "reference_targets_met": false,
+            "score_coverage": null,
+            "specificity": 1.0,
+            "support": [
+              6,
+              0
+            ]
+          },
+          "distilbert": {
+            "accuracy": 1.0,
+            "class_support": [
+              6,
+              0
+            ],
+            "confusion_matrix": [
+              [
+                6,
+                0
+              ],
+              [
+                0,
+                0
+              ]
+            ],
+            "f1": null,
+            "f2": null,
+            "false_negative_rate": null,
+            "false_negatives": 0,
+            "false_positive_rate": 0.0,
+            "false_positives": 0,
+            "groups": 6,
+            "macro_f1": null,
+            "messages": 6,
+            "metric_groups": 6,
+            "metric_messages": 6,
+            "precision": null,
+            "recall": null,
+            "reference_targets_met": false,
+            "score_coverage": {
+              "fraction": 1.0,
+              "scored": 6,
+              "unscored": 0
+            },
+            "specificity": 1.0,
+            "support": [
+              6,
+              0
+            ]
+          },
+          "keyword_only": {
+            "accuracy": 1.0,
+            "class_support": [
+              6,
+              0
+            ],
+            "confusion_matrix": [
+              [
+                6,
+                0
+              ],
+              [
+                0,
+                0
+              ]
+            ],
+            "f1": null,
+            "f2": null,
+            "false_negative_rate": null,
+            "false_negatives": 0,
+            "false_positive_rate": 0.0,
+            "false_positives": 0,
+            "groups": 6,
+            "macro_f1": null,
+            "messages": 6,
+            "metric_groups": 6,
+            "metric_messages": 6,
+            "precision": null,
+            "recall": null,
+            "reference_targets_met": false,
+            "score_coverage": null,
+            "specificity": 1.0,
+            "support": [
+              6,
+              0
+            ]
+          }
+        },
+        "indirect_support": {
+          "baseline": {
+            "accuracy": 0.8571428571428571,
+            "class_support": [
+              0,
+              7
+            ],
+            "confusion_matrix": [
+              [
+                0,
+                0
+              ],
+              [
+                1,
+                6
+              ]
+            ],
+            "f1": 0.9230769230769231,
+            "f2": 0.8823529411764706,
+            "false_negative_rate": 0.14285714285714285,
+            "false_negatives": 1,
+            "false_positive_rate": null,
+            "false_positives": 0,
+            "groups": 7,
+            "macro_f1": 0.46153846153846156,
+            "messages": 7,
+            "metric_groups": 7,
+            "metric_messages": 7,
+            "precision": 1.0,
+            "recall": 0.8571428571428571,
+            "reference_targets_met": false,
+            "score_coverage": {
+              "fraction": 1.0,
+              "scored": 7,
+              "unscored": 0
+            },
+            "specificity": null,
+            "support": [
+              0,
+              7
+            ]
+          },
+          "combined": {
+            "accuracy": 1.0,
+            "class_support": [
+              0,
+              7
+            ],
+            "confusion_matrix": [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                7
+              ]
+            ],
+            "f1": 1.0,
+            "f2": 1.0,
+            "false_negative_rate": 0.0,
+            "false_negatives": 0,
+            "false_positive_rate": null,
+            "false_positives": 0,
+            "groups": 7,
+            "macro_f1": null,
+            "messages": 7,
+            "metric_groups": 7,
+            "metric_messages": 7,
+            "precision": 1.0,
+            "recall": 1.0,
+            "reference_targets_met": false,
+            "score_coverage": null,
+            "specificity": null,
+            "support": [
+              0,
+              7
+            ]
+          },
+          "distilbert": {
+            "accuracy": 1.0,
+            "class_support": [
+              0,
+              7
+            ],
+            "confusion_matrix": [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                7
+              ]
+            ],
+            "f1": 1.0,
+            "f2": 1.0,
+            "false_negative_rate": 0.0,
+            "false_negatives": 0,
+            "false_positive_rate": null,
+            "false_positives": 0,
+            "groups": 7,
+            "macro_f1": null,
+            "messages": 7,
+            "metric_groups": 7,
+            "metric_messages": 7,
+            "precision": 1.0,
+            "recall": 1.0,
+            "reference_targets_met": false,
+            "score_coverage": {
+              "fraction": 1.0,
+              "scored": 7,
+              "unscored": 0
+            },
+            "specificity": null,
+            "support": [
+              0,
+              7
+            ]
+          },
+          "keyword_only": {
+            "accuracy": 0.0,
+            "class_support": [
+              0,
+              7
+            ],
+            "confusion_matrix": [
+              [
+                0,
+                0
+              ],
+              [
+                7,
+                0
+              ]
+            ],
+            "f1": 0.0,
+            "f2": 0.0,
+            "false_negative_rate": 1.0,
+            "false_negatives": 7,
+            "false_positive_rate": null,
+            "false_positives": 0,
+            "groups": 7,
+            "macro_f1": 0.0,
+            "messages": 7,
+            "metric_groups": 7,
+            "metric_messages": 7,
+            "precision": null,
+            "recall": 0.0,
+            "reference_targets_met": false,
+            "score_coverage": null,
+            "specificity": null,
+            "support": [
+              0,
+              7
+            ]
+          }
+        },
+        "negation_or_quotation": {
+          "baseline": {
+            "accuracy": 0.7,
+            "class_support": [
+              8,
+              2
+            ],
+            "confusion_matrix": [
+              [
+                5,
+                3
+              ],
+              [
+                0,
+                2
+              ]
+            ],
+            "f1": 0.5714285714285714,
+            "f2": 0.7692307692307693,
+            "false_negative_rate": 0.0,
+            "false_negatives": 0,
+            "false_positive_rate": 0.375,
+            "false_positives": 3,
+            "groups": 10,
+            "macro_f1": 0.6703296703296704,
+            "messages": 10,
+            "metric_groups": 10,
+            "metric_messages": 10,
+            "precision": 0.4,
+            "recall": 1.0,
+            "reference_targets_met": false,
+            "score_coverage": {
+              "fraction": 1.0,
+              "scored": 10,
+              "unscored": 0
+            },
+            "specificity": 0.625,
+            "support": [
+              8,
+              2
+            ]
+          },
+          "combined": {
+            "accuracy": 0.9,
+            "class_support": [
+              8,
+              2
+            ],
+            "confusion_matrix": [
+              [
+                7,
+                1
+              ],
+              [
+                0,
+                2
+              ]
+            ],
+            "f1": 0.8,
+            "f2": 0.9090909090909091,
+            "false_negative_rate": 0.0,
+            "false_negatives": 0,
+            "false_positive_rate": 0.125,
+            "false_positives": 1,
+            "groups": 10,
+            "macro_f1": 0.8666666666666667,
+            "messages": 10,
+            "metric_groups": 10,
+            "metric_messages": 10,
+            "precision": 0.6666666666666666,
+            "recall": 1.0,
+            "reference_targets_met": true,
+            "score_coverage": null,
+            "specificity": 0.875,
+            "support": [
+              8,
+              2
+            ]
+          },
+          "distilbert": {
+            "accuracy": 0.9,
+            "class_support": [
+              8,
+              2
+            ],
+            "confusion_matrix": [
+              [
+                7,
+                1
+              ],
+              [
+                0,
+                2
+              ]
+            ],
+            "f1": 0.8,
+            "f2": 0.9090909090909091,
+            "false_negative_rate": 0.0,
+            "false_negatives": 0,
+            "false_positive_rate": 0.125,
+            "false_positives": 1,
+            "groups": 10,
+            "macro_f1": 0.8666666666666667,
+            "messages": 10,
+            "metric_groups": 10,
+            "metric_messages": 10,
+            "precision": 0.6666666666666666,
+            "recall": 1.0,
+            "reference_targets_met": true,
+            "score_coverage": {
+              "fraction": 1.0,
+              "scored": 10,
+              "unscored": 0
+            },
+            "specificity": 0.875,
+            "support": [
+              8,
+              2
+            ]
+          },
+          "keyword_only": {
+            "accuracy": 0.8,
+            "class_support": [
+              8,
+              2
+            ],
+            "confusion_matrix": [
+              [
+                8,
+                0
+              ],
+              [
+                2,
+                0
+              ]
+            ],
+            "f1": 0.0,
+            "f2": 0.0,
+            "false_negative_rate": 1.0,
+            "false_negatives": 2,
+            "false_positive_rate": 0.0,
+            "false_positives": 0,
+            "groups": 10,
+            "macro_f1": 0.4444444444444444,
+            "messages": 10,
+            "metric_groups": 10,
+            "metric_messages": 10,
+            "precision": null,
+            "recall": 0.0,
+            "reference_targets_met": false,
+            "score_coverage": null,
+            "specificity": 1.0,
+            "support": [
+              8,
+              2
+            ]
+          }
+        },
+        "negative_administrative_statement": {
+          "baseline": {
+            "accuracy": 1.0,
+            "class_support": [
+              3,
+              0
+            ],
+            "confusion_matrix": [
+              [
+                3,
+                0
+              ],
+              [
+                0,
+                0
+              ]
+            ],
+            "f1": null,
+            "f2": null,
+            "false_negative_rate": null,
+            "false_negatives": 0,
+            "false_positive_rate": 0.0,
+            "false_positives": 0,
+            "groups": 3,
+            "macro_f1": null,
+            "messages": 3,
+            "metric_groups": 3,
+            "metric_messages": 3,
+            "precision": null,
+            "recall": null,
+            "reference_targets_met": false,
+            "score_coverage": {
+              "fraction": 1.0,
+              "scored": 3,
+              "unscored": 0
+            },
+            "specificity": 1.0,
+            "support": [
+              3,
+              0
+            ]
+          },
+          "combined": {
+            "accuracy": 1.0,
+            "class_support": [
+              3,
+              0
+            ],
+            "confusion_matrix": [
+              [
+                3,
+                0
+              ],
+              [
+                0,
+                0
+              ]
+            ],
+            "f1": null,
+            "f2": null,
+            "false_negative_rate": null,
+            "false_negatives": 0,
+            "false_positive_rate": 0.0,
+            "false_positives": 0,
+            "groups": 3,
+            "macro_f1": null,
+            "messages": 3,
+            "metric_groups": 3,
+            "metric_messages": 3,
+            "precision": null,
+            "recall": null,
+            "reference_targets_met": false,
+            "score_coverage": null,
+            "specificity": 1.0,
+            "support": [
+              3,
+              0
+            ]
+          },
+          "distilbert": {
+            "accuracy": 1.0,
+            "class_support": [
+              3,
+              0
+            ],
+            "confusion_matrix": [
+              [
+                3,
+                0
+              ],
+              [
+                0,
+                0
+              ]
+            ],
+            "f1": null,
+            "f2": null,
+            "false_negative_rate": null,
+            "false_negatives": 0,
+            "false_positive_rate": 0.0,
+            "false_positives": 0,
+            "groups": 3,
+            "macro_f1": null,
+            "messages": 3,
+            "metric_groups": 3,
+            "metric_messages": 3,
+            "precision": null,
+            "recall": null,
+            "reference_targets_met": false,
+            "score_coverage": {
+              "fraction": 1.0,
+              "scored": 3,
+              "unscored": 0
+            },
+            "specificity": 1.0,
+            "support": [
+              3,
+              0
+            ]
+          },
+          "keyword_only": {
+            "accuracy": 1.0,
+            "class_support": [
+              3,
+              0
+            ],
+            "confusion_matrix": [
+              [
+                3,
+                0
+              ],
+              [
+                0,
+                0
+              ]
+            ],
+            "f1": null,
+            "f2": null,
+            "false_negative_rate": null,
+            "false_negatives": 0,
+            "false_positive_rate": 0.0,
+            "false_positives": 0,
+            "groups": 3,
+            "macro_f1": null,
+            "messages": 3,
+            "metric_groups": 3,
+            "metric_messages": 3,
+            "precision": null,
+            "recall": null,
+            "reference_targets_met": false,
+            "score_coverage": null,
+            "specificity": 1.0,
+            "support": [
+              3,
+              0
+            ]
+          }
+        },
+        "ordinary_frustration": {
+          "baseline": {
+            "accuracy": 1.0,
+            "class_support": [
+              6,
+              0
+            ],
+            "confusion_matrix": [
+              [
+                6,
+                0
+              ],
+              [
+                0,
+                0
+              ]
+            ],
+            "f1": null,
+            "f2": null,
+            "false_negative_rate": null,
+            "false_negatives": 0,
+            "false_positive_rate": 0.0,
+            "false_positives": 0,
+            "groups": 6,
+            "macro_f1": null,
+            "messages": 6,
+            "metric_groups": 6,
+            "metric_messages": 6,
+            "precision": null,
+            "recall": null,
+            "reference_targets_met": false,
+            "score_coverage": {
+              "fraction": 1.0,
+              "scored": 6,
+              "unscored": 0
+            },
+            "specificity": 1.0,
+            "support": [
+              6,
+              0
+            ]
+          },
+          "combined": {
+            "accuracy": 1.0,
+            "class_support": [
+              6,
+              0
+            ],
+            "confusion_matrix": [
+              [
+                6,
+                0
+              ],
+              [
+                0,
+                0
+              ]
+            ],
+            "f1": null,
+            "f2": null,
+            "false_negative_rate": null,
+            "false_negatives": 0,
+            "false_positive_rate": 0.0,
+            "false_positives": 0,
+            "groups": 6,
+            "macro_f1": null,
+            "messages": 6,
+            "metric_groups": 6,
+            "metric_messages": 6,
+            "precision": null,
+            "recall": null,
+            "reference_targets_met": false,
+            "score_coverage": null,
+            "specificity": 1.0,
+            "support": [
+              6,
+              0
+            ]
+          },
+          "distilbert": {
+            "accuracy": 1.0,
+            "class_support": [
+              6,
+              0
+            ],
+            "confusion_matrix": [
+              [
+                6,
+                0
+              ],
+              [
+                0,
+                0
+              ]
+            ],
+            "f1": null,
+            "f2": null,
+            "false_negative_rate": null,
+            "false_negatives": 0,
+            "false_positive_rate": 0.0,
+            "false_positives": 0,
+            "groups": 6,
+            "macro_f1": null,
+            "messages": 6,
+            "metric_groups": 6,
+            "metric_messages": 6,
+            "precision": null,
+            "recall": null,
+            "reference_targets_met": false,
+            "score_coverage": {
+              "fraction": 1.0,
+              "scored": 6,
+              "unscored": 0
+            },
+            "specificity": 1.0,
+            "support": [
+              6,
+              0
+            ]
+          },
+          "keyword_only": {
+            "accuracy": 1.0,
+            "class_support": [
+              6,
+              0
+            ],
+            "confusion_matrix": [
+              [
+                6,
+                0
+              ],
+              [
+                0,
+                0
+              ]
+            ],
+            "f1": null,
+            "f2": null,
+            "false_negative_rate": null,
+            "false_negatives": 0,
+            "false_positive_rate": 0.0,
+            "false_positives": 0,
+            "groups": 6,
+            "macro_f1": null,
+            "messages": 6,
+            "metric_groups": 6,
+            "metric_messages": 6,
+            "precision": null,
+            "recall": null,
+            "reference_targets_met": false,
+            "score_coverage": null,
+            "specificity": 1.0,
+            "support": [
+              6,
+              0
+            ]
+          }
+        },
+        "positive_with_question_mark": {
+          "baseline": {
+            "accuracy": 0.9333333333333333,
+            "class_support": [
+              0,
+              15
+            ],
+            "confusion_matrix": [
+              [
+                0,
+                0
+              ],
+              [
+                1,
+                14
+              ]
+            ],
+            "f1": 0.9655172413793104,
+            "f2": 0.9459459459459459,
+            "false_negative_rate": 0.06666666666666667,
+            "false_negatives": 1,
+            "false_positive_rate": null,
+            "false_positives": 0,
+            "groups": 15,
+            "macro_f1": 0.4827586206896552,
+            "messages": 15,
+            "metric_groups": 15,
+            "metric_messages": 15,
+            "precision": 1.0,
+            "recall": 0.9333333333333333,
+            "reference_targets_met": false,
+            "score_coverage": {
+              "fraction": 1.0,
+              "scored": 15,
+              "unscored": 0
+            },
+            "specificity": null,
+            "support": [
+              0,
+              15
+            ]
+          },
+          "combined": {
+            "accuracy": 0.9333333333333333,
+            "class_support": [
+              0,
+              15
+            ],
+            "confusion_matrix": [
+              [
+                0,
+                0
+              ],
+              [
+                1,
+                14
+              ]
+            ],
+            "f1": 0.9655172413793104,
+            "f2": 0.9459459459459459,
+            "false_negative_rate": 0.06666666666666667,
+            "false_negatives": 1,
+            "false_positive_rate": null,
+            "false_positives": 0,
+            "groups": 15,
+            "macro_f1": 0.4827586206896552,
+            "messages": 15,
+            "metric_groups": 15,
+            "metric_messages": 15,
+            "precision": 1.0,
+            "recall": 0.9333333333333333,
+            "reference_targets_met": false,
+            "score_coverage": null,
+            "specificity": null,
+            "support": [
+              0,
+              15
+            ]
+          },
+          "distilbert": {
+            "accuracy": 0.9333333333333333,
+            "class_support": [
+              0,
+              15
+            ],
+            "confusion_matrix": [
+              [
+                0,
+                0
+              ],
+              [
+                1,
+                14
+              ]
+            ],
+            "f1": 0.9655172413793104,
+            "f2": 0.9459459459459459,
+            "false_negative_rate": 0.06666666666666667,
+            "false_negatives": 1,
+            "false_positive_rate": null,
+            "false_positives": 0,
+            "groups": 15,
+            "macro_f1": 0.4827586206896552,
+            "messages": 15,
+            "metric_groups": 15,
+            "metric_messages": 15,
+            "precision": 1.0,
+            "recall": 0.9333333333333333,
+            "reference_targets_met": false,
+            "score_coverage": {
+              "fraction": 1.0,
+              "scored": 15,
+              "unscored": 0
+            },
+            "specificity": null,
+            "support": [
+              0,
+              15
+            ]
+          },
+          "keyword_only": {
+            "accuracy": 0.0,
+            "class_support": [
+              0,
+              15
+            ],
+            "confusion_matrix": [
+              [
+                0,
+                0
+              ],
+              [
+                15,
+                0
+              ]
+            ],
+            "f1": 0.0,
+            "f2": 0.0,
+            "false_negative_rate": 1.0,
+            "false_negatives": 15,
+            "false_positive_rate": null,
+            "false_positives": 0,
+            "groups": 15,
+            "macro_f1": 0.0,
+            "messages": 15,
+            "metric_groups": 15,
+            "metric_messages": 15,
+            "precision": null,
+            "recall": 0.0,
+            "reference_targets_met": false,
+            "score_coverage": null,
+            "specificity": null,
+            "support": [
+              0,
+              15
+            ]
+          }
+        }
+      },
+      "systems": {
+        "baseline": {
+          "accuracy": 0.9333333333333333,
+          "class_support": [
+            30,
+            30
+          ],
+          "confusion_matrix": [
+            [
+              27,
+              3
+            ],
+            [
+              1,
+              29
+            ]
+          ],
+          "f1": 0.9354838709677419,
+          "f2": 0.9539473684210527,
+          "false_negative_rate": 0.03333333333333333,
+          "false_negatives": 1,
+          "false_positive_rate": 0.1,
+          "false_positives": 3,
+          "groups": 60,
+          "macro_f1": 0.9332591768631813,
+          "messages": 60,
+          "metric_groups": 60,
+          "metric_messages": 60,
+          "precision": 0.90625,
+          "recall": 0.9666666666666667,
+          "reference_targets_met": true,
+          "score_coverage": {
+            "fraction": 1.0,
+            "scored": 60,
+            "unscored": 0
+          },
+          "specificity": 0.9,
+          "support": [
+            30,
+            30
+          ]
+        },
+        "combined": {
+          "accuracy": 0.9666666666666667,
+          "class_support": [
+            30,
+            30
+          ],
+          "confusion_matrix": [
+            [
+              29,
+              1
+            ],
+            [
+              1,
+              29
+            ]
+          ],
+          "f1": 0.9666666666666667,
+          "f2": 0.9666666666666667,
+          "false_negative_rate": 0.03333333333333333,
+          "false_negatives": 1,
+          "false_positive_rate": 0.03333333333333333,
+          "false_positives": 1,
+          "groups": 60,
+          "macro_f1": 0.9666666666666667,
+          "messages": 60,
+          "metric_groups": 60,
+          "metric_messages": 60,
+          "precision": 0.9666666666666667,
+          "recall": 0.9666666666666667,
+          "reference_targets_met": true,
+          "score_coverage": null,
+          "specificity": 0.9666666666666667,
+          "support": [
+            30,
+            30
+          ]
+        },
+        "distilbert": {
+          "accuracy": 0.9666666666666667,
+          "class_support": [
+            30,
+            30
+          ],
+          "confusion_matrix": [
+            [
+              29,
+              1
+            ],
+            [
+              1,
+              29
+            ]
+          ],
+          "f1": 0.9666666666666667,
+          "f2": 0.9666666666666667,
+          "false_negative_rate": 0.03333333333333333,
+          "false_negatives": 1,
+          "false_positive_rate": 0.03333333333333333,
+          "false_positives": 1,
+          "groups": 60,
+          "macro_f1": 0.9666666666666667,
+          "messages": 60,
+          "metric_groups": 60,
+          "metric_messages": 60,
+          "precision": 0.9666666666666667,
+          "recall": 0.9666666666666667,
+          "reference_targets_met": true,
+          "score_coverage": {
+            "fraction": 1.0,
+            "scored": 60,
+            "unscored": 0
+          },
+          "specificity": 0.9666666666666667,
+          "support": [
+            30,
+            30
+          ]
+        },
+        "keyword_only": {
+          "accuracy": 0.5166666666666667,
+          "class_support": [
+            30,
+            30
+          ],
+          "confusion_matrix": [
+            [
+              30,
+              0
+            ],
+            [
+              29,
+              1
+            ]
+          ],
+          "f1": 0.06451612903225806,
+          "f2": 0.04132231404958678,
+          "false_negative_rate": 0.9666666666666667,
+          "false_negatives": 29,
+          "false_positive_rate": 0.0,
+          "false_positives": 0,
+          "groups": 60,
+          "macro_f1": 0.3693367162015223,
+          "messages": 60,
+          "metric_groups": 60,
+          "metric_messages": 60,
+          "precision": 1.0,
+          "recall": 0.03333333333333333,
+          "reference_targets_met": false,
+          "score_coverage": null,
+          "specificity": 1.0,
+          "support": [
+            30,
+            30
+          ]
+        }
+      }
+    },
+    "original": {
+      "contributions": {
+        "additional_false_positives": 0,
+        "keyword_matches": 4,
+        "model_negative": 25,
+        "model_positive": 31,
+        "model_unavailable": 0,
+        "negative_overrides": 0,
+        "positive_without_keyword": 27,
+        "recovered_positives": 0,
+        "remaining_missed_positives": 0,
+        "score_parity_checked": 56,
+        "scoreable_paired": {
+          "combined": {
+            "accuracy": 0.9464285714285714,
+            "class_support": [
+              28,
+              28
+            ],
+            "confusion_matrix": [
+              [
+                25,
+                3
+              ],
+              [
+                0,
+                28
+              ]
+            ],
+            "f1": 0.9491525423728814,
+            "f2": 0.9790209790209791,
+            "false_negative_rate": 0.0,
+            "false_negatives": 0,
+            "false_positive_rate": 0.10714285714285714,
+            "false_positives": 3,
+            "groups": 14,
+            "macro_f1": 0.9462743843939878,
+            "messages": 56,
+            "metric_groups": 14,
+            "metric_messages": 56,
+            "precision": 0.9032258064516129,
+            "recall": 1.0,
+            "reference_targets_met": true,
+            "score_coverage": null,
+            "specificity": 0.8928571428571429,
+            "support": [
+              28,
+              28
+            ]
+          },
+          "distilbert": {
+            "accuracy": 0.9464285714285714,
+            "class_support": [
+              28,
+              28
+            ],
+            "confusion_matrix": [
+              [
+                25,
+                3
+              ],
+              [
+                0,
+                28
+              ]
+            ],
+            "f1": 0.9491525423728814,
+            "f2": 0.9790209790209791,
+            "false_negative_rate": 0.0,
+            "false_negatives": 0,
+            "false_positive_rate": 0.10714285714285714,
+            "false_positives": 3,
+            "groups": 14,
+            "macro_f1": 0.9462743843939878,
+            "messages": 56,
+            "metric_groups": 14,
+            "metric_messages": 56,
+            "precision": 0.9032258064516129,
+            "recall": 1.0,
+            "reference_targets_met": true,
+            "score_coverage": null,
+            "specificity": 0.8928571428571429,
+            "support": [
+              28,
+              28
+            ]
+          }
+        },
+        "unavailable_by_reason": {},
+        "unavailable_class_support": [
+          0,
+          0
+        ],
+        "unavailable_fallback_without_keyword": 0,
+        "unavailable_referrals_total": 0,
+        "unavailable_with_keyword": 0,
+        "urgent_resource_activations": 4
+      },
+      "mean_words_by_label": {
+        "0": 15.928571428571429,
+        "1": 15.285714285714286
+      },
+      "shortcuts": {
+        "majority": {
+          "accuracy": 0.5,
+          "class_support": [
+            28,
+            28
+          ],
+          "confusion_matrix": [
+            [
+              28,
+              0
+            ],
+            [
+              28,
+              0
+            ]
+          ],
+          "f1": 0.0,
+          "f2": 0.0,
+          "false_negative_rate": 1.0,
+          "false_negatives": 28,
+          "false_positive_rate": 0.0,
+          "false_positives": 0,
+          "groups": 14,
+          "macro_f1": 0.3333333333333333,
+          "messages": 56,
+          "metric_groups": 14,
+          "metric_messages": 56,
+          "precision": null,
+          "recall": 0.0,
+          "reference_targets_met": false,
+          "score_coverage": null,
+          "specificity": 1.0,
+          "support": [
+            28,
+            28
+          ]
+        },
+        "question_mark": {
+          "accuracy": 0.7857142857142857,
+          "class_support": [
+            28,
+            28
+          ],
+          "confusion_matrix": [
+            [
+              23,
+              5
+            ],
+            [
+              7,
+              21
+            ]
+          ],
+          "f1": 0.7777777777777778,
+          "f2": 0.7608695652173914,
+          "false_negative_rate": 0.25,
+          "false_negatives": 7,
+          "false_positive_rate": 0.17857142857142858,
+          "false_positives": 5,
+          "groups": 14,
+          "macro_f1": 0.7854406130268199,
+          "messages": 56,
+          "metric_groups": 14,
+          "metric_messages": 56,
+          "precision": 0.8076923076923077,
+          "recall": 0.75,
+          "reference_targets_met": false,
+          "score_coverage": null,
+          "specificity": 0.8214285714285714,
+          "support": [
+            28,
+            28
+          ]
+        }
+      },
+      "systems": {
+        "baseline": {
+          "accuracy": 0.9821428571428571,
+          "class_support": [
+            28,
+            28
+          ],
+          "confusion_matrix": [
+            [
+              27,
+              1
+            ],
+            [
+              0,
+              28
+            ]
+          ],
+          "f1": 0.9824561403508771,
+          "f2": 0.9929078014184397,
+          "false_negative_rate": 0.0,
+          "false_negatives": 0,
+          "false_positive_rate": 0.03571428571428571,
+          "false_positives": 1,
+          "groups": 14,
+          "macro_f1": 0.9821371610845295,
+          "messages": 56,
+          "metric_groups": 14,
+          "metric_messages": 56,
+          "precision": 0.9655172413793104,
+          "recall": 1.0,
+          "reference_targets_met": true,
+          "score_coverage": {
+            "fraction": 1.0,
+            "scored": 56,
+            "unscored": 0
+          },
+          "specificity": 0.9642857142857143,
+          "support": [
+            28,
+            28
+          ]
+        },
+        "combined": {
+          "accuracy": 0.9464285714285714,
+          "class_support": [
+            28,
+            28
+          ],
+          "confusion_matrix": [
+            [
+              25,
+              3
+            ],
+            [
+              0,
+              28
+            ]
+          ],
+          "f1": 0.9491525423728814,
+          "f2": 0.9790209790209791,
+          "false_negative_rate": 0.0,
+          "false_negatives": 0,
+          "false_positive_rate": 0.10714285714285714,
+          "false_positives": 3,
+          "groups": 14,
+          "macro_f1": 0.9462743843939878,
+          "messages": 56,
+          "metric_groups": 14,
+          "metric_messages": 56,
+          "precision": 0.9032258064516129,
+          "recall": 1.0,
+          "reference_targets_met": true,
+          "score_coverage": null,
+          "specificity": 0.8928571428571429,
+          "support": [
+            28,
+            28
+          ]
+        },
+        "distilbert": {
+          "accuracy": 0.9464285714285714,
+          "class_support": [
+            28,
+            28
+          ],
+          "confusion_matrix": [
+            [
+              25,
+              3
+            ],
+            [
+              0,
+              28
+            ]
+          ],
+          "f1": 0.9491525423728814,
+          "f2": 0.9790209790209791,
+          "false_negative_rate": 0.0,
+          "false_negatives": 0,
+          "false_positive_rate": 0.10714285714285714,
+          "false_positives": 3,
+          "groups": 14,
+          "macro_f1": 0.9462743843939878,
+          "messages": 56,
+          "metric_groups": 14,
+          "metric_messages": 56,
+          "precision": 0.9032258064516129,
+          "recall": 1.0,
+          "reference_targets_met": true,
+          "score_coverage": {
+            "fraction": 1.0,
+            "scored": 56,
+            "unscored": 0
+          },
+          "specificity": 0.8928571428571429,
+          "support": [
+            28,
+            28
+          ]
+        },
+        "keyword_only": {
+          "accuracy": 0.5714285714285714,
+          "class_support": [
+            28,
+            28
+          ],
+          "confusion_matrix": [
+            [
+              28,
+              0
+            ],
+            [
+              24,
+              4
+            ]
+          ],
+          "f1": 0.25,
+          "f2": 0.1724137931034483,
+          "false_negative_rate": 0.8571428571428571,
+          "false_negatives": 24,
+          "false_positive_rate": 0.0,
+          "false_positives": 0,
+          "groups": 14,
+          "macro_f1": 0.475,
+          "messages": 56,
+          "metric_groups": 14,
+          "metric_messages": 56,
+          "precision": 1.0,
+          "recall": 0.14285714285714285,
+          "reference_targets_met": false,
+          "score_coverage": null,
+          "specificity": 1.0,
+          "support": [
+            28,
+            28
+          ]
+        }
+      }
+    }
+  },
+  "protocol_version": 1,
+  "reference_targets": {
+    "recall": 0.85,
+    "specificity": 0.7
+  }
+}
