@@ -293,3 +293,223 @@ stages:
       hash: md5
       md5: b6b00f3699b516d71b013810a6ee1a8b
       size: 8133
+  verify_app_artifacts:
+    cmd: python -m src.integration_check verify
+    deps:
+    - path:
+        .hf_cache/distilbert-base-uncased/12040accade4e8a0f71eabdb258fecc2e7e948be/config.json
+      hash: md5
+      md5: 0e2f16f0beaaa07d7e3cf9b3353e2e41
+      size: 483
+    - path:
+        .hf_cache/distilbert-base-uncased/12040accade4e8a0f71eabdb258fecc2e7e948be/model.safetensors
+      hash: md5
+      md5: 91e1dc77ce783f6775dbaf93460440b6
+      size: 267954768
+    - path:
+        .hf_cache/distilbert-base-uncased/12040accade4e8a0f71eabdb258fecc2e7e948be/tokenizer.json
+      hash: md5
+      md5: eac14313ee1816d9e8ef962f7615fd93
+      size: 466062
+    - path:
+        .hf_cache/distilbert-base-uncased/12040accade4e8a0f71eabdb258fecc2e7e948be/tokenizer_config.json
+      hash: md5
+      md5: aee76cec0170859d909d411dc7cdaa76
+      size: 48
+    - path:
+        .hf_cache/distilbert-base-uncased/12040accade4e8a0f71eabdb258fecc2e7e948be/vocab.txt
+      hash: md5
+      md5: 64800d5d8528ce344256daf115d4965e
+      size: 231508
+    - path: data/private/faq_verification/decisions.json
+      hash: md5
+      md5: 07f3eca993480580a8f394c8550e7573
+      size: 63886
+    - path: data/private/faq_verification/retrieval_scope.json
+      hash: md5
+      md5: 13662bf0469ef50733e97cb784c3153f
+      size: 15538
+    - path: data/private/phase2/group_assignments.json
+      hash: md5
+      md5: d871703a6ca57727a9a5a752c6f9fe26
+      size: 1776
+    - path: data/private/phase2/source_manifest.json
+      hash: md5
+      md5: 53f1ca52941d84d08106040b3b0bad83
+      size: 29373
+    - path: data/processed/fallback_evaluation.csv
+      hash: md5
+      md5: ac81f049ca14ea11ff15f4ee489af8b4
+      size: 3095
+    - path: data/processed/faq_kb.csv
+      hash: md5
+      md5: 558e79277c55aec45015d5ee64f8af6a
+      size: 11938
+    - path: data/processed/faq_seed.csv
+      hash: md5
+      md5: 7af082c2f6c945192d18e1c4ca454f89
+      size: 10927
+    - path: data/processed/intent_dataset.csv
+      hash: md5
+      md5: 471dcc94026e7e8c9f310afaeb3bba93
+      size: 20868
+    - path: data/raw/local/phase2/frozen_splits.json
+      hash: md5
+      md5: bf973af57412b5e069649cb9d45819af
+      size: 2523
+    - path: model/distress/phase2/distilbert_head.safetensors
+      hash: md5
+      md5: ca5ddfabc2d2445ed6d71dc96a76c0f5
+      size: 6288
+    - path: model/distress/phase2/experiment_freeze.json
+      hash: md5
+      md5: 4a9039cc68fb915286640b65f4000ffd
+      size: 3445
+    - path: model/intent/distilbert_head.safetensors
+      hash: md5
+      md5: 8808c0fcc7fedcdb1d7f983f1bc31b12
+      size: 18600
+    - path: model/intent/intent_labels.json
+      hash: md5
+      md5: bdbe4723240397c7041518974b6eebf0
+      size: 168
+    - path: model/intent/intent_metadata.json
+      hash: md5
+      md5: 3639a1d9bb2f949a0da869e665ba1413
+      size: 2194
+    - path: model/intent/intent_threshold.json
+      hash: md5
+      md5: cba8bd9d8a478688d0665ddf0057ed7f
+      size: 113
+    - path: model/intent/intent_training_config.json
+      hash: md5
+      md5: 040dc0e459461b196b0dba2b99b3abd6
+      size: 894
+    - path: model/intent/tfidf_logreg.joblib
+      hash: md5
+      md5: 72dba887d0950f4866c773c7f33ff06d
+      size: 35459
+    - path: reports/metrics/data_preparation.json
+      hash: md5
+      md5: 461664f6fc8224818879cff0ce363504
+      size: 4074
+    - path: reports/metrics/intent_experiment_freeze.json
+      hash: md5
+      md5: 88c882df09d539b9291b0d7804a8f265
+      size: 3644
+    - path: reports/metrics/intent_validation.json
+      hash: md5
+      md5: ea22d95d20bbb711db3f21d343ca2be9
+      size: 57311
+    - path: requirements.txt
+      hash: md5
+      md5: 13e79dd34c9d82c719c2eb3c23ac5baf
+      size: 437
+    - path: src/data_preparation.py
+      hash: md5
+      md5: eee526b01b9c701b77be96cfd8e01c8c
+      size: 23465
+    - path: src/distress_classifier.py
+      hash: md5
+      md5: 8a22e4684b6cab7fc9a6f093a6799c32
+      size: 6621
+    - path: src/distress_inference.py
+      hash: md5
+      md5: 17182daff9bfe736612c764099ac69e9
+      size: 5332
+    - path: src/distress_support.py
+      hash: md5
+      md5: f34376b709e06443a789e7a850b00613
+      size: 3466
+    - path: src/escalation.py
+      hash: md5
+      md5: 10c4aecb7ab849dcf11f7114b46d867b
+      size: 7826
+    - path: src/evaluate_intent.py
+      hash: md5
+      md5: 8c81ef86c83309e268c116acfc90f713
+      size: 12914
+    - path: src/faq_knowledge_base.py
+      hash: md5
+      md5: b192e8e750f478540f6847230254f96f
+      size: 15089
+    - path: src/faq_retrieval.py
+      hash: md5
+      md5: c3111b335ccecdbab5ba85a56e844744
+      size: 15081
+    - path: src/inference.py
+      hash: md5
+      md5: 38d8446ba84c3a253b4261bcb716fef1
+      size: 7544
+    - path: src/integration_check.py
+      hash: md5
+      md5: 9bdb0f1efb4af94c1d9c451c90985488
+      size: 5163
+    - path: src/intent_classifier.py
+      hash: md5
+      md5: d0ef562a91746cbef1468b7f5efeebe5
+      size: 6742
+    - path: src/intent_validation.py
+      hash: md5
+      md5: bb23887e017e0c6903b017bb85306c15
+      size: 3921
+    - path: src/preprocessing.py
+      hash: md5
+      md5: 0dffb536fb6e2579444dbf628a302296
+      size: 648
+    - path: src/train_intent.py
+      hash: md5
+      md5: c61c70ed51daad99b79435de0f99dcb5
+      size: 14117
+    outs:
+    - path: data/private/integration/artifact_checks.json
+      hash: md5
+      md5: abbbc1b4050bd0276c06cc815b09f1f9
+      size: 74
+  smoke_app:
+    cmd: python -m src.integration_check smoke
+    deps:
+    - path: .streamlit/config.toml
+      hash: md5
+      md5: 3ae9aeaea4c9fd822a3d57be81c38f9a
+      size: 300
+    - path: app.py
+      hash: md5
+      md5: fa1692150c7b67bea6272645136820a1
+      size: 225
+    - path: data/private/integration/artifact_checks.json
+      hash: md5
+      md5: abbbc1b4050bd0276c06cc815b09f1f9
+      size: 74
+    - path: requirements.txt
+      hash: md5
+      md5: 13e79dd34c9d82c719c2eb3c23ac5baf
+      size: 437
+    - path: src/campusassist.css
+      hash: md5
+      md5: 058f197ad333a497db56b738b8243b03
+      size: 2454
+    - path: src/chatbot.py
+      hash: md5
+      md5: 36eaf9fabde4379c8c12c19885c5dc2b
+      size: 5580
+    - path: src/integration_check.py
+      hash: md5
+      md5: 9bdb0f1efb4af94c1d9c451c90985488
+      size: 5163
+    - path: src/ui.py
+      hash: md5
+      md5: 92cd6933c331bea82c4bd8ecc9dd3da5
+      size: 4526
+    params:
+      params.yaml:
+        integration:
+          cpu_threads: 2
+          guided_topics:
+          - financial_aid_awards
+          - tuition_payments
+    outs:
+    - path: data/private/integration/app_smoke.json
+      hash: md5
+      md5: 2b03f3c1cac14c4c9cd00f02adcf31ad
+      size: 240

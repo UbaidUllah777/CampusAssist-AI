@@ -1,5 +1,6 @@
 stages:
   prepare_data:
+    frozen: true
     cmd: python -m src.data_preparation
     deps:
       - src/data_preparation.py
@@ -23,6 +24,7 @@ stages:
           cache: false
 
   train_intent:
+    frozen: true
     cmd: python -m src.train_intent train
     deps:
       - src/train_intent.py
@@ -54,6 +56,7 @@ stages:
           cache: false
 
   evaluate_intent:
+    frozen: true
     cmd: python -m src.evaluate_intent evaluate
     deps:
       - src/evaluate_intent.py
@@ -83,4 +86,70 @@ stages:
       - data/private/phase4/intent_error_analysis.json
     metrics:
       - reports/metrics/intent_test.json:
+          cache: false
+
+  verify_app_artifacts:
+    cmd: python -m src.integration_check verify
+    deps:
+      - requirements.txt
+      - src/integration_check.py
+      - src/data_preparation.py
+      - src/preprocessing.py
+      - src/intent_classifier.py
+      - src/train_intent.py
+      - src/evaluate_intent.py
+      - src/inference.py
+      - src/intent_validation.py
+      - src/faq_knowledge_base.py
+      - src/faq_retrieval.py
+      - src/distress_classifier.py
+      - src/distress_inference.py
+      - src/escalation.py
+      - src/distress_support.py
+      - reports/metrics/data_preparation.json
+      - reports/metrics/intent_validation.json
+      - reports/metrics/intent_experiment_freeze.json
+      - data/raw/local/phase2/frozen_splits.json
+      - data/private/phase2/group_assignments.json
+      - data/private/phase2/source_manifest.json
+      - data/processed/faq_seed.csv
+      - data/processed/intent_dataset.csv
+      - data/processed/fallback_evaluation.csv
+      - data/processed/faq_kb.csv
+      - data/private/faq_verification/decisions.json
+      - data/private/faq_verification/retrieval_scope.json
+      - model/intent/tfidf_logreg.joblib
+      - model/intent/distilbert_head.safetensors
+      - model/intent/intent_metadata.json
+      - model/intent/intent_labels.json
+      - model/intent/intent_training_config.json
+      - model/intent/intent_threshold.json
+      - model/distress/phase2/distilbert_head.safetensors
+      - model/distress/phase2/experiment_freeze.json
+      - .hf_cache/distilbert-base-uncased/${intent.transformer.revision}/config.json
+      - .hf_cache/distilbert-base-uncased/${intent.transformer.revision}/model.safetensors
+      - .hf_cache/distilbert-base-uncased/${intent.transformer.revision}/tokenizer.json
+      - .hf_cache/distilbert-base-uncased/${intent.transformer.revision}/tokenizer_config.json
+      - .hf_cache/distilbert-base-uncased/${intent.transformer.revision}/vocab.txt
+    outs:
+      - data/private/integration/artifact_checks.json:
+          cache: false
+
+  smoke_app:
+    cmd: python -m src.integration_check smoke
+    # Recheck the live FAQ freshness window even if all files match yesterday's run.
+    always_changed: true
+    deps:
+      - data/private/integration/artifact_checks.json
+      - requirements.txt
+      - .streamlit/config.toml
+      - app.py
+      - src/campusassist.css
+      - src/chatbot.py
+      - src/integration_check.py
+      - src/ui.py
+    params:
+      - integration
+    outs:
+      - data/private/integration/app_smoke.json:
           cache: false

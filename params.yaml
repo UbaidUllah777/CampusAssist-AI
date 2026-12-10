@@ -23,3 +23,8 @@ intent:
     patience: 4
   threshold:
     step_percent: 5
+integration:
+  cpu_threads: 2
+  guided_topics:
+    - financial_aid_awards
+    - tuition_payments
