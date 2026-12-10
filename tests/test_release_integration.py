@@ -62,7 +62,11 @@ def test_fictional_distress_request_offers_support():
 
     assert not app.exception
     assert len(app.chat_message) == 2
-    assert visible_links(app) == {"College counselling options": RESOURCES["counselling"].url}
+    assert list(visible_links(app).items()) == [
+        (RESOURCES[key].purpose, RESOURCES[key].url) for key in ("counselling", "advisor")
+    ]
+    assert visible_links(app)[RESOURCES["advisor"].purpose] == "https://successportal.conestogac.on.ca/"
+    assert any("sign in with your college account" in item.value for item in app.text)
 
 
 def test_release_sessions_are_separate_and_clear_preserves_emergency():

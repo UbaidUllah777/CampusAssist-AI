@@ -2,7 +2,7 @@
 
 import re
 from types import MappingProxyType
-from typing import Literal, TypedDict
+from typing import Literal, NotRequired, TypedDict
 
 from .distress_support import RESOURCES, TEMPLATES, SupportTemplate
 from .escalation import detect_distress, get_urgent_support
@@ -17,6 +17,7 @@ class ChatbotResponse(TypedDict):
     message: str
     source_url: str | None
     support_url: str | None
+    additional_support_urls: NotRequired[tuple[str, ...]]
 
 
 # These public prompts are submitted by the guided FAQ action, with their intent as the key.
@@ -39,20 +40,26 @@ _COMPLEX_REQUEST = re.compile(
 _ADVISOR_SIGN_IN = "To book a Student Success Advisor, sign in with your college account."
 
 
-def _support_response(
+def support_response(
     template: SupportTemplate,
     *,
     route: Literal["advisor", "emergency"] = "advisor",
     urgent: SupportTemplate | None = None,
 ) -> ChatbotResponse:
-    """Return the primary approved support link and the relevant guidance."""
+    """Return the ordered approved support links and the relevant guidance."""
     message = template.message
     if "advisor" in template.resources and template is not TEMPLATES["complex_administration"]:
         message = f"{message} {_ADVISOR_SIGN_IN}"
     if urgent is not None:
         message = f"{urgent.message}\n\n{message}"
-    primary = (urgent or template).resources[0]
-    return {"route": route, "message": message, "source_url": None, "support_url": RESOURCES[primary].url}
+    keys = (*urgent.resources, *template.resources) if urgent is not None else template.resources
+    urls = tuple(dict.fromkeys(RESOURCES[key].url for key in keys))
+    response: ChatbotResponse = {
+        "route": route, "message": message, "source_url": None, "support_url": urls[0],
+    }
+    if len(urls) > 1:
+        response["additional_support_urls"] = urls[1:]
+    return response
 
 
 def _clarify(question: str | None = None) -> ChatbotResponse:
@@ -80,7 +87,7 @@ def compose_response(
     When text is present, it is used for support and clarification.
     """
     if emergency_requested:
-        return _support_response(TEMPLATES["emergency_information"], route="emergency")
+        return support_response(TEMPLATES["emergency_information"], route="emergency")
     if not isinstance(text, str):
         return _clarify()
 
@@ -98,13 +105,13 @@ def compose_response(
         distress = detect_distress(query)
     except Exception:
         # Keep urgent information available even if the detector unexpectedly fails.
-        return _support_response(TEMPLATES["service_unavailable"], urgent=urgent)
+        return support_response(TEMPLATES["service_unavailable"], urgent=urgent)
     if urgent is not None or distress["keyword_match"] or distress["label"] == 1:
-        return _support_response(TEMPLATES["general_distress"], urgent=urgent)
+        return support_response(TEMPLATES["general_distress"], urgent=urgent)
     if distress["score"] is None or distress["recommend_escalation"]:
-        return _support_response(TEMPLATES["service_unavailable"])
+        return support_response(TEMPLATES["service_unavailable"])
     if _COMPLEX_REQUEST.search(duplicate_key(query)):
-        return _support_response(TEMPLATES["complex_administration"])
+        return support_response(TEMPLATES["complex_administration"])
 
     try:
         from .inference import predict_intent
@@ -112,10 +119,10 @@ def compose_response(
         prediction = predict_intent(query)
     except Exception:
         # A component failure must never expose input text or offer an unverified answer.
-        return _support_response(TEMPLATES["service_unavailable"])
+        return support_response(TEMPLATES["service_unavailable"])
     predicted_intent = prediction["intent"]
     if predicted_intent is None or prediction["score"] is None:
-        return _support_response(TEMPLATES["service_unavailable"])
+        return support_response(TEMPLATES["service_unavailable"])
     if prediction["recommend_fallback"]:
         return _clarify()
     if guided_intent is None:
@@ -129,11 +136,11 @@ def compose_response(
 
         result = retrieve_faq(query, guided_intent)
     except Exception:
-        return _support_response(TEMPLATES["service_unavailable"])
+        return support_response(TEMPLATES["service_unavailable"])
     if result["status"] == "matched":
         answer, source = result["answer"], result["source_url"]
         if isinstance(answer, str) and answer.strip() and isinstance(source, str) and official_url(source):
             return {"route": "faq", "message": answer, "source_url": source, "support_url": None}
     if result["status"] == "low_match":
         return _clarify()
-    return _support_response(TEMPLATES["complex_administration"])
+    return support_response(TEMPLATES["complex_administration"])

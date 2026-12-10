@@ -6,16 +6,13 @@ from typing import TypedDict
 
 import streamlit as st
 
-from .chatbot import GUIDED_FAQ_QUESTIONS, ChatbotResponse, compose_response
+from .chatbot import GUIDED_FAQ_QUESTIONS, ChatbotResponse, compose_response, support_response
 from .distress_support import RESOURCES, TEMPLATES
 
 _HISTORY_KEY = "campusassist_history"
 _INPUT_KEY = "campusassist_input"
-_SUPPORT_LINK_LABELS = {
-    RESOURCES["advisor"].url: "Student Success Portal",
-    RESOURCES["counselling"].url: "College counselling options",
-    RESOURCES["emergency"].url: "Canada emergency and crisis support",
-}
+_SUPPORT_LINK_LABELS = {resource.url: resource.purpose for resource in RESOURCES.values()}
+_SUPPORT_LINK_LABELS[RESOURCES["emergency"].url] = "Canada emergency and crisis support"
 
 
 class ChatTurn(TypedDict):
@@ -32,12 +29,7 @@ def _add_turn(question: str, *, topic: str | None = None) -> None:
         response = compose_response(faq_topic=topic) if topic is not None else compose_response(question)
     except Exception:
         # Keep the session usable and the submitted message out of error logs.
-        response = {
-            "route": "advisor",
-            "message": TEMPLATES["service_unavailable"].message,
-            "source_url": None,
-            "support_url": RESOURCES["advisor"].url,
-        }
+        response = support_response(TEMPLATES["service_unavailable"])
     _history().append({"question": question, "response": response})
 
 
@@ -83,9 +75,10 @@ def _render_turn(turn: ChatTurn) -> None:
         st.text(response["message"])
         if response["route"] == "faq" and response["source_url"]:
             st.link_button("Read the official source", response["source_url"])
-        support_url = response["support_url"]
-        if support_url and support_url in _SUPPORT_LINK_LABELS:
-            st.link_button(_SUPPORT_LINK_LABELS[support_url], support_url)
+        urls = (response["support_url"], *response.get("additional_support_urls", ()))
+        for support_url in dict.fromkeys(urls):
+            if support_url is not None and support_url in _SUPPORT_LINK_LABELS:
+                st.link_button(_SUPPORT_LINK_LABELS[support_url], support_url)
 
 
 def render_app() -> None:

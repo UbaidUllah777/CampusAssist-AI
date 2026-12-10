@@ -42,6 +42,7 @@ def smoke_app() -> None:
     from streamlit.testing.v1 import AppTest
 
     from .chatbot import GUIDED_FAQ_QUESTIONS, compose_response
+    from .distress_support import RESOURCES
 
     if json.loads(ARTIFACT_CHECKS.read_bytes()) != VERIFIED_ARTIFACTS:
         raise ValueError("Run the restored-artifact verification stage before the app smoke check")
@@ -81,9 +82,12 @@ def smoke_app() -> None:
     ]
     if sources_after_free_text != links:
         raise ValueError("The free-text request produced an unexpected FAQ source")
-    support_route = compose_response("I need someone to listen.")["route"]
-    if support_route != "advisor":
-        raise ValueError("The fictional support request did not reach the advisor route")
+    app.chat_input[0].set_value("I need someone to listen.").run()
+    support_links = [item.proto.url for item in app.get("link_button")]
+    expected_support = [RESOURCES[key].url for key in ("counselling", "advisor")]
+    if app.exception or support_links[-2:] != expected_support:
+        raise ValueError("The fictional support request did not show both approved support links")
+    support_route = "advisor"
     app.button(key="clear_campus_chat").click().run()
     if app.exception or app.chat_message or app.get("link_button"):
         raise ValueError("Clearing the chat did not remove its messages and links")

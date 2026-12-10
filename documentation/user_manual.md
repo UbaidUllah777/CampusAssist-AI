@@ -11,7 +11,7 @@ CampusAssist AI is a local student affairs prototype. Use its guided questions f
 | **Type a message about student services** | Offers clarification or a relevant advisor or counselling link. Use the guided buttons when you want a general FAQ answer. |
 | **Clear chat** | Removes the conversation and its source links from your session. |
 
-Chat history stays in your current session. You choose whether to open a support link. Sign in with your college account if you use the Student Success Portal. Keep student IDs, passwords, payment details, and personal records out of the chat.
+Chat history stays in your current session. You choose whether to open a support link. General distress and unavailable-model responses offer **College counselling and wellness information** and **Book a Student Success Advisor appointment**. For individual administrative requests, the app shows the advisor option. Sign in with your college account when booking through the Student Success Portal. Keep student IDs, passwords, payment details, and personal records out of the chat.
 
 ## Set up a fresh checkout on Windows
 
@@ -41,7 +41,7 @@ Obtain the approved handovers through the team's access-controlled workflow. Ver
 | [Reviewed FAQ handover](faq_evaluation.md) | `data/processed/faq_kb.csv`, `data/private/faq_verification/decisions.json`, and `data/private/faq_verification/retrieval_scope.json` from the approved Phase 3 snapshot. |
 | [Distress handover](distress_handover.md#minimum-runtime-restoration) | `model/distress/phase2/experiment_freeze.json` and `model/distress/phase2/distilbert_head.safetensors`. |
 
-The [DVC guide](integration_dvc.md) shows how to verify the restored artifacts and run the app checks. The reviewed CPU versions matter because the model manifests check compatibility at startup.
+The [DVC guide](integration_dvc.md) shows how to verify the restored artifacts, run the app checks, and set up separate disposable DVC projects for reproduction. The reviewed CPU versions matter because the model manifests check compatibility at startup.
 
 ## Launch the app
 

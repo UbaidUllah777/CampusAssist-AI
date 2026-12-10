@@ -104,9 +104,10 @@ def test_router_failure_keeps_emergency_available_and_offers_advisor(monkeypatch
     assert_emergency_available(at)
     assert not at.exception
     response = at.chat_message[1].text[0].value
-    assert response == TEMPLATES["service_unavailable"].message
+    assert response.startswith(TEMPLATES["service_unavailable"].message)
+    assert "sign in with your college account" in response
     assert "private failure details" not in response
-    assert link_urls(at) == [RESOURCES["advisor"].url]
+    assert link_urls(at) == [RESOURCES["counselling"].url, RESOURCES["advisor"].url]
 
 
 def test_project_configuration_is_local_and_disables_streamlit_telemetry():

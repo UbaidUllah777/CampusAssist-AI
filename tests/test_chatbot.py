@@ -101,6 +101,7 @@ def test_positive_distress_takes_precedence_over_guided_faq(components, score):
     assert TEMPLATES["general_distress"].message in result["message"]
     assert "college account" in result["message"]
     assert result["support_url"] == RESOURCES["counselling"].url
+    assert result["additional_support_urls"] == (RESOURCES["advisor"].url,)
     assert result["source_url"] is None
     predict_intent.assert_not_called()
     retrieve_faq.assert_not_called()
@@ -116,6 +117,7 @@ def test_urgent_text_gets_support_with_negative_or_missing_model(components, sco
     assert result["message"].startswith(TEMPLATES["emergency_information"].message)
     assert TEMPLATES["general_distress"].message in result["message"]
     assert result["support_url"] == RESOURCES["emergency"].url
+    assert result["additional_support_urls"] == (RESOURCES["counselling"].url, RESOURCES["advisor"].url)
     assert result["source_url"] is None
     assert text not in result["message"]
     predict_intent.assert_not_called()
@@ -131,6 +133,7 @@ def test_urgent_support_remains_available_if_detector_raises(monkeypatch, compon
     assert result["route"] == "advisor"
     assert result["message"].startswith(TEMPLATES["emergency_information"].message)
     assert result["support_url"] == RESOURCES["emergency"].url
+    assert result["additional_support_urls"] == (RESOURCES["counselling"].url, RESOURCES["advisor"].url)
     components[1].assert_not_called()
     components[2].assert_not_called()
 
@@ -147,6 +150,7 @@ def test_missing_distress_score_preserves_phrase_result(components, text, templa
     assert TEMPLATES[template].message in result["message"]
     assert "private model path" not in result["message"]
     assert result["support_url"] == RESOURCES["counselling"].url
+    assert result["additional_support_urls"] == (RESOURCES["advisor"].url,)
     predict_intent.assert_not_called()
     retrieve_faq.assert_not_called()
 

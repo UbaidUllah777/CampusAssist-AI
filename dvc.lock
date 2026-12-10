@@ -443,8 +443,8 @@ stages:
       size: 7544
     - path: src/integration_check.py
       hash: md5
-      md5: 9bdb0f1efb4af94c1d9c451c90985488
-      size: 5163
+      md5: 93a6a1880c563ea759a46f94d810512b
+      size: 5425
     - path: src/intent_classifier.py
       hash: md5
       md5: d0ef562a91746cbef1468b7f5efeebe5
@@ -491,16 +491,16 @@ stages:
       size: 2454
     - path: src/chatbot.py
       hash: md5
-      md5: 36eaf9fabde4379c8c12c19885c5dc2b
-      size: 5580
+      md5: 5be5e66ef646061288adce0f9a66cef4
+      size: 5885
     - path: src/integration_check.py
       hash: md5
-      md5: 9bdb0f1efb4af94c1d9c451c90985488
-      size: 5163
+      md5: 93a6a1880c563ea759a46f94d810512b
+      size: 5425
     - path: src/ui.py
       hash: md5
-      md5: 92cd6933c331bea82c4bd8ecc9dd3da5
-      size: 4526
+      md5: 9cd264d4a0ffed5623041310effd2a5f
+      size: 4464
     params:
       params.yaml:
         integration:

@@ -1,0 +1,33 @@
+# Copy this template as dvc.yaml only in a disposable DVC project.
+stages:
+  build_faq:
+    cmd: python -m src.faq_knowledge_base build
+    deps:
+    - requirements.txt
+    - src/faq_knowledge_base.py
+    - src/data_preparation.py
+    - src/preprocessing.py
+    - data/processed/faq_seed.csv
+    - data/private/faq_verification/decisions.json
+    outs:
+    - data/processed/faq_kb.csv:
+        cache: false
+        persist: true
+    - reports/metrics/faq_verification.json:
+        cache: false
+        persist: true
+  validate_faq:
+    cmd:
+    - python -m src.faq_knowledge_base validate
+    - python -c "from src.faq_retrieval import FAQRetriever; FAQRetriever.load()"
+    deps:
+    - requirements.txt
+    - src/faq_knowledge_base.py
+    - src/data_preparation.py
+    - src/preprocessing.py
+    - data/processed/faq_seed.csv
+    - data/private/faq_verification/decisions.json
+    - src/faq_retrieval.py
+    - data/private/faq_verification/retrieval_scope.json
+    - data/processed/faq_kb.csv
+    - reports/metrics/faq_verification.json

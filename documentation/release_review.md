@@ -18,7 +18,7 @@ try {
 }
 ```
 
-On Linux, run `CAMPUSASSIST_RELEASE_CHECKS=1 python -m pytest -q tests` in the verified environment. The release tests exercise both official FAQ links, free-text referral, fictional distress, separate sessions, and the emergency control after clearing a chat.
+On Linux, run `CAMPUSASSIST_RELEASE_CHECKS=1 python -m pytest -q tests` in the verified environment. The release tests exercise both official FAQ links, free-text referral, the ordered counselling and advisor links and sign-in note for fictional distress, separate sessions, and the emergency control after clearing a chat.
 
 ## Integration evidence
 
@@ -31,6 +31,12 @@ On Linux, run `CAMPUSASSIST_RELEASE_CHECKS=1 python -m pytest -q tests` in the v
 
 An ambiguous fictional prompt was routed to counselling during testing. The support checks intentionally allow referral for ambiguous wording. The detector's output is a prompt to offer information and cannot determine what a student needs.
 
+### PR #4 correction validation on Windows
+
+- The real-artifact suite completed with 444 passed, including all seven opt-in release checks. The root restored-artifact and app smoke stages passed.
+- In disposable DVC projects, the original FAQ build and validation passed and the rebuilt CSV matched the approved runtime bytes. Fresh distress preparation, challenge creation, and preregistration ran. The fresh dataset, assignments, and challenge CSV matched the historical bytes. The fresh registration tracks a new dataset freeze digest because the fresh aggregate summary records optional FAQ overlap review as separate.
+- The approved distress protocol reproduced byte for byte in a separate copy. The sealed evaluation verified from saved decisions. Training and scoring targets passed DVC dry runs after their prerequisites were generated. Fresh training, held-out scoring, and both historical FAQ replays remain deferred.
+
 ## Rehearse the live demo
 
 Use the local app, fictional examples, and the [full-system diagrams](architecture.md). Run the checks before each timed team rehearsal.
@@ -40,10 +46,10 @@ Use the local app, fictional examples, and the [full-system diagrams](architectu
 | Open **Emergency help** before entering text | Emergency support appears immediately. | The browser can show the approved information without invoking the models. |
 | Choose the OSAP and tuition buttons | Each verified answer has an official source link. | Intent, support, and source checks all run before the app returns a guided answer. |
 | Type `Where can I download my tuition receipt?` | The app clarifies or offers a human support option. | Typed requests receive guidance, and the interface withholds an unverified FAQ answer. |
-| Type the fictional message `I need someone to listen.` | A college counselling option appears. | A support phrase can redirect the conversation before FAQ matching. |
+| Type the fictional message `I need someone to listen.` | College counselling and Student Success Advisor booking appear in that order. The app explains that advisor booking requires a college account. | A support phrase can redirect the conversation before FAQ matching. |
 | Select **Clear chat** | The transcript and source links disappear. | The app holds the conversation in the current session. |
 
-For Ved's explanation, trace one guided answer from the button to the support and intent gates, then to the verified FAQ and source link. Show the two DVC targets to explain how the team can verify the same artifacts without training again. Describe model scores as routing signals. The component metrics come from small, mostly synthetic datasets, so use the [intent results](intent_classification.md) and the [distress report](distress_final_report.md) to explain likely errors.
+For Ved's explanation, trace one guided answer from the button to the support and intent gates, then to the verified FAQ and source link. Show the two root DVC targets for verification with restored artifacts. The DVC guide lists separate disposable workflows and the limits of fresh training and scoring. Describe model scores as routing signals. The component metrics come from small, mostly synthetic datasets, so use the [intent results](intent_classification.md) and the [distress report](distress_final_report.md) to explain likely errors.
 
 ## Prepare the approved HTML report
 

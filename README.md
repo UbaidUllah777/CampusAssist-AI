@@ -18,7 +18,7 @@ The [system architecture](documentation/architecture.md) covers model developmen
 
 ## Project status
 
-The app integrates the evaluated intent model, a reviewed FAQ snapshot, and the distress model with phrase safeguards. It keeps chat history in the current Streamlit session. **Emergency help** opens independently of the models. Guided questions can return a verified source. Typed requests receive clarification or support.
+The app integrates the evaluated intent model, a reviewed FAQ snapshot, and the distress model with phrase safeguards. It keeps chat history in the current Streamlit session. **Emergency help** opens independently of the models. Guided questions can return a verified source. Typed requests receive clarification or support. Distress and unavailable-model responses offer both counselling and Student Success Advisor booking. Students sign in to the advisor portal with their college account.
 
 The separate Phase 3B experiment increased correct supported retrieval from 10/42 to 23/42 on a fresh paired test. It also produced 3/48 unsafe acceptances and missed the held-out safety targets. The app uses the reviewed Phase 3 retriever with guided questions. [FAQ evaluation](documentation/faq_evaluation.md) · [Phase 3B results](documentation/faq_retrieval_improvement.md) · [Team handover](documentation/team_handover.md)
 
@@ -35,7 +35,7 @@ Phase 3 selected DistilBERT at **0.30** before the held-out evaluation. Phase 4 
 
 The held-out ranking reversed. These are descriptive results from a small synthetic-heavy dataset. The model scores are uncalibrated. The app also checks reviewed FAQ sources, eligibility scope, and freshness before returning a guided answer. [Intent notebook](notebooks/02_intent_classification.ipynb) · [Held-out metrics](reports/metrics/intent_test.json)
 
-The integration branch keeps the original intent stages frozen. Run `verify_app_artifacts` and `smoke_app` individually to verify the restored inputs, including the pinned encoder, and exercise the local app. [DVC instructions](documentation/integration_dvc.md)
+The integration branch keeps the original intent stages frozen. Run `verify_app_artifacts` and `smoke_app` individually to verify the restored inputs, including the pinned encoder, and exercise the local app. Separate opt-in DVC templates cover FAQ rebuilding and distress preparation, training, and approved-artifact evaluation in disposable projects. DVC is the team's reproducibility tool. [DVC instructions](documentation/integration_dvc.md)
 
 | Purpose | Tools |
 | --- | --- |
