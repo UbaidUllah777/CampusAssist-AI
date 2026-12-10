@@ -4,52 +4,23 @@
 
 CSCN8010 – Foundations of Machine Learning Frameworks · Final_Project_Group 2
 
-CampusAssist AI is a student affairs chatbot project. Student Success Advisors receive frequent routine enquiries alongside complex requests that need human attention. The prototype will answer supported questions from verified FAQs and offer an advisor path when it cannot help. It will use local models and run on a CPU without a paid inference API.
+CampusAssist AI is a local student affairs chatbot. It answers guided OSAP and tuition questions with verified sources and offers support links when a request needs human attention. The app runs on a CPU.
+
+## Run CampusAssist
+
+Follow the [user manual](documentation/user_manual.md) to set up the CPU environment, restore the approved local artifacts, and launch Streamlit. On Windows with the project environment ready, run this command and open the local URL it prints.
+
+```powershell
+.\.venv\Scripts\python.exe -m streamlit run app.py --server.headless true
+```
+
+The [system architecture](documentation/architecture.md) covers model development and live routing. The [DVC guide](documentation/integration_dvc.md) explains the reproducible checks. The [release review](documentation/release_review.md) includes the demo walkthrough and approved report export steps.
 
 ## Project status
 
-Ubaid's intent component is complete through held-out evaluation and local handover and was merged in [PR #1](https://github.com/UbaidUllah777/CampusAssist-AI/pull/1). Koushik's FAQ component has a local reviewed knowledge base, an offline retriever and a frozen fictional evaluation. The held-out run retrieved 2 of 42 supported FAQs correctly and withheld all 48 expected abstentions. Distress detection, Streamlit, and the integrated notebook and report are pending. [FAQ knowledge base](documentation/faq_knowledge_base.md) · [FAQ retrieval and results](documentation/faq_evaluation.md) · [Team handover](documentation/team_handover.md) · [Team plan](TEAM_PLAN.md)
+The app integrates the evaluated intent model, a reviewed FAQ snapshot, and the distress model with phrase safeguards. It keeps chat history in the current Streamlit session. **Emergency help** opens independently of the models. Guided questions can return a verified source. Typed requests receive clarification or support.
 
-The separate Phase 3B experiment increased correct supported retrieval from 10/42 to 23/42 on a fresh paired test. It also produced 3/48 unsafe acceptances and missed the held-out safety targets. The demonstration recommendation is guided FAQ navigation with fallback. [Phase 3B results](documentation/faq_retrieval_improvement.md)
-
-## Planned application
-
-- Classify student intent using Hugging Face tokenization and a DistilBERT encoder with a PyTorch classifier head.
-- Return a verified FAQ answer with an official source link. Ask for clarification or offer advisor support for uncertain, ambiguous, complex or unsupported enquiries.
-- Offer support routing via a separate binary distress detector and keyword rules. Keep an emergency control visible even if the models are unavailable.
-- Display the conversation in a Streamlit session with in-memory chat history.
-
-```mermaid
-flowchart TD
-    A["Local FAQ documents"] --> B["Curate FAQ entries and prepare intent examples"]
-    C["Separate distress examples"] --> D["Prepare distress dataset"]
-    B --> E["Validate groups, train and evaluate intent"]
-    D --> F["Validate groups, train and evaluate distress"]
-    E --> G["Intent artifacts and metrics"]
-    F --> H["Distress artifacts and metrics"]
-    G --> I["DVC reproduction"]
-    H --> I
-    B --> J["Verify FAQs against official sources"]
-    J --> I
-    K["Student"] --> L["Streamlit chat and session history"]
-    L --> M["NLP input processing"]
-    M --> N["Intent prediction"]
-    M --> O["Distress detection and keyword rules"]
-    G --> N
-    H --> O
-    N --> P["Route by support signals, scope and confidence"]
-    O --> P
-    P -->|"Supported"| Q["FAQ matching"]
-    J --> Q
-    Q -->|"Verified match"| R["Answer with source"]
-    Q -->|"Weak or missing match"| S["Clarify or offer advisor support"]
-    P -->|"Uncertain or needs support"| S
-    K --> T["Independent emergency control"]
-    T --> U["Show verified emergency support options"]
-    R --> L
-    S --> L
-    U --> L
-```
+The separate Phase 3B experiment increased correct supported retrieval from 10/42 to 23/42 on a fresh paired test. It also produced 3/48 unsafe acceptances and missed the held-out safety targets. The app uses the reviewed Phase 3 retriever with guided questions. [FAQ evaluation](documentation/faq_evaluation.md) · [Phase 3B results](documentation/faq_retrieval_improvement.md) · [Team handover](documentation/team_handover.md)
 
 ## Data and methodology
 
@@ -62,9 +33,9 @@ Phase 3 selected DistilBERT at **0.30** before the held-out evaluation. Phase 4 
 | TF-IDF logistic regression | 0.640 / 0.555 | 0.650 / 0.708 | 5/20 | 11/12 |
 | Frozen DistilBERT head | 0.720 / 0.629 | 0.450 / 0.449 | 7/20 | 9/12 |
 
-The held-out ranking reversed. These are descriptive results from a small synthetic-heavy dataset. The model scores are uncalibrated. The separate FAQ engine checks reviewed answers and safe routing remains an integration requirement. [Intent notebook](notebooks/02_intent_classification.ipynb) · [Held-out metrics](reports/metrics/intent_test.json)
+The held-out ranking reversed. These are descriptive results from a small synthetic-heavy dataset. The model scores are uncalibrated. The app also checks reviewed FAQ sources, eligibility scope, and freshness before returning a guided answer. [Intent notebook](notebooks/02_intent_classification.ipynb) · [Held-out metrics](reports/metrics/intent_test.json)
 
-The local DVC graph is `prepare_data` → `train_intent` → `evaluate_intent`. Phase 4 ran evaluation alone and the unchanged check skipped it. DVC reports the graph up to date. The pinned Hugging Face snapshot requires a separate integrity check. [Architecture](documentation/architecture.md)
+The integration branch keeps the original intent stages frozen. Run `verify_app_artifacts` and `smoke_app` individually to verify the restored inputs, including the pinned encoder, and exercise the local app. [DVC instructions](documentation/integration_dvc.md)
 
 | Purpose | Tools |
 | --- | --- |
@@ -143,7 +114,7 @@ python -m pytest --version
 
 Smoke checks covered PDF text extraction, Hugging Face tokenization and an untrained DistilBERT CPU forward pass, the Jupyter kernel and HTML export, and the DVC, Streamlit and pytest version commands. Git Bash activation worked on the reference machine. PowerShell blocked the activation script under its execution policy, and the direct interpreter command worked. Platform validation covered Windows x64. Linux setup requires an available official CPU wheel, and the macOS commands target Apple Silicon.
 
-Run `python -m pytest -q` for the complete tests. With the approved local bundle, use `python -m src.train_intent fetch` for the public snapshot, `python -m src.evaluate_intent verify` for integrity checks, and `python -m dvc repro --single-item evaluate_intent` to evaluate the approved artifacts. The serialized baseline requires SciPy `1.18.1`. See the [intent implementation guide](documentation/intent_classification.md) and [team handover](documentation/team_handover.md) for setup and artifact restoration.
+Run `python -m pytest -q tests` for the regular tests. Follow the [release review](documentation/release_review.md#verify-a-fresh-checkout) to enable the real-artifact tests. The [user manual](documentation/user_manual.md#set-up-a-fresh-checkout-on-windows) lists the exact SciPy and tokenizers versions and the paths to restore.
 
 ## Team and collaboration
 
@@ -158,7 +129,7 @@ Work on the assigned branch, stage focused changes and open a reviewed pull requ
 
 ## Privacy and safety
 
-This academic prototype provides general guidance. Distress detection is a routing aid and has no clinical role. Keyword and model decisions can miss signs of distress or escalate routine frustration. The emergency control will work independently. A student can choose whether to contact support. The app will neither permanently store chat messages nor send them on a student's behalf.
+This academic prototype provides general guidance. Distress detection is a routing aid and has no clinical role. Keyword and model decisions can miss signs of distress or escalate routine frustration. The emergency control works independently. A student can choose whether to contact support. The app retains chat messages only in the current session.
 
 Keep course materials, student records, credentials and restricted source text out of the public repository, DVC remotes and report exports. Assess redistribution permissions for derived data and use authorized examples in public artifacts. Use verified, current sources for answers and support links.
 
