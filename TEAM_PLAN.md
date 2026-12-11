@@ -34,7 +34,8 @@ Branch `ubaid-intent-classification`. Owns the shared foundation and contracts, 
 - [x] Complete `evaluate_intent` and held-out intent and fallback evaluation with the already selected model and thresholds.
 - [x] Prepare the tested local handover package, labels, API examples, verification commands, class support and error analysis. See the [team handover](documentation/team_handover.md).
 - [x] Merge the completed foundation and intent pipeline through [PR #1](https://github.com/UbaidUllah777/CampusAssist-AI/pull/1).
-- [ ] Arrange an approved access-controlled transfer of the local handover archive.
+- [x] Provide the local intent handover used for restored-artifact verification.
+- [ ] Confirm approved access and verification for any remaining recipients.
 
 Ubaid builds and verifies the intent pipeline from the supplied local sources and self-prepared examples. Koushik's subsequent source verification controls serving policy answers. It does not gate Ubaid's intent dataset, model training or held-out evaluation. Ubaid uses local fixtures to exercise the prediction contract independently of retrieval, distress and UI.
 
@@ -43,37 +44,41 @@ Ubaid builds and verifies the intent pipeline from the supplied local sources an
 Branch `koushik-data-preparation`. Reviews Ubaid's initial knowledge base, verifies historical answers against official sources, maintains provenance and eligibility scope, and implements FAQ matching and source-grounded responses for known, ambiguous and unsupported enquiries.
 
 - [x] Build and validate the reviewed knowledge base and record source, scope, date, conflict, coverage and redistribution decisions for each canonical FAQ. [FAQ knowledge base](documentation/faq_knowledge_base.md)
-- [ ] Review the source decisions with the actual contributors and prepare the approved local evidence handover.
+- [ ] Complete contributor review of source decisions and redistribution scope.
 - [x] Implement and test the local FAQ retrieval engine on the shared FAQ contract. [FAQ retrieval](documentation/faq_retrieval.md)
 - [x] Complete grouped retrieval validation and held-out evaluation, document the coverage shortfall, and execute the FAQ component notebook. [FAQ evaluation](documentation/faq_evaluation.md)
 - [x] Prepare and test restoration of the private local FAQ handover package.
 - [x] Run a paired Phase 3B alias experiment and document the held-out safety shortfall and guided FAQ integration decision. [Phase 3B results](documentation/faq_retrieval_improvement.md)
-- [ ] Review the retrieval safeguards and results with the component owner. Arrange approved transfer of the local package to Ved.
+- [x] Provide the original FAQ snapshot used by the integrated app.
+- [ ] Confirm authorized transfer and recipient verification of the separate Phase 3B private evidence.
 
 ### Sukhchain Singh — Distress Detection Engineer
 
 Branch `sukhchain-distress-detection`. Owns the separate labeled distress dataset, the trained binary detector, keyword escalation and human advisor fallback logic. Documents the distinction between support routing and clinical assessment.
 
-- [ ] Own `src/distress_classifier.py`, `src/escalation.py`, the distress dataset and provenance, `03_distress_detection.ipynb`, detector tests and `model/distress/` artifacts.
-- [ ] Report held-out positive-class precision, recall and F1, support, confusion and error analysis. Test distress indicators, routine frustration, complex queries, keyword overrides and false positives.
-- [ ] Hand over the detector, advisor routing criteria and message content, seed, thresholds, evaluation figures and metrics, artifact locations and test fixtures.
+- [x] Deliver the distress dataset, provenance, baseline and DistilBERT artifacts, escalation rules, support resources, tests, and executed `03_distress_detection.ipynb`.
+- [x] Seal the two held-out evaluations and document metrics, errors, thresholds, and keyword safeguards.
+- [x] Supply the private distress handover and public restoration instructions. The full restored audit passed using the authorized intent and fallback references.
 
 ### Ved Vishal Patel — Application and MLOps Engineer
 
 Branch `ved-app-integration`. Owns Streamlit, session chat history, the independent emergency control, model and retrieval integration, the full DVC graph, end-to-end tests, the final user manual and reproducible deployment.
 
-- [ ] Own `app.py`, `src/ui.py`, `src/chatbot.py`, end-to-end tests and the integrated `params.yaml`, `dvc.yaml` and generated `dvc.lock` after Ubaid hands over the intent stages.
-- [ ] Verify the emergency control stays available with missing or failed models. Test normal FAQs, ambiguity, distress, complex queries, source links, user-controlled support links and session-local history.
-- [ ] Deliver fresh-clone setup and artifact-rebuild instructions and finish the user manual. Acceptance requires a working CPU demonstration, an executed pipeline with real artifacts and documented limitations.
+- [x] Deliver the Streamlit app, guided routing, session-only chat, release tests, and DVC verification and smoke stages for restored artifacts.
+- [x] Validate FAQ source links, support and emergency routing, session separation, and Clear chat using automated checks and the local app.
+- [x] Document the verified CPU setup, local demo, use of restored artifacts, and user workflow.
+- [ ] Obtain Ubaid's final re-review and approval of the advisor links, opt-in DVC workflows, and updated plan in PR #4. Merge into `main` after approval.
+- [ ] Complete separately authorized fresh distress training and one-attempt evaluation when needed. Preserve the sealed results.
 
-## Integration and final deliverables
+## Final group deliverables
 
 Ubaid coordinates edits to the shared data contract, README, dependency list and plan during the foundation and intent phases. Component owners propose contract changes with affected callers before merging. Ved owns app integration and coordinates with Ubaid and Sukhchain on changes to their DVC stages. The [team workflow](documentation/team_workflow.md) covers reviews, branch sync and shared files.
 
 - [ ] Ubaid assembles and executes `notebooks/04_final_project.ipynb` from the component contributions. Koushik contributes source verification and retrieval results. Sukhchain contributes distress data, methods and metrics. Ved contributes integration and reproduction evidence.
-- [ ] Ved exports the executed notebook to `docs/index.html` or another agreed report entry point and publishes through GitHub Pages. Everyone reviews output for privacy, permitted content, correct results and accessible links before publishing.
-- [ ] Ved maintains the full-system diagram. All four review it for correctness and include it in PowerPoint. Ubaid coordinates timing and explains intent and evaluation. Koushik presents source grounding. Sukhchain presents escalation and error tradeoffs. Ved runs the live demo and describes app and DVC integration.
-- [ ] Everyone contributes on their assigned branch, reviews an integration change, participates in both rehearsals and explains the full ML lifecycle during the final presentation.
+- [ ] Export the final HTML report and publish it through GitHub Pages after the group reviews privacy, permissions, results, and links. Ved prepares the export and publication with Ubaid.
+- [ ] Prepare the final PowerPoint and include the reviewed whole-system architecture diagram. Ubaid explains intent and evaluation, Koushik presents source grounding, Sukhchain explains escalation and errors, and Ved presents app and DVC integration.
+- [ ] Rehearse the timed demonstration twice and deliver the live presentation with all four members explaining the system and ML lifecycle.
+- [ ] Ubaid coordinates the final submission PDF, including the required links, and the final group review against the professor's rubric.
 
 ## Milestones
 
@@ -92,8 +97,9 @@ These subjects describe meaningful changes. The number of commits can follow the
 - [x] Complete Phase 3 training, validation, CPU inference and initial DVC orchestration.
 - [x] Complete Phase 4 held-out evaluation and prepare the model handover.
 - [x] Merge the intent pull request into `main`. [PR #1](https://github.com/UbaidUllah777/CampusAssist-AI/pull/1)
-- [ ] Review component changes through individual pull requests into `main` when authorized.
-- [ ] Complete integrated validation, notebook, HTML report, slides and live demo.
+- [x] Merge FAQ and distress components through PR #2 and PR #3.
+- [ ] Complete the final PR #4 integration review and merge.
+- [ ] Complete the final group deliverables listed above.
 
 ## Risks and limitations
 

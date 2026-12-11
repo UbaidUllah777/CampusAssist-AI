@@ -1,0 +1,101 @@
+# Copy this template as dvc.yaml only in a disposable DVC project.
+stages:
+  seal_distress_protocol:
+    cmd: python -m src.evaluate_distress protocol
+    deps:
+    - requirements.txt
+    - src/distress_data_preparation.py
+    - src/data_preparation.py
+    - src/preprocessing.py
+    - documentation/distress_annotation_guide.md
+    - data/private/distress/scenarios.txt
+    - data/processed/intent_dataset.csv
+    - data/processed/fallback_evaluation.csv
+    - data/processed/distress_dataset.csv
+    - data/private/distress/provenance.json
+    - data/private/distress/split_assignments.json
+    - data/private/distress/annotation_config.json
+    - reports/metrics/distress_dataset.json
+    - data/private/distress/freeze.json
+    - src/distress_challenge.py
+    - data/private/distress/phase2/challenge_source.txt
+    - data/private/distress/phase2/challenge_dataset.csv
+    - data/private/distress/phase2/challenge_provenance.json
+    - data/private/distress/phase2/challenge_audit.json
+    - data/private/distress/phase2/challenge_freeze.json
+    - src/train_distress.py
+    - src/distress_classifier.py
+    - src/intent_classifier.py
+    - reports/metrics/intent_experiment_freeze.json
+    - .hf_cache/distilbert-base-uncased/12040accade4e8a0f71eabdb258fecc2e7e948be
+    - data/private/distress/phase2/preregistration.json
+    - model/distress/phase2
+    - src/evaluate_distress.py
+    - src/distress_inference.py
+    - src/escalation.py
+    - src/distress_support.py
+    - src/verify_distress_escalation.py
+    - tests/test_distress_escalation.py
+    - tests/fixtures/distress_phase3.json
+    - data/private/distress/phase3/escalation_freeze.json
+    - data/private/distress/phase3/escalation_freeze_v1_1.json
+    outs:
+    - data/private/distress/phase4/evaluation_protocol_v1.json:
+        cache: false
+        persist: true
+  score_approved_distress:
+    cmd: python -m src.evaluate_distress evaluate
+    deps:
+    - requirements.txt
+    - src/distress_data_preparation.py
+    - src/data_preparation.py
+    - src/preprocessing.py
+    - documentation/distress_annotation_guide.md
+    - data/private/distress/scenarios.txt
+    - data/processed/intent_dataset.csv
+    - data/processed/fallback_evaluation.csv
+    - data/processed/distress_dataset.csv
+    - data/private/distress/provenance.json
+    - data/private/distress/split_assignments.json
+    - data/private/distress/annotation_config.json
+    - reports/metrics/distress_dataset.json
+    - data/private/distress/freeze.json
+    - src/distress_challenge.py
+    - data/private/distress/phase2/challenge_source.txt
+    - data/private/distress/phase2/challenge_dataset.csv
+    - data/private/distress/phase2/challenge_provenance.json
+    - data/private/distress/phase2/challenge_audit.json
+    - data/private/distress/phase2/challenge_freeze.json
+    - src/train_distress.py
+    - src/distress_classifier.py
+    - src/intent_classifier.py
+    - reports/metrics/intent_experiment_freeze.json
+    - .hf_cache/distilbert-base-uncased/12040accade4e8a0f71eabdb258fecc2e7e948be
+    - data/private/distress/phase2/preregistration.json
+    - model/distress/phase2
+    - src/evaluate_distress.py
+    - src/distress_inference.py
+    - src/escalation.py
+    - src/distress_support.py
+    - src/verify_distress_escalation.py
+    - tests/test_distress_escalation.py
+    - tests/fixtures/distress_phase3.json
+    - data/private/distress/phase3/escalation_freeze.json
+    - data/private/distress/phase3/escalation_freeze_v1_1.json
+    - data/private/distress/phase4/evaluation_protocol_v1.json
+    outs:
+    - data/private/distress/phase4/attempt.log:
+        cache: false
+        persist: true
+    - data/private/distress/phase4/attempt_checkpoints:
+        cache: false
+        persist: true
+    - data/private/distress/phase4/evaluation_predictions.json:
+        cache: false
+        persist: true
+    - data/private/distress/phase4/evaluation_freeze.json:
+        cache: false
+        persist: true
+    - reports/metrics/distress_final_evaluation.json:
+        cache: false
+        persist: true

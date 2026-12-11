@@ -1,73 +1,56 @@
-# System architecture
+# CampusAssist AI system architecture
 
-Phase 2 implemented offline FAQ extraction, group splitting and aggregate analysis. Phase 3 implemented the TF-IDF baseline, pretrained frozen DistilBERT with a trainable PyTorch head, validation-based selection and CPU intent inference. Phase 4 evaluated both approved artifacts on the frozen held-out groups and delivered the local handover. Verified retrieval, distress routing and the interface are planned.
+CampusAssist AI combines offline model development, reviewed FAQ content, and a local Streamlit app. The intent classifier and distress detector use separate classification heads on a pinned DistilBERT encoder. The FAQ retriever uses TF-IDF to find an answer in the approved knowledge base.
 
-## Offline development
-
-```mermaid
-flowchart LR
-    A["Local historical FAQs"] --> B["Extract, normalize and record provenance"]
-    V["Official policy sources"] --> C["Review FAQ accuracy and scope"]
-    B --> C
-    B --> D["Prepare intent examples"]
-    E["Fictional or authorized distress examples"] --> F["Prepare distress dataset"]
-    D --> G["Validate and freeze intent and fallback groups"]
-    F --> H["Validate and group distress splits"]
-    G --> I["Train TF-IDF baseline and DistilBERT intent head"]
-    H --> J["Train binary distress detector"]
-    I --> K["Validate intent and select model and threshold"]
-    J --> L["Evaluate distress and escalation"]
-    K --> M["Intent checkpoint, tokenizer, labels and threshold"]
-    M --> T["Evaluate frozen intent and fallback test sets"]
-    L --> N["Distress artifact, labels and threshold"]
-    C --> O["Verified FAQ knowledge base"]
-    K --> P["Metrics and figures"]
-    T --> P
-    L --> P
-    M --> Q["DVC versioned artifacts and recorded stage outputs"]
-    N --> Q
-    O --> Q
-    P --> Q
-```
-
-Intent preparation and model evaluation can proceed from historical topics with reviewed, labeled examples. FAQ policy verification is a separate release gate for retrieval. Keep independent train, validation and held-out test groups. Fit the traditional baseline and transformer on the same intent splits. Record a configuration seed and the Hugging Face model ID and revision, tokenizer settings, label order and artifact format. Evaluate with accuracy, macro F1, class-level precision and recall, confusion matrices and error analysis. Evaluate distress using positive-class recall and precision and document false negatives and false positives. Select abstention and classifier thresholds using validation data. Keep validation and test responsibilities separate from the user-facing retrieval evaluation.
-
-## Online application
+## Offline development and verification
 
 ```mermaid
 flowchart TD
-    A["Student"] --> B["Streamlit input and session chat history"]
-    A --> C["Always-visible emergency control"]
-    C --> J["Show verified emergency support options"]
-    B --> D["Validate text and prepare model inputs"]
-    D --> E["Hugging Face tokenizer and DistilBERT intent model"]
-    D --> F["Binary distress detector and keyword rules"]
-    E --> G["Route by support signals, scope and confidence"]
-    F --> G
-    G -->|"Distress, complex query or unavailable model"| H["Show advisor or support option"]
-    G -->|"Unclear or unsupported"| I["Clarify or offer advisor"]
-    G -->|"Confident and supported"| K["Match a verified FAQ"]
-    K -->|"Verified match"| L["Answer with source"]
-    K -->|"Weak, missing or unverified match"| I
-    H --> M["Display response in Streamlit"]
-    I --> M
-    J --> M
-    L --> M
-    M --> B
+    HIST["Authorized historical FAQs"] --> CURATE["Curate intent examples"]
+    HIST --> SOURCE["Check policies against official sources"]
+    DISTRESS["Fictional distress scenarios"] --> DST_SPLIT["Validate and freeze distress groups"]
+    CURATE --> INT_SPLIT["Validate and freeze intent groups"]
+    INT_SPLIT --> INT_MODEL["Fit baselines and intent head"]
+    DST_SPLIT --> DST_MODEL["Fit baselines and distress head"]
+    INT_MODEL --> INT_EVAL["Select on validation and evaluate once on held-out groups"]
+    DST_MODEL --> DST_EVAL["Evaluate distress and phrase safeguards on held-out groups"]
+    SOURCE --> FAQ["Reviewed FAQ, decisions, and scope"]
+    INT_EVAL --> VERIFY["Verify restored app assets with DVC"]
+    DST_EVAL --> VERIFY
+    FAQ --> VERIFY
+    ENCODER["Pinned public encoder snapshot"] --> VERIFY
+    VERIFY --> SMOKE["Exercise the Streamlit app with fictional inputs"]
 ```
 
-The explicit emergency action is available before text submission and when models fail to initialize. Keyword matches can escalate even when the binary model is unavailable. A user may choose to open a verified support link. The app does not automatically send their message or retain it beyond the session. The binary model supports routing decisions and carries no clinical meaning. See the [data and inference contracts](data_contract.md) for return values and fallback order.
+The experiments keep linked examples in the same split and use development or validation data to choose cutoffs. Held-out scores are separate from the app smoke tests. See the [intent results](intent_classification.md), [FAQ evaluation](faq_evaluation.md), and [distress report](distress_final_report.md) for model performance, errors, and limitations.
 
-## DVC pipeline
+## Local application
 
-The working graph is `prepare_data` → `train_intent` → `evaluate_intent`. Evaluation also reads the frozen datasets directly from preparation. Phase 4 ran evaluation alone against the Phase 3 artifacts, preserved both upstream lock entries and confirmed the unchanged evaluation is skipped. Ved will integrate the distress and application stages. The [intent guide](intent_classification.md) and [team handover](team_handover.md) describe the inputs and local artifacts.
+```mermaid
+flowchart TD
+    Student["Student in the browser"] --> Help["Emergency help"]
+    Help --> Static["Approved support information in the browser"]
+    Student --> Input["Streamlit input or guided question"]
+    Input --> Distress["Distress head and phrase rules"]
+    Distress -->|"Support signal or unavailable model"| Support["Approved support links"]
+    Distress -->|"Continue"| Scope["Check individual requests and intent confidence"]
+    Scope -->|"Individual, unclear, or typed request"| Clarify["Clarification or advisor link"]
+    Scope -->|"Eligible guided question"| Retrieval["Check FAQ match, scope, and freshness"]
+    Retrieval -->|"Verified"| FAQ["Answer with official source"]
+    Retrieval -->|"Weak or outside scope"| Clarify
+    FAQ --> Display["Show reply in the current session"]
+    Clarify --> Display
+    Support --> Display
+```
 
-| Stage | Stage inputs | Parameters to track | Outputs and metrics |
-| --- | --- | --- | --- |
-| `prepare_data` | Authorized local PDFs, curated inputs, frozen split recipe, preparation code | Seed, split targets, grouping and label configuration | Historical FAQ seed, intent and fallback CSVs, provenance, group assignments and aggregate metrics |
-| `train_intent` | Frozen processed data, split metadata, training code and pinned pretrained snapshot | Model ID and revision, token limit, seed, learning rate, epochs and batch size | Baseline pipeline and transformer head under `model/intent/`, local model metadata, aggregate history and validation metrics |
-| `evaluate_intent` | Approved saved artifacts, frozen held-out rows, experiment manifest and validation report | Fixed model selection, thresholds and label order | Aggregate held-out metrics and confusion matrices, plus local row-level error analysis |
-| `train_distress` | Validated separate distress CSV and detector training code | Model and feature settings, seed, class weights or training hyperparameters | Model and label map under `model/distress/` |
-| `evaluate_distress` | Distress model, evaluation code and fixed validation and test rows | Validation threshold selection and metric configuration | Distress metric JSON, support, confusion matrix and error summary |
+The **Emergency help** control opens in the browser independently of the inference routes. A support signal takes priority over intent and FAQ matching. A guided FAQ answer requires an intent score that meets the **0.30** cutoff, topical agreement, and a currently verified source within the approved scope. A distress score at or above **0.50** or a matching support phrase can route to support. The scores are routing signals. The app runs inference locally, preserves only the current session's conversation, and leaves link opening to the user. General distress and unavailable-model routes offer counselling followed by Student Success Advisor booking. Urgent guidance and its link come first when relevant. Individual administrative requests use the advisor portal and disclose the college-account sign-in requirement.
 
-The app will consume Koushik's separately maintained reviewed FAQ dataset. The preparation stage writes the historical seed. Private outputs stay in the local cache and public aggregate JSON files are noncached metrics. Use `python -m src.evaluate_intent verify` to check the approved artifacts and the external snapshot. DVC status cannot check the snapshot because the public model files are an external prerequisite. Use `dvc repro --single-item evaluate_intent` for the reviewed artifacts. Shared remote storage requires separate authorization and redistribution review.
+## Reproduce the running app
+
+| Stage | What runs | What it produces |
+| --- | --- | --- |
+| `prepare_data`, `train_intent`, `evaluate_intent` | Historical intent stages. Frozen on the integration branch. | Approved fitted assets and evaluation evidence. |
+| `verify_app_artifacts` | Validate the approved intent, FAQ, distress, and shared encoder files from their restored copies. | Local artifact verification results. |
+| `smoke_app` | Exercise guided and typed requests, support, emergency access, and clearing the chat. | Local routing and interface check results. |
+
+Use the [DVC guide](integration_dvc.md) for the restored integration commands and the isolated FAQ and distress workflows. See the [release review](release_review.md) for the fresh-checkout test and live demo. The [data contract](data_contract.md) describes the input schemas and inference return values.

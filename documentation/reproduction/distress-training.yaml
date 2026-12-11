@@ -1,0 +1,129 @@
+# Copy this template as dvc.yaml only in a disposable DVC project.
+stages:
+  prepare_distress:
+    cmd: python -m src.distress_data_preparation build
+    deps:
+    - requirements.txt
+    - src/distress_data_preparation.py
+    - src/data_preparation.py
+    - src/preprocessing.py
+    - documentation/distress_annotation_guide.md
+    - data/private/distress/scenarios.txt
+    - data/processed/intent_dataset.csv
+    - data/processed/fallback_evaluation.csv
+    outs:
+    - data/processed/distress_dataset.csv:
+        cache: false
+        persist: true
+    - data/private/distress/provenance.json:
+        cache: false
+        persist: true
+    - data/private/distress/split_assignments.json:
+        cache: false
+        persist: true
+    - data/private/distress/annotation_config.json:
+        cache: false
+        persist: true
+    - reports/metrics/distress_dataset.json:
+        cache: false
+        persist: true
+    - data/private/distress/freeze.json:
+        cache: false
+        persist: true
+  prepare_distress_challenge:
+    cmd: python -m src.distress_challenge
+    deps:
+    - requirements.txt
+    - src/distress_data_preparation.py
+    - src/data_preparation.py
+    - src/preprocessing.py
+    - documentation/distress_annotation_guide.md
+    - data/private/distress/scenarios.txt
+    - data/processed/intent_dataset.csv
+    - data/processed/fallback_evaluation.csv
+    - data/processed/distress_dataset.csv
+    - data/private/distress/provenance.json
+    - data/private/distress/split_assignments.json
+    - data/private/distress/annotation_config.json
+    - reports/metrics/distress_dataset.json
+    - data/private/distress/freeze.json
+    - src/distress_challenge.py
+    - data/private/distress/phase2/challenge_source.txt
+    outs:
+    - data/private/distress/phase2/challenge_dataset.csv:
+        cache: false
+        persist: true
+    - data/private/distress/phase2/challenge_provenance.json:
+        cache: false
+        persist: true
+    - data/private/distress/phase2/challenge_audit.json:
+        cache: false
+        persist: true
+    - data/private/distress/phase2/challenge_freeze.json:
+        cache: false
+        persist: true
+  preregister_distress:
+    cmd: python -m src.train_distress preregister
+    deps:
+    - requirements.txt
+    - src/distress_data_preparation.py
+    - src/data_preparation.py
+    - src/preprocessing.py
+    - documentation/distress_annotation_guide.md
+    - data/private/distress/scenarios.txt
+    - data/processed/intent_dataset.csv
+    - data/processed/fallback_evaluation.csv
+    - data/processed/distress_dataset.csv
+    - data/private/distress/provenance.json
+    - data/private/distress/split_assignments.json
+    - data/private/distress/annotation_config.json
+    - reports/metrics/distress_dataset.json
+    - data/private/distress/freeze.json
+    - src/distress_challenge.py
+    - data/private/distress/phase2/challenge_source.txt
+    - data/private/distress/phase2/challenge_dataset.csv
+    - data/private/distress/phase2/challenge_provenance.json
+    - data/private/distress/phase2/challenge_audit.json
+    - data/private/distress/phase2/challenge_freeze.json
+    - src/train_distress.py
+    - src/distress_classifier.py
+    - src/intent_classifier.py
+    - reports/metrics/intent_experiment_freeze.json
+    - .hf_cache/distilbert-base-uncased/12040accade4e8a0f71eabdb258fecc2e7e948be
+    outs:
+    - data/private/distress/phase2/preregistration.json:
+        cache: false
+        persist: true
+  train_distress:
+    cmd: python -m src.train_distress train
+    deps:
+    - requirements.txt
+    - src/distress_data_preparation.py
+    - src/data_preparation.py
+    - src/preprocessing.py
+    - documentation/distress_annotation_guide.md
+    - data/private/distress/scenarios.txt
+    - data/processed/intent_dataset.csv
+    - data/processed/fallback_evaluation.csv
+    - data/processed/distress_dataset.csv
+    - data/private/distress/provenance.json
+    - data/private/distress/split_assignments.json
+    - data/private/distress/annotation_config.json
+    - reports/metrics/distress_dataset.json
+    - data/private/distress/freeze.json
+    - src/distress_challenge.py
+    - data/private/distress/phase2/challenge_source.txt
+    - data/private/distress/phase2/challenge_dataset.csv
+    - data/private/distress/phase2/challenge_provenance.json
+    - data/private/distress/phase2/challenge_audit.json
+    - data/private/distress/phase2/challenge_freeze.json
+    - src/train_distress.py
+    - src/distress_classifier.py
+    - src/intent_classifier.py
+    - reports/metrics/intent_experiment_freeze.json
+    - .hf_cache/distilbert-base-uncased/12040accade4e8a0f71eabdb258fecc2e7e948be
+    - data/private/distress/phase2/preregistration.json
+    outs:
+    - model/distress/phase2:
+        cache: false
+        persist: true

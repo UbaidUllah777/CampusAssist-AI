@@ -1,0 +1,113 @@
+[data-testid="stMainBlockContainer"],
+[data-testid="stBottomBlockContainer"] {
+    max-width: 58rem;
+}
+
+[data-testid="stMainBlockContainer"] {
+    padding-top: 5.4rem;
+}
+
+.campus-intro {
+    padding: clamp(1.45rem, 5.5vw, 3.25rem);
+    border: 1px solid #cbded1;
+    border-radius: 1.25rem;
+    background: linear-gradient(120deg, #e6f2e7, #f5f4e7);
+}
+
+.campus-intro .campus-label {
+    margin: 0 0 .65rem;
+    color: #285945;
+    font-size: .8rem;
+    font-weight: 700;
+    letter-spacing: .075em;
+    text-transform: uppercase;
+}
+
+.campus-intro h1 {
+    margin: 0 0 .7rem;
+    padding: 0;
+    color: #17382b;
+    font-size: clamp(2.15rem, 6.2vw, 3.75rem);
+    font-weight: 760;
+    line-height: 1.08;
+    letter-spacing: -.045em;
+}
+
+.campus-intro p:last-child {
+    max-width: 34rem;
+    margin: 0;
+    color: #2e493d;
+    font-size: clamp(1rem, 2.4vw, 1.15rem);
+    line-height: 1.5;
+}
+
+.campus-emergency {
+    position: fixed;
+    z-index: 1000;
+    top: 1rem;
+    right: max(1rem, calc((100vw - 48rem) / 2));
+}
+
+.campus-emergency summary {
+    display: block;
+    width: max-content;
+    margin-left: auto;
+    padding: .6rem 1rem;
+    border: 1px solid #b75b5b;
+    border-radius: .65rem;
+    background: #fff7f5;
+    color: #852722;
+    cursor: pointer;
+    font-size: .95rem;
+    font-weight: 700;
+    line-height: 1.45;
+}
+
+.campus-emergency summary::-webkit-details-marker {
+    display: none;
+}
+
+.campus-emergency summary:hover,
+.campus-emergency[open] summary {
+    background: #fae5e2;
+}
+
+.campus-emergency summary:focus-visible,
+.campus-emergency-panel a:focus-visible {
+    outline: 2px solid #852722;
+    outline-offset: 3px;
+}
+
+.campus-emergency-panel {
+    box-sizing: border-box;
+    width: min(24rem, calc(100vw - 2rem));
+    max-height: calc(100dvh - 6rem);
+    margin-top: .5rem;
+    padding: 1.15rem;
+    overflow: auto;
+    border: 1px solid #d39b95;
+    border-radius: .8rem;
+    background: #fff9f8;
+    color: #4e211e;
+    box-shadow: 0 .65rem 1.8rem #2d171827;
+}
+
+.campus-emergency-panel h2 {
+    padding: 0 0 .5rem;
+    font-size: 1.15rem;
+}
+
+.campus-emergency-panel p {
+    margin: 0 0 .8rem;
+}
+
+.campus-emergency-panel a {
+    color: #852722;
+    font-weight: 650;
+    text-decoration: underline;
+}
+
+.st-key-campus_conversation [data-testid="stText"] {
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
+}
