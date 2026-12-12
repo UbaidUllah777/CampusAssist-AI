@@ -15,10 +15,10 @@ Chat history stays in your current session. You choose whether to open a support
 
 ## Set up a fresh checkout on Windows
 
-Use CPython **3.13.7 x64** and a virtual environment. From PowerShell, clone the approved integration branch and install the CPU dependencies.
+Use CPython **3.13.7 x64** and a virtual environment. After the reviewed final release is merged, clone `main` from PowerShell and install the CPU dependencies. For the current submission review, substitute `ubaid-intent-classification` for `main` to include the approved Phase 3.1 correction and the [combined notebook](../notebooks/04_final_project.ipynb).
 
 ```powershell
-git clone --branch ved-app-integration https://github.com/UbaidUllah777/CampusAssist-AI.git
+git clone --branch main https://github.com/UbaidUllah777/CampusAssist-AI.git
 Set-Location CampusAssist-AI
 py -3.13 -m venv .venv
 .\.venv\Scripts\python.exe --version
