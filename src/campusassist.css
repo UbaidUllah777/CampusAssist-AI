@@ -3,8 +3,25 @@
     max-width: 58rem;
 }
 
+/* Keep scrolling chat below the fixed emergency control in both states. */
+[data-testid="stApp"] {
+    --campus-help-rail: 4.5rem;
+    --campus-help-panel-height: min(17rem, 38dvh);
+    --campus-help-clearance: var(--campus-help-rail);
+}
+
+[data-testid="stApp"]:has(.campus-emergency[open]) {
+    --campus-help-clearance: calc(var(--campus-help-rail) + var(--campus-help-panel-height));
+}
+
+#stMain {
+    position: absolute;
+    inset-block: var(--campus-help-clearance) 0;
+    height: auto;
+}
+
 [data-testid="stMainBlockContainer"] {
-    padding-top: 5.4rem;
+    padding-top: .9rem;
 }
 
 .campus-intro {
@@ -81,7 +98,7 @@
 .campus-emergency-panel {
     box-sizing: border-box;
     width: min(24rem, calc(100vw - 2rem));
-    max-height: calc(100dvh - 6rem);
+    max-height: var(--campus-help-panel-height);
     margin-top: .5rem;
     padding: 1.15rem;
     overflow: auto;

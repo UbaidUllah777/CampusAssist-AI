@@ -51,6 +51,34 @@ Use the local app, fictional examples, and the [full-system diagrams](architectu
 
 For Ved's explanation, trace one guided answer from the button to the support and intent gates, then to the verified FAQ and source link. Show the two root DVC targets for verification with restored artifacts. The DVC guide lists separate disposable workflows and the limits of fresh training and scoring. Describe model scores as routing signals. The component metrics come from small, mostly synthetic datasets, so use the [intent results](intent_classification.md) and the [distress report](distress_final_report.md) to explain likely errors.
 
+The Phase 3.1 Windows verification passed all 444 tests, including the seven real-artifact cases. Both single-item integration stages executed with the corrected LF inputs and reproduced their approved report hashes. The historical intent lock entries remain byte-identical.
+
+### Check emergency and chat controls in Chrome
+
+Open the local app in Chrome using the approved assets. Before adding history, tab to **Emergency help** and use Enter to open and close the panel. Verify the focus outline and the official support link.
+
+At a desktop viewport of 1440 by 1060 and a mobile viewport of 390 by 844, add at least three fictional turns so the conversation scrolls. Run the following in DevTools with the panel closed. Then open it and run the check again. It aligns **Clear chat** with the top of the chat scroll area, where the controls previously overlapped.
+
+```javascript
+{
+  const clear = [...document.querySelectorAll("button")]
+    .find(button => button.innerText.trim() === "Clear chat");
+  const help = document.querySelector(".campus-emergency summary");
+  const main = document.querySelector("#stMain");
+  main.scrollTop += clear.getBoundingClientRect().top - main.getBoundingClientRect().top;
+  const hit = (element, xFraction, yFraction) => {
+    const rect = element.getBoundingClientRect();
+    return element.contains(document.elementFromPoint(
+      rect.left + xFraction * rect.width, rect.top + yFraction * rect.height
+    ));
+  };
+  console.assert([.15, .5, .85].every(x => [.25, .5, .75].every(y => hit(clear, x, y))));
+  console.assert(hit(help, .5, .5));
+}
+```
+
+With the panel open, verify that its link is visible and click **Clear chat**. Check that the transcript and source links disappear and that **Emergency help** still opens. Open a separate browser session and confirm it starts with an empty history. Chrome verified all nine Clear chat hit targets in each panel state at both viewport sizes, keyboard activation with a focus outline, and pointer clearing with the panel open. The existing Streamlit tests verify that emergency help stays available during routing failures and that sessions keep separate histories.
+
 ## Prepare the approved HTML report
 
 Ubaid assembles and executes the combined `notebooks/04_final_project.ipynb`. Ved can export the reviewed copy after the team approves its contents. Use the integration evidence above and the [system architecture](architecture.md) in the combined report.

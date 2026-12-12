@@ -67,18 +67,29 @@ Branch `ved-app-integration`. Owns Streamlit, session chat history, the independ
 - [x] Deliver the Streamlit app, guided routing, session-only chat, release tests, and DVC verification and smoke stages for restored artifacts.
 - [x] Validate FAQ source links, support and emergency routing, session separation, and Clear chat using automated checks and the local app.
 - [x] Document the verified CPU setup, local demo, use of restored artifacts, and user workflow.
-- [ ] Obtain Ubaid's final re-review and approval of the advisor links, opt-in DVC workflows, and updated plan in PR #4. Merge into `main` after approval.
+- [x] Complete integration review and merge [PR #4](https://github.com/UbaidUllah777/CampusAssist-AI/pull/4) into `main`.
+- [x] Complete the independent Phase 3.1 release review of the application-stage LF lock and Clear chat correction on `ubaid-intent-classification`.
 - [ ] Complete separately authorized fresh distress training and one-attempt evaluation when needed. Preserve the sealed results.
 
 ## Final group deliverables
 
 Ubaid coordinates edits to the shared data contract, README, dependency list and plan during the foundation and intent phases. Component owners propose contract changes with affected callers before merging. Ved owns app integration and coordinates with Ubaid and Sukhchain on changes to their DVC stages. The [team workflow](documentation/team_workflow.md) covers reviews, branch sync and shared files.
 
-- [ ] Ubaid assembles and executes `notebooks/04_final_project.ipynb` from the component contributions. Koushik contributes source verification and retrieval results. Sukhchain contributes distress data, methods and metrics. Ved contributes integration and reproduction evidence.
+- [x] Assemble and execute the [combined notebook](notebooks/04_final_project.ipynb) under Ubaid's scope using Koushik's FAQ evidence, Sukhchain's distress evidence and Ved's integration and reproducibility evidence. The notebook supports public aggregate analysis and live verification with the approved restored artifacts.
+- [x] Complete independent technical review of the Phase 4 notebook at `57cb387`.
+- [ ] Complete independent review of the final documentation corrections before opening the assembly pull request.
 - [ ] Export the final HTML report and publish it through GitHub Pages after the group reviews privacy, permissions, results, and links. Ved prepares the export and publication with Ubaid.
 - [ ] Prepare the final PowerPoint and include the reviewed whole-system architecture diagram. Ubaid explains intent and evaluation, Koushik presents source grounding, Sukhchain explains escalation and errors, and Ved presents app and DVC integration.
-- [ ] Rehearse the timed demonstration twice and deliver the live presentation with all four members explaining the system and ML lifecycle.
+- [x] Present a progress update in class.
+- [ ] Confirm and record completion of each formal rubric dry run separately.
+- [ ] Deliver the live presentation with all four members explaining the system and ML lifecycle.
 - [ ] Ubaid coordinates the final submission PDF, including the required links, and the final group review against the professor's rubric.
+
+### Publication readiness
+
+- [ ] Obtain final approval from all four team members on the version proposed for publication.
+- [ ] Record each contributor's walkthrough of their component, results and limitations. Follow up on Koushik's FAQ and source-verification walkthrough.
+- [ ] Confirm permission for every source-derived excerpt, figure and screenshot in the public export. Keep private inputs, handovers and restricted course materials out of public outputs.
 
 ## Milestones
 
@@ -98,7 +109,7 @@ These subjects describe meaningful changes. The number of commits can follow the
 - [x] Complete Phase 4 held-out evaluation and prepare the model handover.
 - [x] Merge the intent pull request into `main`. [PR #1](https://github.com/UbaidUllah777/CampusAssist-AI/pull/1)
 - [x] Merge FAQ and distress components through PR #2 and PR #3.
-- [ ] Complete the final PR #4 integration review and merge.
+- [x] Complete the final PR #4 integration review and merge.
 - [ ] Complete the final group deliverables listed above.
 
 ## Risks and limitations

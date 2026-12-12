@@ -1,0 +1,28 @@
+# Keep DVC integration dependency bytes stable across checkouts.
+# Historical experiment sources and artifacts keep their existing byte policy.
+.gitattributes text eol=lf
+/.streamlit/config.toml text eol=lf
+/app.py text eol=lf
+/dvc.lock text eol=lf
+/dvc.yaml text eol=lf
+/params.yaml text eol=lf
+/reports/metrics/data_preparation.json text eol=lf
+/reports/metrics/intent_experiment_freeze.json text eol=lf
+/reports/metrics/intent_validation.json text eol=lf
+/requirements.txt text eol=lf
+/src/campusassist.css text eol=lf
+/src/chatbot.py text eol=lf
+/src/data_preparation.py text eol=lf
+/src/distress_inference.py text eol=lf
+/src/distress_support.py text eol=lf
+/src/escalation.py text eol=lf
+/src/evaluate_intent.py text eol=lf
+/src/faq_knowledge_base.py text eol=lf
+/src/faq_retrieval.py text eol=lf
+/src/inference.py text eol=lf
+/src/integration_check.py text eol=lf
+/src/intent_classifier.py text eol=lf
+/src/intent_validation.py text eol=lf
+/src/preprocessing.py text eol=lf
+/src/train_intent.py text eol=lf
+/src/ui.py text eol=lf
