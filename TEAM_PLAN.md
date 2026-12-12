@@ -76,11 +76,20 @@ Branch `ved-app-integration`. Owns Streamlit, session chat history, the independ
 Ubaid coordinates edits to the shared data contract, README, dependency list and plan during the foundation and intent phases. Component owners propose contract changes with affected callers before merging. Ved owns app integration and coordinates with Ubaid and Sukhchain on changes to their DVC stages. The [team workflow](documentation/team_workflow.md) covers reviews, branch sync and shared files.
 
 - [x] Assemble and execute the [combined notebook](notebooks/04_final_project.ipynb) under Ubaid's scope using Koushik's FAQ evidence, Sukhchain's distress evidence and Ved's integration and reproducibility evidence. The notebook supports public aggregate analysis and live verification with the approved restored artifacts.
-- [ ] Complete independent review of the final notebook and obtain final team approval. Confirm outstanding contributor walkthroughs and redistribution permissions before final publication.
+- [x] Complete independent technical review of the Phase 4 notebook at `57cb387`.
+- [ ] Complete independent review of the final documentation corrections before opening the assembly pull request.
 - [ ] Export the final HTML report and publish it through GitHub Pages after the group reviews privacy, permissions, results, and links. Ved prepares the export and publication with Ubaid.
 - [ ] Prepare the final PowerPoint and include the reviewed whole-system architecture diagram. Ubaid explains intent and evaluation, Koushik presents source grounding, Sukhchain explains escalation and errors, and Ved presents app and DVC integration.
-- [ ] Rehearse the timed demonstration twice and deliver the live presentation with all four members explaining the system and ML lifecycle.
+- [x] Present a progress update in class.
+- [ ] Confirm and record completion of each formal rubric dry run separately.
+- [ ] Deliver the live presentation with all four members explaining the system and ML lifecycle.
 - [ ] Ubaid coordinates the final submission PDF, including the required links, and the final group review against the professor's rubric.
+
+### Publication readiness
+
+- [ ] Obtain final approval from all four team members on the version proposed for publication.
+- [ ] Record each contributor's walkthrough of their component, results and limitations. Follow up on Koushik's FAQ and source-verification walkthrough.
+- [ ] Confirm permission for every source-derived excerpt, figure and screenshot in the public export. Keep private inputs, handovers and restricted course materials out of public outputs.
 
 ## Milestones
 
