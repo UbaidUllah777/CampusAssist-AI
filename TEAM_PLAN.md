@@ -77,8 +77,10 @@ Ubaid coordinates edits to the shared data contract, README, dependency list and
 
 - [x] Assemble and execute the [combined notebook](notebooks/04_final_project.ipynb) under Ubaid's scope using Koushik's FAQ evidence, Sukhchain's distress evidence and Ved's integration and reproducibility evidence. The notebook supports public aggregate analysis and live verification with the approved restored artifacts.
 - [x] Complete independent technical review of the Phase 4 notebook at `57cb387`.
-- [ ] Complete independent review of the final documentation corrections before opening the assembly pull request.
-- [ ] Export the final HTML report and publish it through GitHub Pages after the group reviews privacy, permissions, results, and links. Ved prepares the export and publication with Ubaid.
+- [x] Complete independent review of the final notebook and documentation corrections and merge [PR #5](https://github.com/UbaidUllah777/CampusAssist-AI/pull/5).
+- [x] Ubaid exports and verifies the [static HTML report](docs/index.html) from the approved notebook.
+- [ ] Ubaid coordinates independent review and the merge of the final report pull request.
+- [ ] Ubaid deploys and verifies the static report on GitHub Pages after approval. The [expected Pages destination](https://ubaidullah777.github.io/CampusAssist-AI/) is pending deployment. The Streamlit app runs locally.
 - [ ] Prepare the final PowerPoint and include the reviewed whole-system architecture diagram. Ubaid explains intent and evaluation, Koushik presents source grounding, Sukhchain explains escalation and errors, and Ved presents app and DVC integration.
 - [x] Present a progress update in class.
 - [ ] Confirm and record completion of each formal rubric dry run separately.
@@ -87,9 +89,9 @@ Ubaid coordinates edits to the shared data contract, README, dependency list and
 
 ### Publication readiness
 
-- [ ] Obtain final approval from all four team members on the version proposed for publication.
+- [x] Record the publication approvals of Ubaid Ullah, Koushik Balne, Sukhchain Singh, and Ved Vishal Patel for the final notebook and public report materials, as confirmed by Ubaid.
 - [ ] Record each contributor's walkthrough of their component, results and limitations. Follow up on Koushik's FAQ and source-verification walkthrough.
-- [ ] Confirm permission for every source-derived excerpt, figure and screenshot in the public export. Keep private inputs, handovers and restricted course materials out of public outputs.
+- [x] Confirm redistribution permission for the project-written text, aggregate results, team charts and architecture diagrams, and sanitized initial-interface screenshot. The report links to official references and keeps restricted course materials, private data, model files and handovers local.
 
 ## Milestones
 

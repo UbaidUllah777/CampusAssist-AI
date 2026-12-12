@@ -20,9 +20,15 @@ The [system architecture](documentation/architecture.md) covers model developmen
 
 Open the [executed final notebook](notebooks/04_final_project.ipynb) for the whole-system architecture, frozen experiment results, live application demonstrations and rubric mapping. Run it with the project's Python 3.13.7 CPU kernel. The default `aggregate` mode regenerates the public tables and figures from tracked reports. After restoring the approved local artifacts, set `CAMPUSASSIST_NOTEBOOK_MODE=restored` before starting Jupyter to run the additional live checks. Both modes use frozen results. Restored mode also uses the approved fitted artifacts for functional probes. Neither mode trains a model or scores a held-out dataset.
 
+## Final HTML report
+
+[Open the exported report](docs/index.html) to browse the approved notebook results, architecture diagrams and application verification. You can open the file directly in a browser. It is a static report. Run the live Streamlit application locally using the [user manual](documentation/user_manual.md).
+
+After the report pull request merges and GitHub Pages deployment succeeds, the expected address is [the CampusAssist AI Pages site](https://ubaidullah777.github.io/CampusAssist-AI/). The export is complete. Report merge and Pages deployment are pending.
+
 ## Project status
 
-The application integration merged into `main` through [PR #4](https://github.com/UbaidUllah777/CampusAssist-AI/pull/4). The submission branch includes the independently approved [Phase 3.1 release correction](https://github.com/UbaidUllah777/CampusAssist-AI/commit/e1f1b4f3828c998add3e65dc3f8b3d6275ed04d1), which aligns the application DVC stage locks with LF checkouts and fixes Clear chat hit targets and keyboard behavior. Final notebook review and submission are tracked in the [team plan](TEAM_PLAN.md).
+The application integration merged into `main` through [PR #4](https://github.com/UbaidUllah777/CampusAssist-AI/pull/4). The final notebook and the independently approved release corrections were merged through [PR #5](https://github.com/UbaidUllah777/CampusAssist-AI/pull/5). The [Phase 3.1 release correction](https://github.com/UbaidUllah777/CampusAssist-AI/commit/e1f1b4f3828c998add3e65dc3f8b3d6275ed04d1) aligns the application DVC stage locks with LF checkouts and fixes Clear chat hit targets and keyboard behavior. Report publication and course submission are tracked in the [team plan](TEAM_PLAN.md).
 
 The app integrates the evaluated intent model, a reviewed FAQ snapshot, and the distress model with phrase safeguards. It keeps chat history in the current Streamlit session. **Emergency help** opens independently of the models. Guided questions can return a verified source. Typed requests receive clarification or support. Distress and unavailable-model responses offer both counselling and Student Success Advisor booking. Students sign in to the advisor portal with their college account.
 
@@ -63,7 +69,7 @@ CampusAssist-AI/
 ├── tests/                   Validation and integration tests
 ├── reports/{figures,metrics}/
 ├── documentation/          Architecture, contracts, workflow and manual
-├── docs/                    Planned GitHub Pages report
+├── docs/                    Static HTML report and Pages files
 ├── README.md
 ├── TEAM_PLAN.md
 ├── AGENTS.md
