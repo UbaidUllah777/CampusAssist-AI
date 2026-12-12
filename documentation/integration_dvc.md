@@ -50,6 +50,12 @@ The `integration` section in `params.yaml` selects the guided questions exercise
 
 The reports contain check outcomes and topic keys. They are Git-ignored and use `cache: false` in DVC. Keep the reports, private handovers, restored inputs, chat text, and model files in the approved local workflow. The integration source code, pipeline definition, parameters, and generated lock metadata can be reviewed in Git.
 
+## Line endings and historical locks
+
+`.gitattributes` applies LF checkout to the affected integration dependencies and DVC metadata, including when Windows Git uses `core.autocrlf=true`. Use `git check-attr eol -- src/campusassist.css src/ui.py requirements.txt dvc.lock` to inspect the policy. The previous integration entries recorded CRLF hashes for 22 LF blobs. The corrected entries come from running both single-item stages with the LF inputs.
+
+The three historical intent entries preserve their original hashes and lock bytes. Exact reproduction of those experiments still depends on the original worktree and authorized input bytes. Use the separate workflows below for frozen experiments. DVC normally lists `smoke_app` as `always changed` so each run rechecks current FAQ freshness.
+
 ## Opt-in reproduction in disposable projects
 
 The root pipeline and historical intent lock stay with the integration checkout. Each template below is activated by copying it as `dvc.yaml` into its own new directory with its own local DVC metadata. DVC is the team's reproducibility tool and a requirement for this PR. The supplied course protocol and rubric specify the project deliverables.
@@ -128,4 +134,28 @@ if ($LASTEXITCODE -ne 0) { throw 'Approved evaluation protocol could not be seal
 
 DVC dry runs do not create missing upstream files. Execute the safe prerequisite stages before dry-running the training or scoring target. The protocol stage checks the exact pinned evaluator inputs, approved model, thresholds, and rules. The scoring stage owns the attempt log, checkpoints, predictions, final metrics, and evaluation seal. Persistent outputs preserve the evaluator's refusal to start a second attempt. Preserve any failed attempt for review.
 
-To check the already sealed experiment, use `python -m src.evaluate_distress verify` in a separate isolated copy with the sealed evaluation payload and approved inputs, or run the documented `src.verify_distress_handover --full` workflow. Verification uses saved decisions and produces no fresh held-out predictions.
+To check the sealed experiment, use `python -m src.evaluate_distress verify` with the restored evaluation payload and approved inputs. Verification uses saved decisions. The isolated handover verifier also checks standalone inference on fictional smoke examples.
+
+### Full distress handover from an empty checkout
+
+In Phase 2, full isolated verification reached the escalation check and tried to load `model/distress/phase2/experiment_freeze.json` from the active checkout. That path is absent before restoration because the escalation configuration uses `src.distress_inference.ARTIFACT_DIR` even when full verification receives an isolated root.
+
+From the repository root, pass the following script to the project's Python interpreter. Use the approved archive and a fresh stage inside its ignored parent. The verifier creates the minimal runtime directory it needs before the escalation check.
+
+```python
+from pathlib import Path
+from unittest.mock import patch
+from uuid import uuid4
+
+from src import distress_inference
+from src.verify_distress_handover import verify_restoration
+
+archive = Path("data/private/distress_handover/CampusAssist_Distress_Final_Handover.zip").resolve()
+staging = archive.parent / f"restore-verification-{uuid4().hex}"
+staged_runtime = staging / "runtime_only" / "model" / "distress" / "phase2"
+with patch.object(distress_inference, "ARTIFACT_DIR", staged_runtime):
+    result = verify_restoration(archive, staging, full=True)
+print(result)
+```
+
+The adjustment applies to that Python process. The verifier still uses the pinned local encoder and the authorized frozen intent and fallback CSVs from the checkout. Phase 2 verified all 35 archive payloads, standalone inference, missing-model keyword fallback, and the full sealed experiment before copying the approved files. The original verifier and experimental fingerprints are preserved.
