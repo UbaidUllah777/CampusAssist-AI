@@ -147,6 +147,7 @@ stages:
       - src/campusassist.css
       - src/chatbot.py
       - src/integration_check.py
+      - src/typed_faq.py
       - src/ui.py
     params:
       - integration

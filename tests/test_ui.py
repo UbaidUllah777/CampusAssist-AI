@@ -8,6 +8,7 @@ import pytest
 from streamlit.testing.v1 import AppTest
 
 from src import ui
+from src.chatbot import GUIDED_FAQ_QUESTIONS, GuidedFAQ
 from src.distress_support import RESOURCES, TEMPLATES
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -30,8 +31,22 @@ def assert_emergency_available(at: AppTest) -> None:
     assert 'rel="noopener noreferrer"' in markup
 
 
-@pytest.mark.parametrize("topic", ["financial_aid_awards", "tuition_payments"])
-def test_guided_button_submits_a_topic_and_displays_its_source(monkeypatch, topic):
+@pytest.fixture(autouse=True)
+def reviewed_options(monkeypatch):
+    options = [
+        GuidedFAQ("faq-003", "financial_aid_awards", GUIDED_FAQ_QUESTIONS["financial_aid_awards"]),
+        GuidedFAQ("faq-001", "financial_aid_awards", "Where can I find the general funding guide?"),
+        GuidedFAQ("faq-015", "tuition_payments", GUIDED_FAQ_QUESTIONS["tuition_payments"]),
+    ]
+    monkeypatch.setattr(ui, "available_guided_faqs", lambda: options)
+    return options
+
+
+@pytest.mark.parametrize(("topic", "faq_id"), [
+    ("financial_aid_awards", "faq-003"), ("faq-001", "faq-001"),
+    ("tuition_payments", "faq-015"),
+])
+def test_guided_button_submits_a_stable_id_and_displays_its_source(monkeypatch, reviewed_options, topic, faq_id):
     router = Mock(return_value={
         "route": "faq", "message": "A verified FAQ response.", "source_url": OFFICIAL_SOURCE, "support_url": None,
     })
@@ -43,12 +58,27 @@ def test_guided_button_submits_a_topic_and_displays_its_source(monkeypatch, topi
 
     at.button(key=f"guided_{topic}").click().run()
 
-    router.assert_called_once_with(faq_topic=topic)
+    router.assert_called_once_with(faq_id=faq_id)
     assert [message.name for message in at.chat_message] == ["user", "assistant"]
-    assert at.chat_message[0].text[0].value == ui.GUIDED_FAQ_QUESTIONS[topic]
+    assert at.chat_message[0].text[0].value == next(q.question for q in reviewed_options if q.faq_id == faq_id)
     assert at.chat_message[1].text[0].value == "A verified FAQ response."
     assert link_urls(at) == [OFFICIAL_SOURCE]
     assert not at.exception
+
+
+def test_only_populated_guided_categories_appear():
+    at = app()
+    assert [group.label for group in at.expander] == ["Financial aid and awards", "Tuition payments"]
+    assert len(at.expander[0].button) == 2
+    assert len(at.expander[1].button) == 1
+
+
+def test_guided_catalog_unavailable_preserves_chat_and_emergency(monkeypatch):
+    monkeypatch.setattr(ui, "available_guided_faqs", lambda: [])
+    at = app()
+    assert not at.expander
+    assert at.chat_input
+    assert_emergency_available(at)
 
 
 def test_typed_messages_are_plain_text_and_appear_once_across_reruns(monkeypatch):
