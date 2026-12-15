@@ -79,8 +79,12 @@ Ubaid coordinates edits to the shared data contract, README, dependency list and
 - [x] Complete independent technical review of the Phase 4 notebook at `57cb387`.
 - [x] Complete independent review of the final notebook and documentation corrections and merge [PR #5](https://github.com/UbaidUllah777/CampusAssist-AI/pull/5).
 - [x] Ubaid exports and verifies the [static HTML report](docs/index.html) from the approved notebook.
-- [ ] Ubaid coordinates independent review and the merge of the final report pull request.
-- [ ] Ubaid deploys and verifies the static report on GitHub Pages after approval. The [expected Pages destination](https://ubaidullah777.github.io/CampusAssist-AI/) is pending deployment. The Streamlit app runs locally.
+- [x] Merge the original report through [PR #6](https://github.com/UbaidUllah777/CampusAssist-AI/pull/6) and publish it on [GitHub Pages](https://ubaidullah777.github.io/CampusAssist-AI/).
+- [x] Record the earlier guided-only correction and its browser checks as a checkpoint.
+- [x] Restore typed academic answering from reviewed FAQ records, with conservative topic matching and the existing support priorities.
+- [x] Ubaid manually accepted the corrected Streamlit textbox behavior. Independent review recalculated both functional evaluations and inspected the changes.
+- [x] Refresh the live-routing notebook cells and local HTML export. Prepare the final live architecture, functional chart, verified screenshot and speaking points for presentation review.
+- [x] Complete independent academic review of the corrected notebook, HTML report, documentation and presentation evidence.
 - [ ] Prepare the final PowerPoint and include the reviewed whole-system architecture diagram. Ubaid explains intent and evaluation, Koushik presents source grounding, Sukhchain explains escalation and errors, and Ved presents app and DVC integration.
 - [x] Present a progress update in class.
 - [ ] Confirm and record completion of each formal rubric dry run separately.
@@ -89,9 +93,10 @@ Ubaid coordinates edits to the shared data contract, README, dependency list and
 
 ### Publication readiness
 
-- [x] Record the publication approvals of Ubaid Ullah, Koushik Balne, Sukhchain Singh, and Ved Vishal Patel for the final notebook and public report materials, as confirmed by Ubaid.
+- [x] Record the earlier publication approvals of Ubaid Ullah, Koushik Balne, Sukhchain Singh, and Ved Vishal Patel for the report published through PR #6, as confirmed by Ubaid.
+- [x] Record renewed publication clearance from all four contributors for the corrected application source, notebook, HTML report, documentation, architecture diagrams, aggregate evaluation results and sanitized screenshots, as confirmed by Ubaid on December 14, 2026.
 - [ ] Record each contributor's walkthrough of their component, results and limitations. Follow up on Koushik's FAQ and source-verification walkthrough.
-- [x] Confirm redistribution permission for the project-written text, aggregate results, team charts and architecture diagrams, and sanitized initial-interface screenshot. The report links to official references and keeps restricted course materials, private data, model files and handovers local.
+- [x] Record earlier redistribution permission for the project-written text, aggregate results, team charts and architecture diagrams, and sanitized initial-interface screenshot. The report links to official references and keeps restricted course materials, private data, model files and handovers local.
 
 ## Milestones
 

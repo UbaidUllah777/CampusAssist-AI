@@ -4,7 +4,7 @@
 
 CSCN8010 – Foundations of Machine Learning Frameworks · Final_Project_Group 2
 
-CampusAssist AI is a local student affairs chatbot. It answers guided OSAP and tuition questions with verified sources and offers support links when a request needs human attention. The app runs on a CPU.
+CampusAssist AI is a local student affairs proof of concept that runs on a CPU. Type a question about financial aid and awards, tuition payments, refunds and withdrawals, course registration, timetables, or Student Portal access. When one reviewed FAQ matches the request and is current and in scope, the app returns its answer and official source. The menu also offers 12 guided FAQs across four categories.
 
 ## Run CampusAssist
 
@@ -14,25 +14,33 @@ Follow the [user manual](documentation/user_manual.md) to set up the CPU environ
 .\.venv\Scripts\python.exe -m streamlit run app.py --server.headless true
 ```
 
-The [system architecture](documentation/architecture.md) covers model development and live routing. The [DVC guide](documentation/integration_dvc.md) explains the reproducible checks. The [release review](documentation/release_review.md) includes the demo walkthrough and approved report export steps.
+On Windows Git Bash, run:
+
+```bash
+./.venv/Scripts/python.exe -m streamlit run app.py --server.headless true
+```
+
+The [system architecture](documentation/architecture.md) covers model development and live routing. The [DVC guide](documentation/integration_dvc.md) explains the reproducible checks. The [release review](documentation/release_review.md) records the functional evaluation, Ubaid's manual textbox acceptance test, and the review and export workflow.
 
 ## Final project notebook
 
-Open the [executed final notebook](notebooks/04_final_project.ipynb) for the whole-system architecture, frozen experiment results, live application demonstrations and rubric mapping. Run it with the project's Python 3.13.7 CPU kernel. The default `aggregate` mode regenerates the public tables and figures from tracked reports. After restoring the approved local artifacts, set `CAMPUSASSIST_NOTEBOOK_MODE=restored` before starting Jupyter to run the additional live checks. Both modes use frozen results. Restored mode also uses the approved fitted artifacts for functional probes. Neither mode trains a model or scores a held-out dataset.
+Open the [executed final notebook](notebooks/04_final_project.ipynb) for the whole-system architecture, frozen experiment results, functional evaluation, and rubric mapping. Run it with the project's Python 3.13.7 CPU kernel. The default `aggregate` mode uses tracked reports and the embedded aggregate summary of the fictional functional evaluation. Set `CAMPUSASSIST_NOTEBOOK_MODE=restored` before starting Jupyter with the approved local artifacts to run the typed, guided, support and session checks. Both execution modes reuse the frozen experiment results.
 
 ## Final HTML report
 
-[Open the exported report](docs/index.html) to browse the approved notebook results, architecture diagrams and application verification. You can open the file directly in a browser. It is a static report. Run the live Streamlit application locally using the [user manual](documentation/user_manual.md).
+[Open the final static report](docs/index.html) directly in a browser to browse the notebook results, architecture diagrams and application verification. The corrected academic release passed independent review and received renewed team publication clearance.
 
-After the report pull request merges and GitHub Pages deployment succeeds, the expected address is [the CampusAssist AI Pages site](https://ubaidullah777.github.io/CampusAssist-AI/). The export is complete. Report merge and Pages deployment are pending.
+[The CampusAssist AI Pages site](https://ubaidullah777.github.io/CampusAssist-AI/) first published the static academic report through [PR #6](https://github.com/UbaidUllah777/CampusAssist-AI/pull/6). Run the interactive chatbot locally through Streamlit using the [user manual](documentation/user_manual.md).
 
 ## Project status
 
 The application integration merged into `main` through [PR #4](https://github.com/UbaidUllah777/CampusAssist-AI/pull/4). The final notebook and the independently approved release corrections were merged through [PR #5](https://github.com/UbaidUllah777/CampusAssist-AI/pull/5). The [Phase 3.1 release correction](https://github.com/UbaidUllah777/CampusAssist-AI/commit/e1f1b4f3828c998add3e65dc3f8b3d6275ed04d1) aligns the application DVC stage locks with LF checkouts and fixes Clear chat hit targets and keyboard behavior. Report publication and course submission are tracked in the [team plan](TEAM_PLAN.md).
 
-The app integrates the evaluated intent model, a reviewed FAQ snapshot, and the distress model with phrase safeguards. It keeps chat history in the current Streamlit session. **Emergency help** opens independently of the models. Guided questions can return a verified source. Typed requests receive clarification or support. Distress and unavailable-model responses offer both counselling and Student Success Advisor booking. Students sign in to the advisor portal with their college account.
+The app integrates the frozen intent and distress models, phrase safeguards and a reviewed FAQ snapshot. The typed path uses a versioned lexical matcher to select a single FAQ ID after safety, individual-request and model-availability checks. Recognized questions return the reviewed answer and source. Uncertain questions can receive clarification. The guided menu exposes 12 of 21 active verified records across four categories. Eligible typed questions also cover refunds, withdrawals and Student Portal access. **Emergency help** opens independently. Chat stays in the current session, and students choose whether to follow support links.
 
-The separate Phase 3B experiment increased correct supported retrieval from 10/42 to 23/42 on a fresh paired test. It also produced 3/48 unsafe acceptances and missed the held-out safety targets. The app uses the reviewed Phase 3 retriever with guided questions. [FAQ evaluation](documentation/faq_evaluation.md) · [Phase 3B results](documentation/faq_retrieval_improvement.md) · [Team handover](documentation/team_handover.md)
+Version 2 answered 26/30 supported questions and handled 56/60 cases correctly in a fresh internally authored functional set. Four supported questions received clarification and zero incorrect or unsafe FAQ answers were observed. The test set does not measure real student traffic. The original DistilBERT and logistic regression held-out intent accuracies remain 45% and 65%, respectively. [Full evaluation and limitations](notebooks/04_final_project.ipynb)
+
+The separate Phase 3B experiment increased correct supported retrieval from 10/42 to 23/42 on a fresh paired test. It also produced 3/48 unsafe acceptances and missed the held-out safety targets. A later offline experiment on typed recommendations also failed its relevance and abstention checks. The app uses the original retriever for guided questions and a versioned FAQ vocabulary for typed questions. Both paths use the reviewed knowledge base. [FAQ evaluation](documentation/faq_evaluation.md) · [Phase 3B results](documentation/faq_retrieval_improvement.md) · [Team handover](documentation/team_handover.md)
 
 ## Data and methodology
 
