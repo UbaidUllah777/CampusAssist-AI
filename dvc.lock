@@ -435,16 +435,16 @@ stages:
       size: 14774
     - path: src/faq_retrieval.py
       hash: md5
-      md5: 1446c8f1245521da2bb580134bcca605
-      size: 14738
+      md5: 8587a44363c4c6f1c9b32c3b0dcea237
+      size: 17131
     - path: src/inference.py
       hash: md5
       md5: af4a087e088fe652c718b5d6ae883871
       size: 7383
     - path: src/integration_check.py
       hash: md5
-      md5: bee5837c6e646739f46c9e4935a27a62
-      size: 5306
+      md5: 2fea3cb3c418f3c258fa97906ddb2da1
+      size: 6273
     - path: src/intent_classifier.py
       hash: md5
       md5: 4540346ede652ad3c12f52f9286db33e
@@ -487,20 +487,24 @@ stages:
       size: 418
     - path: src/campusassist.css
       hash: md5
-      md5: 28d1e9ec26fcc773d505f8ba16bbc33a
-      size: 2846
+      md5: 0c997c297cbaea97505db09fff13eb75
+      size: 3205
     - path: src/chatbot.py
       hash: md5
-      md5: 5596729580069866c588aa5a0402a3e7
-      size: 5739
+      md5: 3a56f4e5fc6b4da6bdf54cfc3dc983da
+      size: 10534
     - path: src/integration_check.py
       hash: md5
-      md5: bee5837c6e646739f46c9e4935a27a62
-      size: 5306
+      md5: 2fea3cb3c418f3c258fa97906ddb2da1
+      size: 6273
+    - path: src/typed_faq.py
+      hash: md5
+      md5: 1f61d05cf7a73efacf6bb8974035fe36
+      size: 8010
     - path: src/ui.py
       hash: md5
-      md5: 618addde8cf8a9a49bc5f890723ec296
-      size: 4350
+      md5: 6f9034128fd2201afd20a3dfdda06b1c
+      size: 5185
     params:
       params.yaml:
         integration:
@@ -511,5 +515,5 @@ stages:
     outs:
     - path: data/private/integration/app_smoke.json
       hash: md5
-      md5: 2b03f3c1cac14c4c9cd00f02adcf31ad
-      size: 240
+      md5: 7b06aa87b1583cc330c4c25572377703
+      size: 594

@@ -15,7 +15,7 @@ flowchart TD
 | Stage | What it checks |
 | --- | --- |
 | `verify_app_artifacts` | Compares the restored intent experiment with the approved freeze, rebuilds the FAQ index in memory to check the reviewed CSV and scope, and loads the verified distress runtime on CPU. |
-| `smoke_app` | Uses Streamlit's test runner and the live routing code to check guided FAQ source links, free-text input, support, emergency access, and clearing the conversation. |
+| `smoke_app` | Uses Streamlit's test runner and live routing to check guided FAQ source links, a typed timetable answer, abstention on a receipt request, support, emergency access, and clearing the conversation. |
 
 The three original intent stages are frozen on the integration branch. Their commands and historical lock entries are preserved. Reproducing their experiments requires a separate worktree with the approved training inputs and stage settings. Phase 3 uses their restored artifacts so the integration run can proceed without retraining.
 
@@ -46,9 +46,11 @@ python -m dvc repro --single-item verify_app_artifacts &&
 python -m dvc repro --single-item smoke_app
 ```
 
-The `integration` section in `params.yaml` selects the guided questions exercised and the number of local CPU threads. The app smoke check runs each time so that it exercises the current FAQ freshness rules. If a previously approved FAQ has expired, the run fails and identifies its guided topic for source review.
+The `integration` section in `params.yaml` selects the original required guided controls and the number of local CPU threads. The smoke stage exercises every available guided question and runs each time to check current freshness. The integration lock records the typed matcher as an app smoke dependency. The smoke report records the outcomes for supported and unsupported typed questions. The historical intent entries in the root lock retain their original bytes.
 
 The reports contain check outcomes and topic keys. They are Git-ignored and use `cache: false` in DVC. Keep the reports, private handovers, restored inputs, chat text, and model files in the approved local workflow. The integration source code, pipeline definition, parameters, and generated lock metadata can be reviewed in Git.
+
+The final academic verification reruns only the two integration entry points against the approved restored artifacts. A DVC status check expects `smoke_app` to be listed as always changed. The public notebook uses aggregate evidence, and the restored notebook runs live probes with the approved fitted artifacts.
 
 ## Line endings and historical locks
 
@@ -100,7 +102,7 @@ Copy the authorized intent `data/processed/faq_seed.csv` and the original Phase 
 & $python -m dvc repro validate_faq
 ```
 
-`build_faq` calls `src.faq_knowledge_base build` and produces a new reviewed CSV and aggregate metrics in the disposable directory. `validate_faq` calls `src.faq_knowledge_base validate` and loads the original retriever to verify the decisions-bound scope. Compare the built CSV with the approved snapshot. Phase 3B aliases and both historical FAQ replays remain outside this workflow.
+`build_faq` calls `src.faq_knowledge_base build` and produces a new reviewed CSV and aggregate metrics in the disposable directory. `validate_faq` calls `src.faq_knowledge_base validate` and loads the original retriever to verify the decisions-bound scope. Compare the built CSV with the approved snapshot. Phase 3B aliases and historical FAQ replays are separate. The historical FAQ evaluator verifies exact Python source bytes. Its approved replay used the retriever from the archived public baseline at `30db64f2eeec24fd098dbae278ef63736547fab3` in a disposable checkout. Use the original pinned artifacts for any equivalent replay and keep the current application retriever in place.
 
 ### Fresh distress preparation and training
 

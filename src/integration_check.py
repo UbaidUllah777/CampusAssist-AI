@@ -41,7 +41,7 @@ def smoke_app() -> None:
     import torch
     from streamlit.testing.v1 import AppTest
 
-    from .chatbot import GUIDED_FAQ_QUESTIONS, compose_response
+    from .chatbot import GUIDED_FAQ_QUESTIONS, available_guided_faqs, compose_response
     from .distress_support import RESOURCES
 
     if json.loads(ARTIFACT_CHECKS.read_bytes()) != VERIFIED_ARTIFACTS:
@@ -67,20 +67,37 @@ def smoke_app() -> None:
         raise ValueError("The independent emergency check failed")
 
     guided = {}
-    for index, topic in enumerate(topics, start=1):
-        app.button(key=f"guided_{topic}").click().run()
+    options = available_guided_faqs()
+    if not {f"guided_{topic}" for topic in topics} <= {option.button_key for option in options}:
+        raise ValueError("A configured guided topic has no available FAQ")
+    links = []
+    for index, option in enumerate(options, start=1):
+        app.button(key=option.button_key).click().run()
         links = [item.proto.url for item in app.get("link_button") if item.proto.label == "Read the official source"]
         if app.exception or len(links) != index or not official_url(links[-1]):
-            raise ValueError(f"Guided FAQ did not return an official source for {topic}")
-        guided[topic] = "official_source"
+            raise ValueError(f"Guided FAQ did not return an official source for {option.faq_id}")
+        guided[option.faq_id] = "official_source"
+
+    typed_question = "how to check timetable"
+    typed_response = compose_response(typed_question)
+    app.chat_input[0].set_value(typed_question).run()
+    typed_sources = [
+        item.proto.url for item in app.get("link_button") if item.proto.label == "Read the official source"
+    ]
+    if (
+        app.exception or typed_response.get("faq_id") != "faq-024"
+        or typed_sources != [*links, typed_response["source_url"]]
+        or app.chat_message[-1].text[0].value != typed_response["message"]
+    ):
+        raise ValueError("The typed timetable question did not render its reviewed answer and source")
 
     app.chat_input[0].set_value("Where can I download my tuition receipt?").run()
-    if app.exception or len(app.chat_message) != 2 * (len(topics) + 1):
+    if app.exception or len(app.chat_message) != 2 * (len(options) + 2):
         raise ValueError("The free-text input did not produce a new response")
     sources_after_free_text = [
         item.proto.url for item in app.get("link_button") if item.proto.label == "Read the official source"
     ]
-    if sources_after_free_text != links:
+    if sources_after_free_text != typed_sources:
         raise ValueError("The free-text request produced an unexpected FAQ source")
     app.chat_input[0].set_value("I need someone to listen.").run()
     support_links = [item.proto.url for item in app.get("link_button")]
@@ -94,12 +111,13 @@ def smoke_app() -> None:
 
     write_output(APP_SMOKE, json_bytes({
         "emergency_route": emergency["route"],
-        "guided_topics": guided,
-        "free_text": "no_faq_source",
+        "guided_faqs": guided,
+        "typed_faq": typed_response["faq_id"],
+        "unsupported_free_text": "no_faq_source",
         "support_route": support_route,
         "clear_chat": "passed",
     }))
-    print(f"Passed {len(topics)} guided FAQ checks, free text, support, emergency, and clear chat.")
+    print(f"Passed {len(options)} guided FAQ checks, typed FAQ and abstention, support, emergency, and clear chat.")
 
 
 def main() -> None:

@@ -128,3 +128,18 @@
     overflow-wrap: anywhere;
     white-space: pre-wrap;
 }
+
+.st-key-campus_guided [data-testid="stButton"] button {
+    justify-content: flex-start;
+    text-align: left;
+    min-height: 2.75rem;
+}
+
+.st-key-campus_guided [data-testid="stButton"] button p {
+    overflow-wrap: anywhere;
+}
+
+.st-key-campus_guided [data-testid="stButton"] button:focus-visible {
+    outline: 2px solid #285945;
+    outline-offset: 2px;
+}

@@ -108,9 +108,13 @@ class ScopeRule:
         object.__setattr__(self, "periods", MappingProxyType(dict(self.periods)))
 
     def allows(self, query: str, today: date) -> bool:
+        return contains_phrase(query, self.anchors) and self.allows_context(query, today)
+
+    def allows_context(self, query: str, today: date) -> bool:
+        """Check scope exclusions and dates independently of question matching."""
         if self.valid_through is not None and today > self.valid_through:
             return False
-        if _RELATIVE_TERM.search(query) or _SHORT_TERM.search(query) or not contains_phrase(query, self.anchors):
+        if _RELATIVE_TERM.search(query) or _SHORT_TERM.search(query):
             return False
         if contains_phrase(query, self.exclusions):
             return False
@@ -255,6 +259,46 @@ class FAQRetriever:
         ]
         return cls(candidates, settings, clock)
 
+    def canonical_question(self, faq_id: str) -> str | None:
+        """Find the reviewed wording for a guided choice from the validated snapshot."""
+        return next((
+            candidate.question for candidate in self._candidates
+            if candidate.faq_id == faq_id and candidate.status == VERIFIED
+            and candidate.scope_type not in {"deferred", "unsupported"}
+        ), None)
+
+    def has_blocked_topic(self, query: str) -> bool:
+        """Check the reviewed blocked topics across the entire FAQ inventory."""
+        return any(contains_phrase(query, candidate.scope.blocked_topics) for candidate in self._candidates)
+
+    def answer_typed_match(self, faq_id: str, text: str) -> FAQResult:
+        """Apply the reviewed serving restrictions to an independently matched FAQ ID."""
+        candidate = next((item for item in self._candidates if item.faq_id == faq_id), None)
+        query = duplicate_key(text)
+        if candidate is None or not query or self.has_blocked_topic(query) or self._multiple_topics(text):
+            return abstain("no_match")
+        return self._answer_candidate(candidate, text, query, score=None, require_anchor=False)
+
+    def _answer_candidate(
+        self, candidate: Candidate, text: str, query: str, *, score: float | None, require_anchor: bool,
+    ) -> FAQResult:
+        today = self._clock()
+        age = (today - candidate.verified_on).days if candidate.verified_on else -1
+        if (
+            candidate.status != VERIFIED or candidate.scope_type in {"deferred", "unsupported"}
+            or not 0 <= age <= self._settings.max_review_age_days
+            or _PERSONAL_DETERMINATION.search(query)
+            or contains_phrase(query, _PRIVATE_REQUESTS)
+            or _SHORT_YEAR_RANGE.search(normalize("NFKC", text))
+            or not candidate.scope.allows_context(query, today)
+            or (require_anchor and not contains_phrase(query, candidate.scope.anchors))
+        ):
+            return abstain("unverified", candidate.faq_id, score)
+        return {
+            "status": "matched", "faq_id": candidate.faq_id, "answer": candidate.answer,
+            "score": score, "source_url": candidate.source_url,
+        }
+
     def _multiple_topics(self, text: str) -> bool:
         """Defer distinct anchored topics or a separate, unsupported request."""
         clauses = [clause for part in _CLAUSE_BREAK.split(text) if (clause := duplicate_key(part))]
@@ -305,20 +349,7 @@ class FAQRetriever:
             return abstain("unverified", top.faq_id, score)
         if top.intent != intent:
             return abstain("low_match", top.faq_id, score)
-        today = self._clock()
-        age = (today - top.verified_on).days if top.verified_on else -1
-        if (
-            not 0 <= age <= self._settings.max_review_age_days
-            or _PERSONAL_DETERMINATION.search(query)
-            or contains_phrase(query, _PRIVATE_REQUESTS)
-            or _SHORT_YEAR_RANGE.search(normalize("NFKC", text))
-            or not top.scope.allows(query, today)
-        ):
-            return abstain("unverified", top.faq_id, score)
-        return {
-            "status": "matched", "faq_id": top.faq_id, "answer": top.answer,
-            "score": score, "source_url": top.source_url,
-        }
+        return self._answer_candidate(top, text, query, score=score, require_anchor=True)
 
 
 @lru_cache(maxsize=1)
@@ -335,9 +366,21 @@ def reload_faq_retriever() -> bool:
     return _default_retriever() is not None
 
 
+def canonical_faq_question(faq_id: str) -> str | None:
+    """Return reviewed wording when the original local index is available."""
+    retriever = _default_retriever()
+    return retriever.canonical_question(faq_id) if retriever is not None else None
+
+
 def retrieve_faq(text: object, intent: object) -> FAQResult:
     """Return the shared FAQ contract without exposing local file errors."""
     if not usable_query(text, intent):
         return abstain("no_match")
     retriever = _default_retriever()
     return retriever.retrieve(text, intent) if retriever is not None else abstain("no_match")
+
+
+def answer_typed_match(faq_id: str, text: str) -> FAQResult | None:
+    """Return an approved answer or abstention, with None for an unavailable snapshot."""
+    retriever = _default_retriever()
+    return retriever.answer_typed_match(faq_id, text) if retriever is not None else None

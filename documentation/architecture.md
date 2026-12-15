@@ -1,6 +1,6 @@
 # CampusAssist AI system architecture
 
-CampusAssist AI combines offline model development, reviewed FAQ content, and a local Streamlit app. The intent classifier and distress detector use separate classification heads on a pinned DistilBERT encoder. The FAQ retriever uses TF-IDF to find an answer in the approved knowledge base.
+CampusAssist AI combines offline model development, reviewed FAQ content, and a local Streamlit app. The intent classifier and distress detector use separate classification heads on a pinned DistilBERT encoder. The FAQ engine uses TF-IDF for guided choices and a versioned lexical matcher for typed questions.
 
 ## Offline development and verification
 
@@ -26,24 +26,46 @@ The experiments keep linked examples in the same split and use development or va
 
 ## Local application
 
+The menu checks the 12 approved IDs against the original retriever. The two original prompts are retained and additional guides use reviewed canonical wording. An answer must belong to the requested ID and have a valid official link before the question appears. Only categories with available guides are rendered. Menu construction does not run the intent or distress models.
+
 ```mermaid
 flowchart TD
-    Student["Student in the browser"] --> Help["Emergency help"]
-    Help --> Static["Approved support information in the browser"]
-    Student --> Input["Streamlit input or guided question"]
-    Input --> Distress["Distress head and phrase rules"]
-    Distress -->|"Support signal or unavailable model"| Support["Approved support links"]
-    Distress -->|"Continue"| Scope["Check individual requests and intent confidence"]
-    Scope -->|"Individual, unclear, or typed request"| Clarify["Clarification or advisor link"]
-    Scope -->|"Eligible guided question"| Retrieval["Check FAQ match, scope, and freshness"]
-    Retrieval -->|"Verified"| FAQ["Answer with official source"]
-    Retrieval -->|"Weak or outside scope"| Clarify
-    FAQ --> Display["Show reply in the current session"]
+    Student["Student in Streamlit"] --> Emergency["Emergency help disclosure in the browser"]
+    Student --> Menu["Available guided choices from the verified index"]
+    Student --> Typed["Typed text"]
+    Menu --> Resolve["Resolve stable approved ID and question"]
+    Resolve -->|"Question resolved"| Input{"Usable request?"}
+    Resolve -->|"Approved question unavailable"| Support
+    Typed --> Input
+    Input -->|"No"| Clarify["Ask for a specific student services question"]
+    Input -->|"Yes"| Signals{"Urgency, distress, keyword or missing detector?"}
+    Signals -->|"Support needed"| Support["Counselling and advisor links; urgent guidance as applicable"]
+    Signals -->|"Continue"| Individual{"Individual administrative request?"}
+    Individual -->|"Yes"| Advisor["Refer to a Student Success Advisor"]
+    Individual -->|"No"| Intent{"Frozen intent inference available?"}
+    Intent -->|"No"| Support
+    Intent -->|"Typed request"| Lexical{"Normalize phrases and spelling. One stable FAQ ID covers the required action and topic?"}
+    Lexical -->|"No"| Clarify
+    Lexical -->|"Yes"| Scope{"Verified ID, current scope and official source?"}
+    Scope -->|"Yes"| FAQ
+    Scope -->|"No"| Clarify
+    Scope -->|"Snapshot unavailable"| Support
+    Intent -->|"Guided request"| Confidence{"Score ≥ 0.30 and expected intent?"}
+    Confidence -->|"No"| Clarify
+    Confidence -->|"Yes"| Retrieval["Original retrieval: ranking, similarity, margin, verified status, scope and freshness"]
+    Retrieval -->|"Verified answer, exact ID and valid official source"| FAQ["Reviewed answer and official link"]
+    Retrieval -->|"Low match"| Clarify
+    Retrieval -->|"Blocked, missing or mismatched"| Advisor
+    Retrieval -->|"Unavailable"| Support
+    FAQ --> Display["Render reply and links in the active session"]
     Clarify --> Display
     Support --> Display
+    Advisor --> Display
 ```
 
-The **Emergency help** control opens in the browser independently of the inference routes. A support signal takes priority over intent and FAQ matching. A guided FAQ answer requires an intent score that meets the **0.30** cutoff, topical agreement, and a currently verified source within the approved scope. A distress score at or above **0.50** or a matching support phrase can route to support. The scores are routing signals. The app runs inference locally, preserves only the current session's conversation, and leaves link opening to the user. General distress and unavailable-model routes offer counselling followed by Student Success Advisor booking. Urgent guidance and its link come first when relevant. Individual administrative requests use the advisor portal and disclose the college-account sign-in requirement.
+The distress threshold is **0.50**. The app checks urgent cues, keyword rules, model availability and requests for individual decisions before FAQ handling. Guided answers require the expected intent and original score threshold. Typed answers use the approved version 2 lexical vocabulary, with one stable FAQ ID covering the necessary action, topic and other meaningful terms. Unexpected qualifiers or multiple topics can prevent a match. Typed matching requires intent model availability and selects the answer using lexical evidence. Both paths enforce review age, restricted topics, personal scope, and applicable term limits.
+
+Students choose whether to follow a source or support link. The browser disclosure works independently of model inference and chat state. Clear chat removes only the active conversation. Advisor booking requires a college account.
 
 ## Reproduce the running app
 
